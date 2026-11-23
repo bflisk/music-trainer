@@ -1,0 +1,25 @@
+App Idea: Custom guitar training, where the user has building blocks for what they want to practice, and theny can build custom training regiments that allow them to have precise metrics for "complete" and "progress".
+
+Required aspects:
+- Able to take mic input.
+- Able to test the user live, with minimal latency, on most modern phones.
+- Has an interface that is understandable to musicians, not programmers, akin to Apple's shortcuts, including simple technical directives like if statements and loops.
+- [Maybe] Has an "advanced" user mode, which reveals greater functionality.
+- Able to parse monophonic and polyphonic playing (This may need the user to specify in advance)
+- Able to share practice regiments with others
+	- Optional leaderboard for shared practice regiments
+- Has a fluid and colorful user interface that does not evoke AI slop (TBD)
+- Creating a user account requires a password in the form of a sucession of notes or chords
+- Able to handle quick playing (up to 180 bpm let's say)
+
+ROUTINE CREATOR:
+- User can type in or say to their device what routine they want to generate. This queries an MCP on the backend, which generates a routine. (Only works on newer iphones)
+	- The AI should ask the user for examples of what snippets they want to practice if needed.
+	- The AI should ask the user minimal questions.
+- The AI should recommend what Bronze, Silver, and Gold are for a given routine. Otherwise, a user should be able to set this.
+- The user interface should be circular, with good reason to deviate from that design philosophy
+- The main interface for the practice routine should be one large loop, with small circles interspersed that symbolize logical steps.
+- The routine should be able to be "mushed about" and not static
+- TO BE DETERMINED: What modes of practice actually exist. Some examples I can think of are
+	- User plays note, app determines correctness
+	- App plays metronome, User attempts to play in time, app determines rhythmic accuracy.
