@@ -20,6 +20,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var phase: Phase = .needsPermission
     @Published private(set) var mode: Mode = .free
     @Published private(set) var calibrationStringIndex: Int? = nil
+    @Published private(set) var calibrationCaptures: [StringCapture] = []
     @Published private(set) var hasStoredCalibration: Bool = false
     @Published private(set) var displayed: Detection? = nil
     @Published private(set) var displayedAlgorithmMs: Double? = nil
@@ -125,6 +126,7 @@ final class AppModel: ObservableObject {
         cancelCountIn()
         phase = .calibrating
         calibrationStringIndex = nil
+        calibrationCaptures = []
         resetLiveState()
         mainGeneration += 1
         let generation = mainGeneration
@@ -154,8 +156,9 @@ final class AppModel: ObservableObject {
     }
 
     func skipCalibration() {
-        guard let stored = loadStoredCalibration() else { return }
         guard let rate = session?.sampleRate else { return }
+        // With no stored calibration, the app uses the uncalibrated value. It is not stored.
+        let stored = loadStoredCalibration() ?? Calibration.uncalibrated
         cancelCountIn()
         calibration = stored
         calibrationStringIndex = nil
@@ -198,6 +201,7 @@ final class AppModel: ObservableObject {
 
         if phase == .calibrating {
             calibrationStringIndex = nil
+            calibrationCaptures = []
         }
         // The test runner counts in the sample numbers of the old engine, so a new runner starts at item 0.
         // The old test results are superseded, so that they do not count in the summary.
@@ -344,7 +348,10 @@ final class AppModel: ObservableObject {
                 calibrationStringIndex = 0
             case .stringCaptured(let capture):
                 if isStale { continue }
-                let detection = Naming.describe([capture.detected], centsOffset: capture.centsFromExpected)
+                calibrationCaptures.append(capture)
+                // The cents value belongs to the expected note, so a different detected note gets no cents.
+                let capturedCents: Double? = capture.detected == capture.expected ? capture.centsFromExpected : nil
+                let detection = Naming.describe([capture.detected], centsOffset: capturedCents)
                 let path = PathResult(detection: detection,
                                       decisionSample: capture.onsetSample,
                                       algorithmTimeMs: capture.algorithmTimeMs,
@@ -422,9 +429,15 @@ final class AppModel: ObservableObject {
                 }
             case .speedRunScored(let result, let marks):
                 speedRuns.append(result)
+                let expectedPrompt: String
+                if result.itemIndex >= 0 && result.itemIndex < TestList.items.count {
+                    expectedPrompt = TestList.items[result.itemIndex].prompt
+                } else {
+                    expectedPrompt = ""
+                }
                 for mark in marks {
                     guard let entryID = eventToEntry[mark.eventID] else { continue }
-                    let testResult = TestResult(testNumber: 2, itemIndex: result.itemIndex, expected: "",
+                    let testResult = TestResult(testNumber: 2, itemIndex: result.itemIndex, expected: expectedPrompt,
                                                 nameCorrect: mark.matched, notesCorrect: nil,
                                                 redoCount: 0, superseded: false)
                     history.update(id: entryID) { entry in

@@ -95,6 +95,7 @@ final class TestSummaryTests: XCTestCase {
         let summary = TestSummary.compute(entries: entries, speedRuns: [], items: items(),
                                           parameters: Parameters())
         XCTAssertEqual(summary.perString.count, 6)
+        guard summary.perString.count == 6 else { return XCTFail("perString: \(summary.perString.count)") }
         XCTAssertEqual(summary.perString[1].count, 1)
         XCTAssertEqual(summary.perString[2].count, 2)
         XCTAssertEqual(summary.perString[2].correctFraction, 0.5)

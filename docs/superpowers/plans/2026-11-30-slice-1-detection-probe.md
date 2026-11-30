@@ -326,7 +326,7 @@ public struct SpeedRunResult: Equatable, Sendable {
 }
 ```
 
-- [ ] **Step 1: Write `NoteTests.swift`.**
+- [x] **Step 1: Write `NoteTests.swift`.**
 
 ```swift
 XCTAssertEqual(Note(name: "E2")?.midi, 40)
@@ -346,9 +346,9 @@ XCTAssertEqual(Note.nearest(toFrequency: 445.11, offsetCents: 20).cents, 0, accu
 // fast = nil,    slow = note A -> displayed is slow
 ```
 
-- [ ] **Step 2: Write `Parameters.swift`, `Note.swift`, and `Models.swift`** from the Interfaces block. `frequency` is `440 * 2^((midi - 69) / 12) * 2^(offsetCents / 1200)`. `nearest` removes the offset before it rounds.
+- [x] **Step 2: Write `Parameters.swift`, `Note.swift`, and `Models.swift`** from the Interfaces block. `frequency` is `440 * 2^((midi - 69) / 12) * 2^(offsetCents / 1200)`. `nearest` removes the offset before it rounds.
 
-- [ ] **Step 3: Write `Package.swift`.**
+- [x] **Step 3: Write `Package.swift`.**
 
 ```swift
 // swift-tools-version:5.9
@@ -365,7 +365,7 @@ let package = Package(
 )
 ```
 
-- [ ] **Step 4: Write `project.yml`.**
+- [x] **Step 4: Write `project.yml`.**
 
 ```yaml
 name: MusicTrainerProbe
@@ -407,7 +407,7 @@ schemes:
       config: Release
 ```
 
-- [ ] **Step 5: Write `build.sh`.** The file names are fixed, so each run overwrites the last logs.
+- [x] **Step 5: Write `build.sh`.** The file names are fixed, so each run overwrites the last logs.
 
 ```bash
 #!/bin/bash
@@ -425,12 +425,12 @@ else echo "BUILD FAILED" >> build-logs/app-build.log; fi
 tail -n 5 build-logs/*.log
 ```
 
-- [ ] **Step 6: Write the support files.**
+- [x] **Step 6: Write the support files.**
   - `.gitattributes`: `*.sh text eol=lf`
   - `.gitignore`: `*.xcodeproj`, `.build/`, `DerivedData/`, `.swiftpm/`, `App/Info.plist`, `.DS_Store`
   - `App/ProbeApp.swift`: a `@main` SwiftUI app that shows `Text("hop \(Parameters().hopSize)")`. It proves that the app links the package.
 
-- [ ] **Step 7: Report.** The orchestrator also runs `git update-index --chmod=+x build.sh` before the commit.
+- [x] **Step 7: Report.** The orchestrator also runs `git update-index --chmod=+x build.sh` before the commit.
 
 ---
 
@@ -469,9 +469,9 @@ enum Synth {
 }
 ```
 
-- [ ] **Step 1: Write `Synth.swift`.** `pluck` sums harmonics `k = 1...harmonics`. Harmonic `k` has the amplitude `amplitude / k`, times `fundamentalGain` for `k = 1`. Every harmonic decays as `exp(-decayPerSecond * t)`. `silence` makes noise with a fixed-seed linear congruential generator, so that every run gives the same samples.
+- [x] **Step 1: Write `Synth.swift`.** `pluck` sums harmonics `k = 1...harmonics`. Harmonic `k` has the amplitude `amplitude / k`, times `fundamentalGain` for `k = 1`. Every harmonic decays as `exp(-decayPerSecond * t)`. `silence` makes noise with a fixed-seed linear congruential generator, so that every run gives the same samples.
 
-- [ ] **Step 2: Write `DSPTests.swift`.**
+- [x] **Step 2: Write `DSPTests.swift`.**
 
 ```swift
 XCTAssertEqual(DSP.rmsDb([Float](repeating: 0, count: 256)), -120)
@@ -483,9 +483,9 @@ XCTAssertEqual(mags.count, 4096)
 XCTAssertEqual(mags.indices.max(by: { mags[$0] < mags[$1] }), 171)
 ```
 
-- [ ] **Step 3: Write `DSP.swift`.** `FFT` is an iterative radix-2 transform. It computes the Hann window and the twiddle factors once in `init`.
+- [x] **Step 3: Write `DSP.swift`.** `FFT` is an iterative radix-2 transform. It computes the Hann window and the twiddle factors once in `init`.
 
-- [ ] **Step 4: Trace the assertions by hand and report.**
+- [x] **Step 4: Trace the assertions by hand and report.**
 
 ---
 
@@ -509,7 +509,7 @@ Interval names by semitones 1 to 11: `minor second`, `major second`, `minor thir
 
 Chord table, in order: `major` {0,4,7}, `minor` {0,3,7}, `diminished` {0,3,6}, `augmented` {0,4,8}, `sus2` {0,2,7}, `sus4` {0,5,7}, `dominant 7` {0,4,7,10}, `major 7` {0,4,7,11}, `minor 7` {0,3,7,10}.
 
-- [ ] **Step 1: Write `NamingTests.swift`.** Build notes with `Note(name:)!`.
+- [x] **Step 1: Write `NamingTests.swift`.** Build notes with `Note(name:)!`.
 
 | Notes | Kind | Name |
 |---|---|---|
@@ -532,8 +532,8 @@ Chord table, in order: `major` {0,4,7}, `minor` {0,3,7}, `diminished` {0,3,6}, `
 
 Also assert `Naming.describe([E3, E2]).rawLine == "E2 E3"`.
 
-- [ ] **Step 2: Write `Naming.swift`.**
-- [ ] **Step 3: Trace every table row by hand and report.**
+- [x] **Step 2: Write `Naming.swift`.**
+- [x] **Step 3: Trace every table row by hand and report.**
 
 ---
 
@@ -562,13 +562,13 @@ public struct OnsetDetector {
 2. The level is at least `onsetRiseDb` more than the highest level of the previous `onsetLookbackHops` hops. (Changed from "lowest": the level of one hop ripples on a low note.)
 3. At least `onsetRefractoryMs` passed since the last onset.
 
-- [ ] **Step 1: Write `OnsetDetectorTests.swift`.** Use a helper that cuts a signal into hops of 256 and collects the onsets. Sample rate 48000, noise floor -70.
+- [x] **Step 1: Write `OnsetDetectorTests.swift`.** Use a helper that cuts a signal into hops of 256 and collects the onsets. Sample rate 48000, noise floor -70.
   - `silence(0.5) + pluck(A3, 1.0)` gives exactly 1 onset, within 512 samples of 24000.
   - `silence(0.5) + pluck(A3, 0.083, decayPerSecond: 40) + pluck(C4, 0.5)` gives exactly 2 onsets. The fast decay is necessary: a synthetic pluck has no pick attack, so two notes of equal level in a row show no level rise.
   - 1 second of zeros gives 0 onsets, and `currentLevelDb == -120`.
   - `silence(1.0, noiseDb: -70)` gives 0 onsets.
-- [ ] **Step 2: Write `OnsetDetector.swift`.**
-- [ ] **Step 3: Trace the assertions by hand and report.**
+- [x] **Step 2: Write `OnsetDetector.swift`.**
+- [x] **Step 3: Trace the assertions by hand and report.**
 
 ---
 
@@ -602,14 +602,14 @@ public struct FastPitchDetector {
 
 **Algorithm, `estimate(tail:)`.** Run `estimate(window:)` on the last `fastWindowShort` samples. If the result is not nil and is at least `fastLongBelowHz`, return it. Otherwise return the result for the whole tail.
 
-- [ ] **Step 1: Write `FastPitchDetectorTests.swift`.** Each case takes samples 4800..<6848 of a `pluck` of 0.5 seconds as the tail.
+- [x] **Step 1: Write `FastPitchDetectorTests.swift`.** Each case takes samples 4800..<6848 of a `pluck` of 0.5 seconds as the tail.
   - For each of E2, A2, D3, G3, B3, E4, A4, E5 at 48000 Hz: `Note.nearest(toFrequency:)` gives the note, with cents inside ±10.
   - Review Focus 1: A2 at a sample rate of 44100 gives A2, with cents inside ±10.
   - `pluck(A3, centsOffset: 20)` gives cents of 20 ± 5.
   - Review Focus 4: `sine(hz: 60, amplitude: 0.3)` gives nil.
   - A tail of zeros gives nil. `silence(noiseDb: -70)` gives nil.
-- [ ] **Step 2: Write `FastPitchDetector.swift`.**
-- [ ] **Step 3: Trace the E2 case and the 60 Hz case by hand and report.**
+- [x] **Step 2: Write `FastPitchDetector.swift`.**
+- [x] **Step 3: Trace the E2 case and the 60 Hz case by hand and report.**
 
 ---
 
@@ -642,7 +642,7 @@ public struct SlowPitchDetector {
 
 This removal erases a note that sits on a harmonic of a lower note, for example an octave. The spec accepts this weakness.
 
-- [ ] **Step 1: Write `SlowPitchDetectorTests.swift`.** Each case uses samples 2400..<10592 of a signal of 0.5 seconds at 48000 Hz, with an offset of 0.
+- [x] **Step 1: Write `SlowPitchDetectorTests.swift`.** Each case uses samples 2400..<10592 of a signal of 0.5 seconds at 48000 Hz, with an offset of 0.
   - `pluck(E3)` gives `[E3]`.
   - `pluck(E2)` gives `[E2]`.
   - `pluck(E2, fundamentalGain: 0.1)` gives `[E2]`. A phone mic is weak at 82 Hz.
@@ -651,8 +651,8 @@ This removal erases a note that sits on a harmonic of a lower note, for example 
   - `mix(E2, B2, E3, G#3, B3, E4)`: `Naming.describe(result).name == "E major"`.
   - `mix(A2, A3)`: the result contains A2, and the name is `"A"`.
   - A window of zeros gives `[]`.
-- [ ] **Step 2: Write `SlowPitchDetector.swift`.**
-- [ ] **Step 3: Trace the E3 case and the weak-fundamental case by hand and report.** State the computed salience of the true note and of its nearest rival.
+- [x] **Step 2: Write `SlowPitchDetector.swift`.**
+- [x] **Step 3: Trace the E3 case and the weak-fundamental case by hand and report.** State the computed salience of the true note and of its nearest rival.
 
 ---
 
@@ -692,15 +692,15 @@ public final class DetectionEngine {
 6. **End.** After `dashHoldHops` hops in a row with a level less than `calibration.noiseFloorDb + dashMarginDb`, end the event with `endSample` equal to the end of the hop.
 7. **Ending an event.** If the event has a path, set `holdTimeMs` to the time from the earliest `decisionSample` to `endSample`, and emit `.ended`. If the event has no path, discard it with no update.
 
-- [ ] **Step 1: Write `DetectionEngineTests.swift`.** Sample rate 48000. The calibration is `Calibration(tuningOffsetCents: 0, noiseFloorDb: -70, stringLevelsDb: [0,0,0,0,0,0])`.
+- [x] **Step 1: Write `DetectionEngineTests.swift`.** Sample rate 48000. The calibration is `Calibration(tuningOffsetCents: 0, noiseFloorDb: -70, stringLevelsDb: [0,0,0,0,0,0])`.
   - **One note.** `silence(0.5) + pluck(A3, 1.0)`: exactly one `.started`. Its `onsetSample` is within 512 of 24000. After all updates, `fast.detection.notes == [A3]`, `displayed.name == "A"`, and `fast.algorithmTimeMs` is more than 0 and less than 100.
   - **End.** `silence(0.5) + pluck(A3, 0.5, decayPerSecond: 20) + silence(1.0)`: one `.ended`, with `holdTimeMs > 0`.
   - **Two events.** `silence(0.5) + pluck(A3, 0.3, decayPerSecond: 20) + pluck(C4, 0.5)`: the `.started` updates have the ids 0 and 1.
   - **Strum.** Six plucks of E2, B2, E3, G#3, B3, E4, each 1.0 second, delayed by 0, 10, 20, 30, 40, and 50 ms, mixed after `silence(0.5)`: exactly one event. Its final `displayed.name` is `"E major"` and its `displayed.kind` is `.chord`.
   - **Review Focus 2.** Feed the one-note signal in chunks of 256, of 1000, and of 37 samples to three engines. The three update arrays are equal.
   - **Review Focus 3.** 1 second of zeros gives no updates. 1 second of NaN gives no updates and no crash.
-- [ ] **Step 2: Write `DetectionEngine.swift`.**
-- [ ] **Step 3: Trace the one-note case and the chunk case by hand and report.**
+- [x] **Step 2: Write `DetectionEngine.swift`.**
+- [x] **Step 3: Trace the one-note case and the chunk case by hand and report.**
 
 ---
 
@@ -745,12 +745,12 @@ public final class CalibrationSession {
 4. The next string needs a new onset.
 5. **End.** `tuningOffsetCents` is the median of the `centsFromExpected` values whose absolute value is at most `calibrationMaxOffsetCents`. With no such value, it is 0. Emit `.finished`.
 
-- [ ] **Step 1: Write `CalibrationSessionTests.swift`.** Sample rate 48000.
+- [x] **Step 1: Write `CalibrationSessionTests.swift`.** Sample rate 48000.
   - `silence(1.0, noiseDb: -70)` then six plucks of the open strings, 1.0 second each, with `centsOffset: 10`: the noise floor is -70 ± 3. Six captures arrive, and each `detected` equals its `expected`. The final `tuningOffsetCents` is 10 ± 3. `stringLevelsDb.count == 6`.
   - Review Focus 5: the same signal with an offset of 0, except the D string at -40 cents: `tuningOffsetCents` is 0 ± 3. The third capture has `centsFromExpected` of -40 ± 5.
   - `currentStringIndex` is nil before the silence ends, 0 after it, and nil after `.finished`.
-- [ ] **Step 2: Write `CalibrationSession.swift`.**
-- [ ] **Step 3: Trace the median case by hand and report.**
+- [x] **Step 2: Write `CalibrationSession.swift`.**
+- [x] **Step 3: Trace the median case by hand and report.**
 
 ---
 
@@ -818,7 +818,7 @@ public enum SequenceMatcher {
 
 **Sequence matcher rule.** `matched` is the length of the longest common subsequence. `extra` is `detected.count - matched`. `missing` is `expected.count - matched`. `detectedMatched` marks the detected notes that belong to that subsequence.
 
-- [ ] **Step 1: Write the tests.**
+- [x] **Step 1: Write the tests.**
 
 ```swift
 XCTAssertEqual(TestList.items.count, 79)
@@ -836,8 +836,8 @@ XCTAssertEqual(TestList.items[53].stringIndex, 5)
 // expected A B C D, detected []        -> 0, 0, 4
 ```
 
-- [ ] **Step 2: Write `TestList.swift` and `SequenceMatcher.swift`.**
-- [ ] **Step 3: Trace the assertions by hand and report.**
+- [x] **Step 2: Write `TestList.swift` and `SequenceMatcher.swift`.**
+- [x] **Step 3: Trace the assertions by hand and report.**
 
 ---
 
@@ -911,7 +911,7 @@ public struct TestSummary: Equatable, Sendable {
 - `perString` groups the test 1 entries by the `stringIndex` of their item.
 - A group with no entries has 0 in every field and `passes == false`.
 
-- [ ] **Step 1: Write the tests.** Build events by hand with a helper `makeEvent(id:onset:fast:slow:)`.
+- [x] **Step 1: Write the tests.** Build events by hand with a helper `makeEvent(id:onset:fast:slow:)`.
   - A runner with the items `[.single(A2), .poly([A2, E3])]`: a `.started` plus an `.ended` with fast A2 gives `.itemScored` with `nameCorrect == true`, and `currentIndex == 1`.
   - The same first item with fast A3 gives `nameCorrect == false`.
   - An event that never ends is scored when `samplesProcessed` reaches `onsetSample + 28800` at 48000 Hz.
@@ -920,8 +920,8 @@ public struct TestSummary: Equatable, Sendable {
   - `redo()` after the first item returns 0, and `currentIndex == 0`.
   - Summary: 20 test 1 entries, 19 correct, 0 corrections, times 10...29 ms: `correctFraction == 0.95`, `p95AlgorithmTimeMs == 28`, `passes == true`.
   - Summary: the same with one time of 60 ms in place of 29 still passes. Two times of 60 ms do not pass.
-- [ ] **Step 2: Write `TestRunner.swift` and `TestSummary.swift`.**
-- [ ] **Step 3: Trace the percentile cases by hand and report.**
+- [x] **Step 2: Write `TestRunner.swift` and `TestSummary.swift`.**
+- [x] **Step 3: Trace the percentile cases by hand and report.**
 
 ---
 
@@ -976,7 +976,7 @@ public enum Timing {
 - **CSV rows.** Oldest first. `kind`, `name`, `raw_notes`, and `cents` come from `event.displayed`. A nil value is an empty field. Numbers have 2 decimals. Booleans are `true` or `false`. A field with a comma or a quote gets quotes, and a quote inside is doubled.
 - **WAV.** A 44-byte header with format code 3 (IEEE float), 1 channel, 32 bits. `decode` returns nil for any other format.
 
-- [ ] **Step 1: Write the tests.**
+- [x] **Step 1: Write the tests.**
 
 ```swift
 // Timing: an onset at the anchor, shown 30 ms later, with 10 ms input delay.
@@ -994,8 +994,8 @@ XCTAssertEqual(Timing.totalTimeMs(onsetSample: 47520, anchorSample: 48000, ancho
 // CSV: one free entry for a note A3 has 24 fields, and field 4 is "A".
 ```
 
-- [ ] **Step 2: Write the four source files.**
-- [ ] **Step 3: Trace the assertions by hand and report.**
+- [x] **Step 2: Write the four source files.**
+- [x] **Step 3: Trace the assertions by hand and report.**
 
 ---
 
@@ -1034,8 +1034,8 @@ final class AudioInput {
 - **Restart.** Observe `AVAudioSession.routeChangeNotification` and `AVAudioSession.interruptionNotification`. On a route change, and when an interruption ends, stop, start again, reset the sample index to 0, and call `onRestart`.
 - `pendingChunks` uses a counter with a lock.
 
-- [ ] **Step 1: Write `AudioInput.swift`.** This file has no unit test. Gate B compiles it, and Gate C tests it on the device.
-- [ ] **Step 2: Read every AVFoundation call again and state in the report any call whose exact signature is uncertain.** The orchestrator lists those calls for the Gate B log check.
+- [x] **Step 1: Write `AudioInput.swift`.** This file has no unit test. Gate B compiles it, and Gate C tests it on the device.
+- [x] **Step 2: Read every AVFoundation call again and state in the report any call whose exact signature is uncertain.** The orchestrator lists those calls for the Gate B log check.
 
 ---
 
@@ -1093,8 +1093,8 @@ final class AudioInput {
 - **WAV.** The recording keeps at most 5 minutes of samples.
 - `pendingChunks` updates once per chunk.
 
-- [ ] **Step 1: Write `AppModel.swift`.**
-- [ ] **Step 2: List in the report every `DetectorKit` symbol that the file uses, with the task that produces it.** The reviewer compares this list with the Interfaces blocks.
+- [x] **Step 1: Write `AppModel.swift`.**
+- [x] **Step 2: List in the report every `DetectorKit` symbol that the file uses, with the task that produces it.** The reviewer compares this list with the Interfaces blocks.
 
 ---
 
@@ -1126,8 +1126,8 @@ final class AudioInput {
 - **Debug line.** `"48000 Hz · 256 frames · 8.2 ms input delay · iPhone Microphone · queue 0"` at 12 points.
 - **`SummaryView`.** One row per string and one row per test. A mono row shows the correct percentage, the correction rate, the 95th percentile algorithm time, and "PASS" or "FAIL". Next to each value, it shows the pass value from `Parameters`. A poly row shows the two percentages and the mean total time, with no pass mark.
 
-- [ ] **Step 1: Write the seven files.**
-- [ ] **Step 2: List in the report every `AppModel` member that the views use.** The reviewer compares this list with Task 13's Interfaces block.
+- [x] **Step 1: Write the seven files.**
+- [x] **Step 2: List in the report every `AppModel` member that the views use.** The reviewer compares this list with Task 13's Interfaces block.
 
 ---
 

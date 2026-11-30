@@ -83,6 +83,7 @@ final class CalibrationSessionTests: XCTestCase {
         let updates = run(signal(offsets: offsets), chunk: 4096)
         let caps = captures(updates)
         XCTAssertEqual(caps.count, 6)
+        guard caps.count == 6 else { return XCTFail("captures: \(caps.count)") }
         XCTAssertEqual(caps[2].centsFromExpected, -40, accuracy: 5)
         guard let calibration = finished(updates) else {
             return XCTFail("The session must finish")
@@ -125,6 +126,7 @@ final class CalibrationSessionTests: XCTestCase {
         let updates = run(Synth.concat(parts), chunk: 4096)
         let caps = captures(updates)
         XCTAssertEqual(caps.count, 6)
+        guard caps.count == 6 else { return XCTFail("captures: \(caps.count)") }
         for capture in caps {
             XCTAssertEqual(capture.detected, capture.expected)
         }

@@ -30,6 +30,7 @@ final class DSPTests: XCTestCase {
     func testHannShape() {
         let w = DSP.hann(4)
         XCTAssertEqual(w.count, 4)
+        guard w.count == 4 else { return XCTFail("hann: \(w.count)") }
         XCTAssertEqual(w[0], 0, accuracy: 1e-6)
         XCTAssertEqual(w[1], 0.5, accuracy: 1e-6)
         XCTAssertEqual(w[2], 1, accuracy: 1e-6)
@@ -48,6 +49,7 @@ final class DSPTests: XCTestCase {
         // The Hann window of size 8 sums to 4. Its transform has only bins 0 and 1 (and 7).
         let mags = FFT(size: 8).magnitudes([Float](repeating: 1, count: 8))
         XCTAssertEqual(mags.count, 4)
+        guard mags.count == 4 else { return XCTFail("mags: \(mags.count)") }
         XCTAssertEqual(mags[0], 4, accuracy: 1e-4)
         XCTAssertEqual(mags[1], 2, accuracy: 1e-4)
         XCTAssertEqual(mags[2], 0, accuracy: 1e-4)
@@ -73,6 +75,7 @@ final class SynthTests: XCTestCase {
     func testPluckStartsAtZeroAndHasLength() {
         let p = Synth.pluck(note: Note(midi: 40), seconds: 0.1, sampleRate: 48000)
         XCTAssertEqual(p.count, 4800)
+        guard p.count == 4800 else { return XCTFail("pluck: \(p.count)") }
         XCTAssertEqual(p[0], 0, accuracy: 1e-6)
         XCTAssertGreaterThan(DSP.rmsDb(p), -40)
     }

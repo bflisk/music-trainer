@@ -41,6 +41,7 @@ final class CSVExporterTests: XCTestCase {
     func testFreeA3EntryHasTwentyFourFieldsAndNameA() throws {
         let lines = exportLines(entries: [freeA3Entry()])
         let index = try XCTUnwrap(lines.firstIndex(of: columnLine))
+        guard index + 1 < lines.count else { return XCTFail("lines: \(lines.count)") }
         let fields = lines[index + 1].components(separatedBy: ",")
         XCTAssertEqual(fields.count, 24)
         XCTAssertEqual(fields[3], "A")

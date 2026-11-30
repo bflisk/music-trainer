@@ -87,7 +87,7 @@ final class AudioInput {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.record, mode: .measurement, options: [])
         try session.setPreferredSampleRate(48000)
-        try session.setPreferredIOBufferDuration(256.0 / 48000.0)
+        try session.setPreferredIOBufferDuration(Double(Parameters().hopSize) / 48000.0)
         try session.setActive(true)
 
         let newEngine = AVAudioEngine()

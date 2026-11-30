@@ -4,3 +4,4 @@ DerivedData/
 .swiftpm/
 App/Info.plist
 .DS_Store
+build-logs/app-build-full.log

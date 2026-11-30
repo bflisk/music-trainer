@@ -28,7 +28,8 @@ struct TopBarView: View {
     }
 
     private var modeBinding: Binding<AppModel.Mode> {
-        Binding(get: { model.mode }, set: { model.setMode($0) })
+        let model = self.model
+        return Binding(get: { model.mode }, set: { model.setMode($0) })
     }
 
     private var modePicker: some View {
