@@ -222,7 +222,8 @@ public struct Parameters: Equatable, Sendable {
     public var slowHarmonicCount = 8
     public var slowHarmonicDecay = 0.84
     public var slowHarmonicToleranceRatio = 0.03
-    public var slowRelativeSalience = 0.35
+    public var slowRelativeSalience = 0.15    // Task 6 measured: 0.35 loses chord notes
+    public var slowMinFundamentalRatio = 0.05 // Task 6 added: rejects a candidate with a very weak fundamental
     public var slowMaxNotes = 6
     public var stringLevelWindowMs = 100.0
     public var calibrationMaxOffsetCents = 100.0

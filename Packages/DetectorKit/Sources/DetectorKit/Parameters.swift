@@ -25,7 +25,8 @@ public struct Parameters: Equatable, Sendable {
     public var slowHarmonicCount = 8
     public var slowHarmonicDecay = 0.84
     public var slowHarmonicToleranceRatio = 0.03
-    public var slowRelativeSalience = 0.35
+    public var slowRelativeSalience = 0.15
+    public var slowMinFundamentalRatio = 0.05
     public var slowMaxNotes = 6
     public var stringLevelWindowMs = 100.0
     public var calibrationMaxOffsetCents = 100.0
