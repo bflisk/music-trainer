@@ -20,6 +20,7 @@ public struct Parameters: Equatable, Sendable {
     public var minFrequencyHz = 70.0
     public var maxFrequencyHz = 1400.0
     public var slowWindow = 8192
+    public var slowMinWindow = 5120
     public var slowHopInterval = 1
     public var slowMinMidi = 40               // E2
     public var slowMaxMidi = 88               // E6
