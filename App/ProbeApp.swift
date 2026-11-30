@@ -3,9 +3,12 @@ import DetectorKit
 
 @main
 struct ProbeApp: App {
+    @StateObject private var model = AppModel()
+
     var body: some Scene {
         WindowGroup {
-            Text("hop \(Parameters().hopSize)")
+            RootView()
+                .environmentObject(model)
         }
     }
 }
