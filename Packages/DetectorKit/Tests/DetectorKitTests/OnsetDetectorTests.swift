@@ -44,6 +44,41 @@ final class OnsetDetectorTests: XCTestCase {
         XCTAssertEqual(result.onsets.count, 2)
     }
 
+    func testSustainedE2GivesOneOnset() {
+        let signal = Synth.concat([
+            Synth.silence(seconds: 0.5, sampleRate: sampleRate),
+            Synth.pluck(note: Note(name: "E2")!, seconds: 1.0, sampleRate: sampleRate)
+        ])
+        XCTAssertEqual(onsets(in: signal).onsets.count, 1)
+    }
+
+    func testSustainedA2GivesOneOnset() {
+        let signal = Synth.concat([
+            Synth.silence(seconds: 0.5, sampleRate: sampleRate),
+            Synth.pluck(note: Note(name: "A2")!, seconds: 1.0, sampleRate: sampleRate)
+        ])
+        XCTAssertEqual(onsets(in: signal).onsets.count, 1)
+    }
+
+    func testSixOpenStringsGiveSixOnsetsNearTheirStarts() {
+        var parts: [[Float]] = [Synth.silence(seconds: 1.0, sampleRate: sampleRate)]
+        var starts = [Int]()
+        var length = parts[0].count
+        for name in ["E2", "A2", "D3", "G3", "B3", "E4"] {
+            starts.append(length)
+            let note = Synth.pluck(note: Note(name: name)!, seconds: 1.0, sampleRate: sampleRate)
+            parts.append(note)
+            length += note.count
+        }
+        let found = onsets(in: Synth.concat(parts)).onsets
+        XCTAssertEqual(found.count, 6)
+        if found.count == 6 {
+            for i in 0..<6 {
+                XCTAssertLessThanOrEqual(abs(found[i] - starts[i]), 512)
+            }
+        }
+    }
+
     func testDigitalSilenceGivesNoOnsetAndMinimumLevel() {
         let signal = [Float](repeating: 0, count: 48000)
         let result = onsets(in: signal)

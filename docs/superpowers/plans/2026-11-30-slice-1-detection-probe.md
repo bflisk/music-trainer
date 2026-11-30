@@ -207,10 +207,11 @@ public struct Parameters: Equatable, Sendable {
     public var defaultNoiseFloorDb = -60.0
     public var minNoiseFloorDb = -90.0
     public var onsetRiseDb = 3.0
-    public var onsetLookbackHops = 3
+    public var onsetLookbackHops = 8          // measured: the smallest value with no false onset on low notes
     public var onsetRefractoryMs = 40.0
     public var fastWindowLong = 2048
     public var fastWindowShort = 1024
+    public var fastMinWindow = 512            // engine: smallest post-onset window for the fast path
     public var fastLongBelowHz = 110.0        // A2
     public var yinThreshold = 0.15
     public var minFrequencyHz = 70.0
@@ -557,7 +558,7 @@ public struct OnsetDetector {
 **Rule.** An onset occurs at `hopStartSample` if all three conditions hold:
 
 1. The level of the hop is at least `noiseFloorDb + dashMarginDb`.
-2. The level is at least `onsetRiseDb` more than the lowest level of the previous `onsetLookbackHops` hops.
+2. The level is at least `onsetRiseDb` more than the highest level of the previous `onsetLookbackHops` hops. (Changed from "lowest": the level of one hop ripples on a low note.)
 3. At least `onsetRefractoryMs` passed since the last onset.
 
 - [ ] **Step 1: Write `OnsetDetectorTests.swift`.** Use a helper that cuts a signal into hops of 256 and collects the onsets. Sample rate 48000, noise floor -70.

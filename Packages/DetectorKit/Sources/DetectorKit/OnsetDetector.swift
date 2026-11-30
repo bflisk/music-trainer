@@ -16,13 +16,16 @@ public struct OnsetDetector {
     }
 
     /// `hop` has exactly parameters.hopSize samples. Returns the onset sample, or nil.
+    /// An onset needs three conditions. The level is at least `noiseFloorDb + dashMarginDb`.
+    /// The level is at least `onsetRiseDb` more than the HIGHEST level of the previous
+    /// `onsetLookbackHops` hops. At least `onsetRefractoryMs` passed since the last onset.
     public mutating func process(hop: [Float], hopStartSample: Int) -> Int? {
         let level = DSP.rmsDb(hop)
         currentLevelDb = level
 
         var previousLevel = noiseFloorDb
-        if let lowest = history.min() {
-            previousLevel = lowest
+        if let highest = history.max() {
+            previousLevel = highest
         }
 
         var isOnset = false

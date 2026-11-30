@@ -10,10 +10,11 @@ public struct Parameters: Equatable, Sendable {
     public var defaultNoiseFloorDb = -60.0
     public var minNoiseFloorDb = -90.0
     public var onsetRiseDb = 3.0
-    public var onsetLookbackHops = 3
+    public var onsetLookbackHops = 8
     public var onsetRefractoryMs = 40.0
     public var fastWindowLong = 2048
     public var fastWindowShort = 1024
+    public var fastMinWindow = 512
     public var fastLongBelowHz = 110.0        // A2
     public var yinThreshold = 0.15
     public var minFrequencyHz = 70.0
