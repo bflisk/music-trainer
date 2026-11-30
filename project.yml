@@ -1,0 +1,37 @@
+name: MusicTrainerProbe
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DetectorKit:
+    path: Packages/DetectorKit
+targets:
+  MusicTrainerProbe:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: DetectorKit
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MusicTrainerProbe
+    info:
+      path: App/Info.plist
+      properties:
+        NSMicrophoneUsageDescription: The app listens to the guitar to detect notes.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UILaunchScreen: {}
+schemes:
+  MusicTrainerProbe:
+    build:
+      targets:
+        MusicTrainerProbe: all
+    run:
+      config: Release
