@@ -12,6 +12,16 @@ is a tool other guitarists actually use and share routines with each
 other, but the MVP is about proving the core loop works and feels good
 for a single player first.
 
+## Slice 1 Comes First
+
+The product owner decided this on 2026-11-30.
+
+- Slice 1 is a detection probe. It comes before every feature in this
+  doc.
+- The full definition is in `2026-11-30-slice-1-detection-probe.md`.
+- Slice 1 detects dyads and chords as a probe only. Polyphonic support
+  stays a Non-Goal for the MVP.
+
 ## Goals (MVP)
 
 - A user can build a practice routine out of composable "motifs," each of
