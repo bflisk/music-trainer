@@ -1,0 +1,34 @@
+This document is meant to make assertions about what kinds of practice can be done on the music trainer app:
+
+- the primary purpose of the app is to structure a user's practice and to make it easier to practice certain techniques:
+	- be able to loop certain snippets of audio and video to practice to
+	- be able to quiz yourself repeatedly in various ways, with an automated way to determine whether you are correct
+
+- the only scoring algorithms to exist in the MVP of the app are:
+	- a routine streak
+	- for quizzer motifs, the amount of correct vs incorrect quiz atoms
+	- for bpm 
+
+- The user can load a youtube video, the app prompts the user to pick a start and endpoint for the video, the user can then train on 
+	the loop as many times as they have programmed in the motif
+	- The user can also load a local audio file for this purpose as well
+	- The user can record a snippet of audio themselves
+	
+- The user can pick a set of notes in advance (eg. all notes in the D Dorian scale), and have the app prompt the user to play one of these notes
+	at random, for a set number of iterations.
+
+- The user can create a set of chords in advance. The app can then either play those chords at random, or in sequence (user-parameterized). The user 
+	then either plays the chords or improvises over the chords.
+	- chords can be input through tab, notation, or played by the user through the mic
+	
+- The user can play a line on their guitar, with the app recording the line. The app converts the line into an internal stored object. The app then
+	outputs what it heard as either in tab form, or notation form, and the user is able to edit on this screen. Once this flow is complete, the user 
+	is able to play against this line and the app can grade the user for how well they played.
+	
+- The user can input a chord progression into the app, either by playing it, or by typing in chord names. 
+
+- Any motif can be looped in such ways:
+	- Equally: BPM between loops stays consistent
+	- Graded: BPM between loops increases slightly (user-parameterized) on every N loops (user-parameterized)
+	- Graded, with checking: BPM between loops only increases if a user plays the motif contents correctly (user-parameterized) and N number of times (user-parameterized)
+

@@ -865,3 +865,13 @@ the MVP and have no design yet.
 - The quantization of a recorded lick to the rhythm grid, and the
   position heuristic for recorded notes.
 - The simple guitar sound emulator for playback.
+
+## Addendums by project owner. To be incorporated later.
+- The function of the app should not be tied too strongly to the note detection algorithm. The ceiling of algorithm function will 
+  still be below the necessary nuance for many applications.
+- There should be functionality to have audio recordings instead of musical notation. These recordings could be cycled through randomly or they could be sequential.
+  The purpose of them is to allow the user to practice specific snippets of tracks repeatedly, if they are learning a song.
+- A user should be able to manually add iterations to a motif during a routine, if they wish to practice more at a motif in the moment.
+- Before planning implementation, all types of practice should be thought about.
+- Potential functionality: The user should be able to input a youtube link with a timestamp and duration. This then can act like an audio snippet that loops. 
+  This reduces friction for the user to be able to practice from a video they just watched.
