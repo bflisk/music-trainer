@@ -29,7 +29,19 @@ public final class RoutineRunner {
         let timeBase: TimeBase
     }
 
+    /// A self-graded attempt that waits for the tap of the user. It has no event yet.
+    private struct Waiting {
+        let running: InProgress
+        let heard: Performance
+        let responseTimeMs: Double?
+        let micClosed: Bool
+        let counted: Bool
+        let lapSerial: Int
+        var verdict: Verdict?
+    }
+
     public private(set) var status: RunStatus = .ready
+    public private(set) var wasPaused: Bool = false
     public private(set) var attempts: [AttemptEvent] = []
     public private(set) var laps: [LapEvent] = []
     public private(set) var skips: [SkipEvent] = []
@@ -47,6 +59,10 @@ public final class RoutineRunner {
     private var slotIndex = 0
     private var visit: Visit?
     private var current: InProgress?
+    private var lapSerial = 0
+    private var waiting: Waiting?
+    private var finalizeOnNext = false
+    private var pausedAt: Double?
 
     public init(routine: Routine, library: MotifLibrary, registry: PartRegistry, settings: RunSettings,
                 clock: any RunClock, route: any AudioRoute, media: any MediaLibrary,
@@ -73,8 +89,35 @@ public final class RoutineRunner {
     // MARK: Flow
 
     public func next() -> Segment {
-        if status == .finished || status == .quit { return .finished }
-        if let running = current { return .attempt(running.plan) }
+        if status == .paused { return .rest(seconds: 0) }
+        if status == .finished || status == .quit {
+            finalizeWaiting()
+            return .finished
+        }
+        if finalizeOnNext {
+            finalizeOnNext = false
+            finalizeWaiting()
+        }
+        let segment = advance()
+        switch segment {
+        case .countIn, .rest: finalizeOnNext = true
+        case .finished: finalizeWaiting()
+        default: break
+        }
+        return segment
+    }
+
+    private func advance() -> Segment {
+        if let running = current {
+            // After a resume, the kept plan comes after a count-in.
+            if var v = visit, v.countIn {
+                v.countIn = false
+                visit = v
+                let seconds = Transport.countInSeconds(running.timeBase)
+                if seconds > 0 { return .countIn(seconds: seconds) }
+            }
+            return .attempt(running.plan)
+        }
         status = .running
         while true {
             let run = slotRuns[slotIndex]
@@ -109,6 +152,7 @@ public final class RoutineRunner {
                     attempts: v.attemptsInLap, highestClean: v.progression.highestClean,
                     succeeded: v.progression.succeeded, isExtra: extra))
                 let hadManyAttempts = v.attemptsInLap > 1
+                lapSerial += 1
                 v.progress.lapsCompleted += 1
                 v.motifLap += 1
                 v.attemptsInLap = 0
@@ -161,6 +205,8 @@ public final class RoutineRunner {
     }
 
     public func finishAttempt(_ performance: Performance, responseTimeMs: Double?) {
+        if status == .paused { return }
+        if current != nil { finalizeWaiting() }
         guard let running = current, var v = visit else { return }
         let motif = slotRuns[running.plan.slotIndex].motif
         let needsMic = motif.response.provides.contains(.notesPerformance)
@@ -170,6 +216,19 @@ public final class RoutineRunner {
             heard = .none
         } else if case .choice(let label) = performance, running.plan.acceptedLabels.contains(label) {
             heard = .choice(running.plan.target.answerLabel)
+        }
+        if motif.evaluator.usesSelfGrade {
+            // The attempt counts for the lap now. Its event waits for the tap of the user.
+            motif.progression.record(.ungraded, state: &v.progression)
+            v.attemptsInLap += 1
+            v.rest = true
+            visit = v
+            waiting = Waiting(
+                running: running, heard: heard, responseTimeMs: responseTimeMs, micClosed: micClosed,
+                counted: isCounted(performance, plan: running.plan, motif: motif),
+                lapSerial: lapSerial, verdict: nil)
+            current = nil
+            return
         }
         let context = GradeContext(
             timeBase: running.timeBase, instrument: routine.instrument,
@@ -184,6 +243,44 @@ public final class RoutineRunner {
             counted: isCounted(performance, plan: running.plan, motif: motif),
             micClosedByRule: micClosed, gapDriftBpm: nil))
         current = nil
+    }
+
+    /// Sets the verdict of the waiting attempt. A second tap replaces the first. Nothing waits: no change.
+    public func selfGrade(_ verdict: Verdict) {
+        waiting?.verdict = verdict
+    }
+
+    /// Voids the attempt in progress. The runner keeps its plan.
+    public func pause() {
+        guard status == .running else { return }
+        finalizeWaiting()
+        status = .paused
+        wasPaused = true
+        pausedAt = clock.now
+    }
+
+    /// Returns false if the run is not paused, or if the pause was longer than the resume limit. A long pause ends the run as a quit.
+    public func resume() -> Bool {
+        guard status == .paused, let started = pausedAt else { return false }
+        pausedAt = nil
+        let length = clock.now - started
+        if length > settings.resumeLimitSeconds {
+            status = .quit
+            return false
+        }
+        if var v = visit {
+            if let first = v.firstAttemptTime { v.firstAttemptTime = first + length }
+            v.countIn = true
+            visit = v
+        }
+        status = .running
+        return true
+    }
+
+    public func quit() {
+        if status == .finished || status == .quit { return }
+        finalizeWaiting()
+        status = .quit
     }
 
     public func more() {
@@ -215,6 +312,27 @@ public final class RoutineRunner {
     }
 
     // MARK: Helpers
+
+    /// Grades the waiting attempt with its verdict and appends its event. No-op if nothing waits.
+    private func finalizeWaiting() {
+        guard let w = waiting else { return }
+        waiting = nil
+        let plan = w.running.plan
+        let motif = slotRuns[plan.slotIndex].motif
+        let context = GradeContext(
+            timeBase: w.running.timeBase, instrument: routine.instrument,
+            selfGrade: w.verdict, responseTimeMs: w.responseTimeMs)
+        let result = motif.evaluator.grade(w.heard, target: plan.gradedTarget, context: context)
+        attempts.append(AttemptEvent(
+            plan: plan, result: result, counted: w.counted, micClosedByRule: w.micClosed, gapDriftBpm: nil))
+        // With a verdict, in the same lap, and at the same step of the progression, the verdict now counts.
+        guard w.verdict != nil, w.lapSerial == lapSerial, var v = visit else { return }
+        var probe = v.progression
+        guard case .attempt(let value) = motif.progression.next(&probe), value == plan.value else { return }
+        motif.progression.record(result, state: &v.progression)
+        v.progression.attemptsInLap -= 1       // the attempt counted once already
+        visit = v
+    }
 
     /// Appends a skip event for the current slot, leaves the slot, and returns the skipped segment.
     private func recordSkip() -> Segment {
@@ -279,7 +397,8 @@ public final class RoutineRunner {
     }
 
     private func beginVisit(_ motif: PracticeModel.Motif) -> Visit {
-        Visit(
+        lapSerial += 1
+        return Visit(
             progression: motif.progression.begin(
                 base: motif.timeBase.baseValue, holdAtEnd: motif.endCondition.isTimeBased),
             progress: .start, motifLap: 1, attemptsInLap: 0, firstAttemptTime: nil, countIn: true, rest: false)
