@@ -35,7 +35,12 @@ public protocol Response: MotifPart {}
 
 public protocol Evaluator: MotifPart {
     var earnsPoints: Bool { get }
+    var usesSelfGrade: Bool { get }
     func grade(_ performance: Performance, target: Target, context: GradeContext) -> AttemptResult
+}
+
+public extension Evaluator {
+    var usesSelfGrade: Bool { false }
 }
 
 public protocol Progression: MotifPart {

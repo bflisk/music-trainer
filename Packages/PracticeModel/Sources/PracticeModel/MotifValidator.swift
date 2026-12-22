@@ -96,6 +96,13 @@ public enum MotifValidator {
                 issues.append(.settingOutOfRange(kind: "timeBase", key: descriptor.key))
             }
         }
+        for key in motif.timeBase.options.values.keys.sorted() {
+            guard let value = motif.timeBase.options.values[key],
+                  let descriptor = TimeBase.meteredOptions.first(where: { $0.key == key }) else { continue }
+            if !descriptor.advanced.allows(value) {
+                issues.append(.settingOutOfRange(kind: "timeBase", key: key))
+            }
+        }
         return issues
     }
 

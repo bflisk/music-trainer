@@ -27,4 +27,18 @@ final class TimeBaseTests: XCTestCase {
         XCTAssertNil(d.first { $0.key == "strict" }?.basic)
         XCTAssertNotNil(d.first { $0.key == "timeoutSeconds" }?.basic)
     }
+
+    func testMeteredOptions() {
+        let plain = TimeBase.metered(tempo: 100, beatsPerBar: 4, beatUnit: 4)
+        XCTAssertEqual(plain.options, .empty)
+        XCTAssertEqual(plain, TimeBase.standard(.metered))
+        let swung = TimeBase.metered(tempo: 100, beatsPerBar: 4, beatUnit: 4,
+                                     options: Settings(values: ["swingPercent": .number(66)]))
+        XCTAssertEqual(swung.options.number("swingPercent", TimeBase.meteredOptions), 66)
+        XCTAssertEqual(swung.withBaseValue(120).options, swung.options)
+        XCTAssertEqual(swung.withBaseValue(120).baseValue, 120)
+        XCTAssertEqual(TimeBase.standard(.free).options, .empty)
+        XCTAssertEqual(TimeBase.meteredOptions.count, 9)
+        for d in TimeBase.meteredOptions { XCTAssertEqual(d.problems(), [], d.key) }
+    }
 }

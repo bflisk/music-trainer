@@ -190,6 +190,7 @@ public struct SelfEvaluator: Evaluator {
 
     public var provides: Set<Capability> { [.verdict] }
     public var earnsPoints: Bool { false }
+    public var usesSelfGrade: Bool { true }
 
     public func grade(_ performance: Performance, target: Target, context: GradeContext) -> AttemptResult {
         AttemptResult(verdict: context.selfGrade, score: nil, measurements: [])

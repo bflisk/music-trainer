@@ -4,7 +4,7 @@ import MusicCore
 public enum TimeBaseKind: String, Codable, Sendable { case metered, clip, free }
 
 public enum TimeBase: Equatable, Hashable, Codable, Sendable {
-    case metered(tempo: Double, beatsPerBar: Int, beatUnit: Int)
+    case metered(tempo: Double, beatsPerBar: Int, beatUnit: Int, options: Settings = .empty)
     case clip(speed: Double, bpm: Double?, beatOffsetSeconds: Double, countInSeconds: Double)
     case free(timeoutSeconds: Double, pauseSeconds: Double, strict: Bool)
 
@@ -14,7 +14,7 @@ public enum TimeBase: Equatable, Hashable, Codable, Sendable {
     /// The fields as setting values, keyed like `descriptors(for:)`. A clip without a bpm gives 0.
     var settingValues: [String: SettingValue] {
         switch self {
-        case .metered(let tempo, let beatsPerBar, let beatUnit):
+        case .metered(let tempo, let beatsPerBar, let beatUnit, _):
             return ["tempo": .number(tempo), "beatsPerBar": .number(Double(beatsPerBar)),
                     "beatUnit": .number(Double(beatUnit))]
         case .clip(let speed, let bpm, let beatOffsetSeconds, let countInSeconds):
@@ -37,7 +37,7 @@ public enum TimeBase: Equatable, Hashable, Codable, Sendable {
     /// The tempo, the speed, or the timeout in seconds.
     public var baseValue: Double {
         switch self {
-        case .metered(let tempo, _, _): return tempo
+        case .metered(let tempo, _, _, _): return tempo
         case .clip(let speed, _, _, _): return speed
         case .free(let timeoutSeconds, _, _): return timeoutSeconds
         }
@@ -45,14 +45,45 @@ public enum TimeBase: Equatable, Hashable, Codable, Sendable {
 
     public func withBaseValue(_ value: Double) -> TimeBase {
         switch self {
-        case .metered(_, let beatsPerBar, let beatUnit):
-            return .metered(tempo: value, beatsPerBar: beatsPerBar, beatUnit: beatUnit)
+        case .metered(_, let beatsPerBar, let beatUnit, let options):
+            return .metered(tempo: value, beatsPerBar: beatsPerBar, beatUnit: beatUnit, options: options)
         case .clip(_, let bpm, let beatOffsetSeconds, let countInSeconds):
             return .clip(speed: value, bpm: bpm, beatOffsetSeconds: beatOffsetSeconds, countInSeconds: countInSeconds)
         case .free(_, let pauseSeconds, let strict):
             return .free(timeoutSeconds: value, pauseSeconds: pauseSeconds, strict: strict)
         }
     }
+
+    /// The extra options of a metered time base. Clip and free have none.
+    public var options: Settings {
+        switch self {
+        case .metered(_, _, _, let options): return options
+        case .clip, .free: return .empty
+        }
+    }
+
+    public static let meteredOptions: [SettingDescriptor] = {
+        let countIn = Constraint(range: 0...8, step: 1, choices: nil)
+        let rest = Constraint(range: -1...64, step: 1, choices: nil)
+        let swing = Constraint(range: 50...75, step: 1, choices: nil)
+        let swingUnit = Constraint(range: nil, step: nil, choices: [.text("eighth"), .text("sixteenth")])
+        let gapStart = Constraint(range: 0...64, step: 1, choices: nil)
+        let gapBars = Constraint(range: 1...16, step: 1, choices: nil)
+        return [
+            SettingDescriptor(key: "countInBars", defaultValue: .number(1), basic: countIn, advanced: countIn),
+            SettingDescriptor(key: "restBeats", defaultValue: .number(-1), basic: rest, advanced: rest),
+            SettingDescriptor(key: "swingPercent", defaultValue: .number(50), basic: swing, advanced: swing),
+            SettingDescriptor(key: "swingUnit", defaultValue: .text("eighth"), basic: swingUnit, advanced: swingUnit),
+            SettingDescriptor(key: "audibleClick", defaultValue: .bool(false),
+                              basic: Constraint.anyBool, advanced: Constraint.anyBool),
+            SettingDescriptor(key: "timingOffsetMs", defaultValue: .number(0), basic: nil,
+                              advanced: Constraint(range: -200...200, step: 1, choices: nil)),
+            SettingDescriptor(key: "clickPattern", defaultValue: .text(""), basic: nil,
+                              advanced: Constraint(range: nil, step: nil, choices: nil)),
+            SettingDescriptor(key: "gapStartBar", defaultValue: .number(0), basic: nil, advanced: gapStart),
+            SettingDescriptor(key: "gapBars", defaultValue: .number(2), basic: nil, advanced: gapBars),
+        ]
+    }()
 
     public static func descriptors(for kind: TimeBaseKind) -> [SettingDescriptor] {
         switch kind {

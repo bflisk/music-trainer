@@ -36,4 +36,11 @@ final class StandardPartsTests: XCTestCase {
         XCTAssertTrue(NotationPrompt(settings: Settings(values: ["disclosure": .text("heard")])).provides.contains(.promptEndsBeforeAnswer))
         XCTAssertFalse(NotationPrompt(settings: .empty).provides.contains(.promptEndsBeforeAnswer))
     }
+
+    func testOnlyTheSelfEvaluatorUsesTheSelfGrade() {
+        XCTAssertTrue(SelfEvaluator(settings: .empty).usesSelfGrade)
+        XCTAssertFalse(NoEvaluator(settings: .empty).usesSelfGrade)
+        let c = GradeContext(timeBase: .standard(.free), instrument: .guitar6, selfGrade: nil)
+        XCTAssertNil(c.responseTimeMs)
+    }
 }

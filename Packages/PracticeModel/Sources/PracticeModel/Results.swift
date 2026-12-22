@@ -54,9 +54,12 @@ public struct GradeContext: Equatable, Sendable {
     public let instrument: Instrument
     public let selfGrade: Verdict?     // the tap of the user, if one arrived
 
-    public init(timeBase: TimeBase, instrument: Instrument, selfGrade: Verdict?) {
+    public let responseTimeMs: Double? // the time of a tap answer
+
+    public init(timeBase: TimeBase, instrument: Instrument, selfGrade: Verdict?, responseTimeMs: Double? = nil) {
         self.timeBase = timeBase
         self.instrument = instrument
         self.selfGrade = selfGrade
+        self.responseTimeMs = responseTimeMs
     }
 }

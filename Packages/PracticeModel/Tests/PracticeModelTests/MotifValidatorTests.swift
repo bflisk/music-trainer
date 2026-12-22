@@ -83,4 +83,12 @@ final class MotifValidatorTests: XCTestCase {
         m.timeBase = .standard(.metered); m.endCondition = LapCount(settings: Settings(values: ["laps": .number(100)]))
         XCTAssertEqual(v(m), [.settingOutOfRange(kind: "lapCount", key: "laps")])
     }
+
+    func testMeteredOptionsAreChecked() {
+        var m = Fixtures.noteQuiz()
+        m.timeBase = .metered(tempo: 100, beatsPerBar: 4, beatUnit: 4,
+                              options: Settings(values: ["swingPercent": .number(90)]))
+        XCTAssertEqual(MotifValidator.validate(m, instrument: .guitar6, media: []),
+                       [.settingOutOfRange(kind: "timeBase", key: "swingPercent")])
+    }
 }
