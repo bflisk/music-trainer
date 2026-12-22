@@ -71,7 +71,7 @@ The Orchestrator Instructions of `2026-11-30-slice-1-detection-probe.md` apply: 
 
 - **Branch.** Create `practice-model` from `slice-1-detection-probe`.
 - **Commit message.** `feat(model): task N <name>`.
-- **Models.** Tasks 9, 10, 13, and 14: `opus`. All other tasks: `sonnet`. Static review of every task: `sonnet`, fresh context.
+- **Models.** Every implementer and every reviewer: `sonnet`. The owner set `sonnet` as the maximum for subagents on 2026-12-22.
 
 | Wave | Tasks | Then |
 |---|---|---|
