@@ -8,7 +8,9 @@ public final class RoutineRunner {
     private struct SlotRun {
         let motif: PracticeModel.Motif
         let items: [PoolItem]
+        let labels: [String]
         var selectorState: SelectorState
+        var passCounter = 0
     }
 
     /// State of one visit of a slot.
@@ -62,8 +64,8 @@ public final class RoutineRunner {
         var runs: [SlotRun] = []
         for slot in routine.slots {
             let motif = try routine.effectiveMotif(for: slot, library: library, registry: registry)
-            let items = motif.pool.expanded(for: routine.instrument).items
-            runs.append(SlotRun(motif: motif, items: items, selectorState: .start))
+            let expansion = motif.pool.expanded(for: routine.instrument)
+            runs.append(SlotRun(motif: motif, items: expansion.items, labels: expansion.labels, selectorState: .start))
         }
         self.slotRuns = runs
     }
@@ -77,6 +79,7 @@ public final class RoutineRunner {
         while true {
             let run = slotRuns[slotIndex]
             let motif = run.motif
+            if visit == nil, let skipped = skipForMissingMedia(run) { return skipped }
             var v = visit ?? beginVisit(motif)
 
             // Step 1: the elapsed time of the visit.
@@ -146,10 +149,7 @@ public final class RoutineRunner {
                     from: run.items, state: &selectorState, stats: stats, random: &random)
                 slotRuns[slotIndex].selectorState = selectorState
                 guard let pickedIndex = picked, pickedIndex >= 0, pickedIndex < run.items.count else {
-                    // Task 10 defines what happens when the selector returns nil. For now the runner leaves the slot.
-                    visit = nil
-                    if leaveSlot() { return .finished }
-                    continue
+                    return recordSkip()
                 }
                 let plan = makePlan(motif: motif, item: run.items[pickedIndex], value: value, visit: v)
                 if v.firstAttemptTime == nil { v.firstAttemptTime = clock.now }
@@ -163,10 +163,18 @@ public final class RoutineRunner {
     public func finishAttempt(_ performance: Performance, responseTimeMs: Double?) {
         guard let running = current, var v = visit else { return }
         let motif = slotRuns[running.plan.slotIndex].motif
+        let needsMic = motif.response.provides.contains(.notesPerformance)
+        let micClosed = needsMic && !running.plan.micOpen
+        var heard = performance
+        if micClosed {
+            heard = .none
+        } else if case .choice(let label) = performance, running.plan.acceptedLabels.contains(label) {
+            heard = .choice(running.plan.target.answerLabel)
+        }
         let context = GradeContext(
             timeBase: running.timeBase, instrument: routine.instrument,
             selfGrade: nil, responseTimeMs: responseTimeMs)
-        let result = motif.evaluator.grade(performance, target: running.plan.gradedTarget, context: context)
+        let result = motif.evaluator.grade(heard, target: running.plan.gradedTarget, context: context)
         motif.progression.record(result, state: &v.progression)
         v.attemptsInLap += 1
         v.rest = true
@@ -174,7 +182,7 @@ public final class RoutineRunner {
         attempts.append(AttemptEvent(
             plan: running.plan, result: result,
             counted: isCounted(performance, plan: running.plan, motif: motif),
-            micClosedByRule: false, gapDriftBpm: nil))
+            micClosedByRule: micClosed, gapDriftBpm: nil))
         current = nil
     }
 
@@ -188,7 +196,87 @@ public final class RoutineRunner {
         visit = v
     }
 
+    /// The slots whose motif needs the mic and plays app audio in at least one pass kind, if the route has no headphones.
+    public func slotsNeedingHeadphones() -> [Int] {
+        if route.headphones { return [] }
+        var result: [Int] = []
+        for (index, run) in slotRuns.enumerated() {
+            let motif = run.motif
+            guard motif.response.provides.contains(.notesPerformance) else { continue }
+            var kinds: [PassKind] = [.normal]
+            if let counts = passCounts(motif.prompt), counts.audible + counts.silent > 0 {
+                kinds = []
+                if counts.audible > 0 { kinds.append(.audible) }
+                if counts.silent > 0 { kinds.append(.silent) }
+            }
+            if kinds.contains(where: { self.hasAppAudio(motif, passKind: $0) }) { result.append(index) }
+        }
+        return result
+    }
+
     // MARK: Helpers
+
+    /// Appends a skip event for the current slot, leaves the slot, and returns the skipped segment.
+    private func recordSkip() -> Segment {
+        let index = slotIndex
+        skips.append(SkipEvent(slotIndex: index, routineLap: routineLap, motifID: slotRuns[index].motif.id))
+        _ = leaveSlot()
+        return .skipped(slotIndex: index)
+    }
+
+    /// On the first step of a visit: skips the slot if a clip target of the pool has no media.
+    private func skipForMissingMedia(_ run: SlotRun) -> Segment? {
+        for item in run.items {
+            if case .clip(let clip) = item.target, media.resolve(clip.media) == nil {
+                return recordSkip()
+            }
+        }
+        return nil
+    }
+
+    /// The counts of audible and silent passes, or nil if the prompt has no such settings.
+    private func passCounts(_ prompt: any Prompt) -> (audible: Int, silent: Int)? {
+        let descriptors = type(of: prompt).descriptors
+        guard descriptors.contains(where: { $0.key == "audiblePasses" }),
+              descriptors.contains(where: { $0.key == "silentPasses" }) else { return nil }
+        return (prompt.settings.integer("audiblePasses", descriptors), prompt.settings.integer("silentPasses", descriptors))
+    }
+
+    /// The pass kind of the next plan of the current slot. The counter of the slot grows by 1.
+    private func nextPassKind(_ motif: PracticeModel.Motif) -> PassKind {
+        guard let counts = passCounts(motif.prompt) else { return .normal }
+        let counter = slotRuns[slotIndex].passCounter
+        slotRuns[slotIndex].passCounter += 1
+        let cycle = counts.audible + counts.silent
+        if cycle <= 0 { return .normal }
+        return counter % cycle < counts.audible ? .audible : .silent
+    }
+
+    private func hasAppAudio(_ motif: PracticeModel.Motif, passKind: PassKind) -> Bool {
+        switch passKind {
+        case .audible: return true
+        case .silent: return false
+        case .normal:
+            if motif.prompt.provides.contains(.audibleDuringAnswer) { return true }
+            return motif.timeBase.options.bool("audibleClick", TimeBase.meteredOptions)
+        }
+    }
+
+    /// A root from the valid roots of the interval, chosen with the random source, and its answer. Nil if no root is valid.
+    private func intervalRoot(semitones: Int, ascending: Bool) -> (root: Pitch, answer: Pitch)? {
+        let range = routine.instrument.range
+        let offset = ascending ? semitones : -semitones
+        var roots: [Int] = []
+        if range.low.midi <= range.high.midi {
+            for midi in range.low.midi...range.high.midi where range.contains(Pitch(midi: midi + offset)) {
+                roots.append(midi)
+            }
+        }
+        if roots.isEmpty { return nil }
+        let index = min(Int(random.nextUnit() * Double(roots.count)), roots.count - 1)
+        let root = Pitch(midi: roots[index])
+        return (root, root.transposed(by: offset))
+    }
 
     private func beginVisit(_ motif: PracticeModel.Motif) -> Visit {
         Visit(
@@ -221,17 +309,35 @@ public final class RoutineRunner {
 
     private func makePlan(motif: PracticeModel.Motif, item: PoolItem, value: Double, visit v: Visit) -> AttemptPlan {
         let timeBase = motif.timeBase.withBaseValue(value)
+        // The random source is used in this order: the selector, the root of an interval, the buttons.
+        let passKind = nextPassKind(motif)
+        let needsMic = motif.response.provides.contains(.notesPerformance)
+        let micOpen = needsMic && (route.headphones || !hasAppAudio(motif, passKind: passKind))
+        var gradedTarget = item.target
+        var referencePitch: Pitch?
+        if case .interval(let semitones, let ascending) = item.target,
+           let found = intervalRoot(semitones: semitones, ascending: ascending) {
+            referencePitch = found.root
+            gradedTarget = .note(pitchClass: found.answer.pitchClass, octave: found.answer.octave)
+        }
+        var acceptedLabels: [String] = []
+        var buttons: [String] = []
+        if motif.response.provides.contains(.choicePerformance) {
+            acceptedLabels = ChoiceEvaluator.acceptedLabels(for: item.target, in: motif.pool.targets)
+            buttons = TapQuiz.buttons(
+                labels: slotRuns[slotIndex].labels, target: item.target.answerLabel, random: &random)
+        }
         return AttemptPlan(
             slotIndex: slotIndex, motifID: motif.id, contentVersion: motif.contentVersion,
             routineLap: routineLap, motifLap: v.motifLap, itemID: item.id,
-            target: item.target, gradedTarget: item.target, referencePitch: nil,
-            value: value, base: motif.timeBase.baseValue, passKind: .normal,
-            micOpen: motif.response.provides.contains(.notesPerformance),
+            target: item.target, gradedTarget: gradedTarget, referencePitch: referencePitch,
+            value: value, base: motif.timeBase.baseValue, passKind: passKind,
+            micOpen: micOpen,
             isExtra: motif.endCondition.isComplete(withoutExtras(v.progress)),
             promptSeconds: Transport.promptSeconds(
                 target: item.target, timeBase: timeBase, prompt: motif.prompt, settings: settings),
             listenSeconds: Transport.listenSeconds(target: item.target, timeBase: timeBase, prompt: motif.prompt),
-            acceptedLabels: [], buttons: [])
+            acceptedLabels: acceptedLabels, buttons: buttons)
     }
 
     private func isCounted(_ performance: Performance, plan: AttemptPlan, motif: PracticeModel.Motif) -> Bool {
