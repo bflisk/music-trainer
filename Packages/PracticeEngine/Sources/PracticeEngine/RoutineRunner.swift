@@ -134,6 +134,7 @@ public final class RoutineRunner {
 
             // Step 2: the end condition.
             if motif.endCondition.isComplete(v.progress) {
+                recordFinalLap(v)
                 if leaveSlot() { return .finished }
                 continue
             }
@@ -241,7 +242,7 @@ public final class RoutineRunner {
         attempts.append(AttemptEvent(
             plan: running.plan, result: result,
             counted: isCounted(performance, plan: running.plan, motif: motif),
-            micClosedByRule: micClosed, gapDriftBpm: nil))
+            micClosedByRule: micClosed, gapDriftBpm: gapDriftBpm(running: running, result: result)))
         current = nil
     }
 
@@ -311,7 +312,84 @@ public final class RoutineRunner {
         return result
     }
 
+    /// The summary of the run so far. The score is nil if the run paused or did not finish.
+    public func summary() -> RunSummary {
+        var slotScores: [Double?] = []
+        var withoutPoints = 0
+        for (index, run) in slotRuns.enumerated() {
+            guard run.motif.evaluator.earnsPoints else {
+                slotScores.append(nil)
+                withoutPoints += 1
+                continue
+            }
+            let goalRamp = run.motif.progression.requires.contains(.verdict)
+            var total = 0.0
+            for lap in laps where lap.slotIndex == index {
+                let ofLap = attempts.filter {
+                    $0.plan.slotIndex == lap.slotIndex && $0.plan.routineLap == lap.routineLap
+                        && $0.plan.motifLap == lap.motifLap
+                }
+                total += RunScore.lapScore(attempts: ofLap, lap: lap, goalRamp: goalRamp)
+            }
+            slotScores.append(total)
+        }
+        let everyAttemptCounted = attempts.allSatisfy { $0.counted }
+        let finished = status == .finished
+        var score: Double?
+        if finished && !wasPaused {
+            score = slotScores.compactMap { $0 }.reduce(0, +)
+        }
+        return RunSummary(
+            status: status, wasPaused: wasPaused, everyAttemptCounted: everyAttemptCounted,
+            streakEligible: finished && everyAttemptCounted, score: score, slotScores: slotScores,
+            motifsWithoutPoints: withoutPoints)
+    }
+
     // MARK: Helpers
+
+    /// Records the last lap of a visit that the end condition ended, if no lap event covers its attempts.
+    /// The lap is extra if its last attempt was extra. At this moment the end condition is always complete, so the end condition cannot tell.
+    private func recordFinalLap(_ v: Visit) {
+        guard v.attemptsInLap > 0 else { return }
+        let covered = laps.contains {
+            $0.slotIndex == slotIndex && $0.routineLap == routineLap && $0.motifLap == v.motifLap
+        }
+        if covered { return }
+        var plans = attempts.map { $0.plan }
+        if let w = waiting { plans.append(w.running.plan) }
+        let last = plans.last(where: {
+            $0.slotIndex == slotIndex && $0.routineLap == routineLap && $0.motifLap == v.motifLap
+        })
+        laps.append(LapEvent(
+            slotIndex: slotIndex, routineLap: routineLap, motifLap: v.motifLap,
+            attempts: v.attemptsInLap, highestClean: v.progression.highestClean,
+            succeeded: v.progression.succeeded, isExtra: last?.isExtra ?? false))
+    }
+
+    /// The drift in the gap of a metered phrase attempt, or nil in every other case.
+    private func gapDriftBpm(running: InProgress, result: AttemptResult) -> Double? {
+        guard case .metered = running.timeBase, case .phrase(let phrase) = running.plan.gradedTarget else { return nil }
+        let options = running.timeBase.options
+        let startBar = options.integer("gapStartBar", TimeBase.meteredOptions)
+        guard startBar > 0 else { return nil }
+        let barMs = Transport.barSeconds(running.timeBase) * 1000
+        let gapStart = Double(startBar - 1) * barMs
+        let gapEnd = gapStart + Double(options.integer("gapBars", TimeBase.meteredOptions)) * barMs
+        let targetTimes = RhythmGrid(timeBase: running.timeBase).targetTimesMs(phrase)
+        var errors: [Double] = []
+        var times: [Double] = []
+        for measurement in result.measurements {
+            guard let index = measurement.targetIndex, index >= 0, index < targetTimes.count,
+                  let error = measurement.timingErrorMs else { continue }
+            let t = targetTimes[index]
+            if t >= gapStart && t < gapEnd {
+                errors.append(error)
+                times.append(t)
+            }
+        }
+        return GapDrift.bpm(
+            errorsMs: errors, timesMs: times, tempo: running.plan.value, minimumNotes: settings.gapMinimumNotes)
+    }
 
     /// Grades the waiting attempt with its verdict and appends its event. No-op if nothing waits.
     private func finalizeWaiting() {
