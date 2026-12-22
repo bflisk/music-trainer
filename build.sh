@@ -6,6 +6,12 @@ mkdir -p build-logs
 (cd Packages/DetectorKit && swift test 2>&1) > build-logs/kit-test.log
 echo "kit tests exit: $?" >> build-logs/kit-test.log
 
+(cd Packages/MusicCore && swift test 2>&1) > build-logs/core-test.log
+echo "core tests exit: $?" >> build-logs/core-test.log
+
+(cd Packages/PracticeModel && swift test 2>&1) > build-logs/model-test.log
+echo "model tests exit: $?" >> build-logs/model-test.log
+
 rm -rf MusicTrainerProbe.xcodeproj
 xcodegen generate > build-logs/xcodegen.log 2>&1
 XCODEGEN_EXIT=$?
@@ -28,4 +34,4 @@ xcodebuild -version > build-logs/toolchain.log 2>&1
 swift --version >> build-logs/toolchain.log 2>&1
 xcode-select -p >> build-logs/toolchain.log 2>&1
 
-tail -n 5 build-logs/kit-test.log build-logs/xcodegen.log build-logs/app-build.log
+tail -n 5 build-logs/kit-test.log build-logs/core-test.log build-logs/model-test.log build-logs/xcodegen.log build-logs/app-build.log
