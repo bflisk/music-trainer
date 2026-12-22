@@ -37,3 +37,26 @@ struct TableStats: ItemStats {
     init(_ table: [String: [Verdict]]) { self.table = table }
     func recentVerdicts(itemID: String) -> [Verdict] { table[itemID] ?? [] }
 }
+
+enum Fixtures {
+    static func noteQuiz(id: UUID = UUID()) -> Motif {
+        Motif(
+            id: id, name: "Note quiz", contentVersion: 1, timeBase: .standard(.free),
+            prompt: NoteNamePrompt(settings: .empty), response: MicResponse(settings: .empty),
+            evaluator: FakeDetectorEvaluator(settings: .empty), progression: FixedTempo(settings: .empty),
+            endCondition: LapCount(settings: .empty), selector: RandomSelector(settings: .empty),
+            pool: Pool(
+                targets: [.note(pitchClass: 2, octave: nil), .note(pitchClass: 4, octave: nil), .note(pitchClass: 6, octave: nil)],
+                transposition: [], inversions: false))
+    }
+
+    static func registry() -> PartRegistry {
+        var registry = PartRegistry.standard
+        do {
+            try registry.register(FakeDetectorEvaluator.self, axis: .evaluator)
+        } catch {
+            preconditionFailure("Fixtures registry: \(error)")
+        }
+        return registry
+    }
+}
