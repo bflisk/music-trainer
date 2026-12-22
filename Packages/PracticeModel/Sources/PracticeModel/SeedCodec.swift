@@ -200,7 +200,7 @@ public struct SeedCodec: Sendable {
 
     public func pack(_ document: SeedDocument) throws -> String {
         let json = try Self.makeEncoder().encode(document)
-        let compressed = Data(try (json as NSData).compressed(using: .zlib))
+        let compressed = try (json as NSData).compressed(using: .zlib) as Data
         let text = compressed.base64EncodedString()
             .replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_")
@@ -219,7 +219,7 @@ public struct SeedCodec: Sendable {
 
         let json: Data
         do {
-            json = Data(try (compressed as NSData).decompressed(using: .zlib))
+            json = try (compressed as NSData).decompressed(using: .zlib) as Data
         } catch {
             throw SeedError.notASeed
         }
