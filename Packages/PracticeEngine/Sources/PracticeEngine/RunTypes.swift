@@ -69,6 +69,11 @@ public struct AttemptEvent: Equatable, Sendable {
     }
 }
 
+/// One lap of a motif.
+/// `highestClean` and `succeeded` do not include the late verdict of the last attempt of the lap.
+/// The `AttemptEvent` of that attempt carries its verdict.
+/// A lap that the runner records when a time limit ends the motif is partial.
+/// For such a lap, `succeeded == false` does not mean that the ramp failed.
 public struct LapEvent: Equatable, Sendable {
     public let slotIndex: Int
     public let routineLap: Int

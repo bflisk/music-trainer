@@ -67,10 +67,29 @@ final class RunnerControlTests: XCTestCase {
         XCTAssertEqual(r.next(), .rest(seconds: 2))
         r.selfGrade(.fail); r.selfGrade(.pass)                                // the second tap replaces the first
         guard case .attempt = r.next() else { return XCTFail() }
-        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
+        XCTAssertEqual(r.attempts.count, 0)                                   // attempt 1 still waits
         r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
         XCTAssertEqual(r.next(), .finished)
         XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass, nil])
+    }
+
+    func testATapDuringTheNextAttemptGradesTheAttemptBefore() {
+        let chords = Pool(targets: [.chord(Chord(root: 0, quality: q("maj"), inversion: 0)), .chord(Chord(root: 7, quality: q("maj"), inversion: 0))],
+                          transposition: [], inversions: false)
+        let r = Make.runner([Make.motif("chordChanges", pool: chords, timeBase: m120, laps: 2)])
+        _ = r.next()                                                          // the count-in
+        guard case .attempt = r.next() else { return XCTFail() }
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // attempt 1 waits
+        XCTAssertEqual(r.next(), .rest(seconds: 2))
+        guard case .attempt = r.next() else { return XCTFail() }              // attempt 2 has begun
+        r.selfGrade(.pass)                                                    // the tap grades attempt 1
+        XCTAssertEqual(r.attempts.count, 0)
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
+        r.selfGrade(.fail)                                                    // the tap grades attempt 2
+        XCTAssertEqual(r.next(), .finished)
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass, .fail])
     }
 
     func testATapWithNothingWaitingIsIgnored() {                              // Review Focus 5

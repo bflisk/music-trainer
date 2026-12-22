@@ -50,6 +50,28 @@ final class RunnerPlanTests: XCTestCase {
         XCTAssertEqual(down.gradedTarget, .note(pitchClass: 4, octave: 2))    // MIDI 40
     }
 
+    func testATapQuizOfIntervalsGradesTheAnswerLabel() {
+        let pool = Pool(targets: [.interval(semitones: 4, ascending: true), .interval(semitones: 7, ascending: true)], transposition: [], inversions: false)
+        var m = Make.motif("earQuiz", pool: pool, laps: 2)
+        m.prompt = IntervalPrompt(settings: .empty)
+        let r = Make.runner([Make.ordered(m)])
+        guard case .attempt(let plan) = r.next() else { return XCTFail() }
+        XCTAssertEqual(plan.gradedTarget, plan.target)                        // no mic, so no note target
+        XCTAssertEqual(plan.referencePitch, Pitch(midi: 40))                  // the host still needs the root
+        r.finishAttempt(.choice(plan.target.answerLabel), responseTimeMs: nil)
+        XCTAssertEqual(r.attempts[0].result.verdict, .pass)
+    }
+
+    func testAnIntervalBeyondTheRangeHasNoReferencePitch() {
+        for target in [Target.interval(semitones: Int.max, ascending: true), Target.interval(semitones: Int.min, ascending: false)] {
+            let pool = Pool(targets: [target], transposition: [], inversions: false)
+            let r = Make.runner([Make.motif("intervalQuiz", pool: pool)])
+            guard case .attempt(let plan) = r.next() else { return XCTFail() }
+            XCTAssertNil(plan.referencePitch)
+            XCTAssertEqual(plan.gradedTarget, target)
+        }
+    }
+
     func testClipPassesAlternateAndTheMicFollowsTheRoute() {
         func loop(headphones: Bool) -> RoutineRunner {
             var m = Make.motif("mediaLoop", pool: clipPool(id: UUID()), laps: 4)
@@ -100,6 +122,12 @@ final class RunnerPlanTests: XCTestCase {
     func testAnEmptyPoolSkipsTheMotif() {                                     // Review Focus 3
         let empty = Pool(targets: [], transposition: [], inversions: false)
         let r = Make.runner([Make.motif("noteQuiz", pool: empty), Make.motif("noteQuiz", pool: Make.notes([0]))])
+        XCTAssertEqual(segments(r, answer: Make.played(48, at: 0)), ["skipped 0", "attempt", "finished"])
+    }
+
+    func testAnEmptyPoolSkipsTheMotifBeforeItsCountIn() {
+        let empty = Pool(targets: [], transposition: [], inversions: false)
+        let r = Make.runner([Make.motif("phrase", pool: empty, timeBase: m120), Make.motif("noteQuiz", pool: Make.notes([0]))])
         XCTAssertEqual(segments(r, answer: Make.played(48, at: 0)), ["skipped 0", "attempt", "finished"])
     }
 

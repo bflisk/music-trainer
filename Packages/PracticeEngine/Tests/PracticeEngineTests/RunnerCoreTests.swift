@@ -99,6 +99,19 @@ final class RunnerCoreTests: XCTestCase {
         XCTAssertEqual(r.attempts.count, 1)
     }
 
+    func testTheSelectorSeesTheVerdictsOfTheRun() {
+        var m = Make.motif("noteQuiz", pool: Make.notes([0, 2]), laps: 4)
+        m.selector = WeightedSelector(settings: Settings(values: ["excludePrevious": .bool(false)]))
+        let r = Make.runner([m], random: [0, 0.3])
+        guard case .attempt(let first) = r.next() else { return XCTFail() }
+        XCTAssertEqual(first.itemID, "0/0/0")                                 // weights 3 and 3, and 0 x 6 = 0
+        r.finishAttempt(Make.played(48, at: 800), responseTimeMs: nil)
+        XCTAssertEqual(r.attempts[0].result.verdict, .pass)
+        _ = r.next()                                                          // the rest
+        guard case .attempt(let second) = r.next() else { return XCTFail() }
+        XCTAssertEqual(second.itemID, "1/0/0")                                // weights 1 and 3, and 0.3 x 4 = 1.2
+    }
+
     func testInvalidRoutines() {
         let m = Make.motif("noteQuiz", pool: Make.notes([0]))
         let library = MotifLibrary(motifs: [m.id: m])

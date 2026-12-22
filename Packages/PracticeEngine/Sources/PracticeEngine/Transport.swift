@@ -47,7 +47,7 @@ public enum Transport {
     // MARK: Lengths
 
     public static func barSeconds(_ timeBase: TimeBase) -> Double {
-        guard case .metered(let tempo, let beatsPerBar, _, _) = timeBase, tempo > 0, tempo.isFinite else { return 0 }
+        guard case .metered(let tempo, let beatsPerBar, _, _) = timeBase, tempo > 0, tempo.isFinite, beatsPerBar > 0 else { return 0 }
         return Double(beatsPerBar) * 60 / tempo
     }
 
@@ -91,7 +91,8 @@ public enum Transport {
             switch target {
             case .phrase(let phrase):
                 if beatsPerBar > 0 {
-                    bars = max(1, Int((RhythmGrid.lengthBeats(phrase) / Double(beatsPerBar)).rounded(.up)))
+                    let raw = (RhythmGrid.lengthBeats(phrase) / Double(beatsPerBar)).rounded(.up)
+                    bars = raw.isNaN ? 1 : Int(min(max(raw, 1), Double(maximumCues)))
                 }
             case .chord:
                 if let perChord = promptInteger("barsPerChord", prompt) { bars = perChord }
@@ -133,7 +134,8 @@ public enum Transport {
               tempo > 0, tempo.isFinite, beatsPerBar > 0 else { return [] }
         let bars = options.integer("countInBars", TimeBase.meteredOptions)
         let pattern = Array(options.text("clickPattern", TimeBase.meteredOptions))
-        let total = min(max(0, bars) * beatsPerBar, maximumCues)
+        let product = max(0, bars).multipliedReportingOverflow(by: beatsPerBar)
+        let total = product.overflow ? maximumCues : min(product.partialValue, maximumCues)
         var cues: [Cue] = []
         for beat in 0..<total {
             if let kind = clickKind(beatInBar: beat % beatsPerBar, pattern: pattern) {
@@ -169,7 +171,9 @@ public enum Transport {
                   let clip = clip, clip.start.isFinite, clip.end.isFinite, offset.isFinite,
                   clip.end > clip.start else { return [] }
             let period = 60 / bpm
-            var k = Int(((clip.start - offset) / period).rounded(.up))
+            let first = ((clip.start - offset) / period).rounded(.up)
+            guard abs(first) <= Double(maximumCues) else { return [] }
+            var k = Int(first)
             var cues: [Cue] = []
             var count = 0
             while count < maximumCues {

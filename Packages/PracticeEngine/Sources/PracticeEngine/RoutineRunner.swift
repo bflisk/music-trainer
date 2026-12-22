@@ -11,6 +11,18 @@ public final class RoutineRunner {
         let labels: [String]
         var selectorState: SelectorState
         var passCounter = 0
+        /// The verdicts of this run by item ID. The selector reads them after the caller stats.
+        var verdicts: [String: [Verdict]] = [:]
+    }
+
+    /// The stats of the caller joined with the verdicts of the current run.
+    private struct JoinedStats: ItemStats {
+        let base: (any ItemStats)?
+        let overlay: [String: [Verdict]]
+
+        func recentVerdicts(itemID: String) -> [Verdict] {
+            (base?.recentVerdicts(itemID: itemID) ?? []) + (overlay[itemID] ?? [])
+        }
     }
 
     /// State of one visit of a slot.
@@ -22,6 +34,8 @@ public final class RoutineRunner {
         var firstAttemptTime: Double?
         var countIn: Bool
         var rest: Bool
+        /// True if the last attempt that started in the open lap was an extra attempt.
+        var lastAttemptExtra = false
     }
 
     private struct InProgress {
@@ -61,7 +75,6 @@ public final class RoutineRunner {
     private var current: InProgress?
     private var lapSerial = 0
     private var waiting: Waiting?
-    private var finalizeOnNext = false
     private var pausedAt: Double?
 
     public init(routine: Routine, library: MotifLibrary, registry: PartRegistry, settings: RunSettings,
@@ -88,22 +101,18 @@ public final class RoutineRunner {
 
     // MARK: Flow
 
+    /// Returns the next segment.
+    /// A self-graded attempt waits for the tap of the user until the next `finishAttempt`, `pause`, `quit`, or `.finished`, or until the next visit of a slot starts.
+    /// The host must call `more()` and `selfGrade()` before the `next()` that follows the final attempt of a motif.
+    /// That `next()` closes the last lap and leaves the slot. It can also finish the run.
     public func next() -> Segment {
         if status == .paused { return .rest(seconds: 0) }
         if status == .finished || status == .quit {
             finalizeWaiting()
             return .finished
         }
-        if finalizeOnNext {
-            finalizeOnNext = false
-            finalizeWaiting()
-        }
         let segment = advance()
-        switch segment {
-        case .countIn, .rest: finalizeOnNext = true
-        case .finished: finalizeWaiting()
-        default: break
-        }
+        if case .finished = segment { finalizeWaiting() }
         return segment
     }
 
@@ -147,11 +156,10 @@ public final class RoutineRunner {
                     if leaveSlot() { return .finished }
                     continue
                 }
-                let extra = motif.endCondition.isComplete(withoutExtras(v.progress))
                 laps.append(LapEvent(
                     slotIndex: slotIndex, routineLap: routineLap, motifLap: v.motifLap,
                     attempts: v.attemptsInLap, highestClean: v.progression.highestClean,
-                    succeeded: v.progression.succeeded, isExtra: extra))
+                    succeeded: v.progression.succeeded, isExtra: v.lastAttemptExtra))
                 let hadManyAttempts = v.attemptsInLap > 1
                 lapSerial += 1
                 v.progress.lapsCompleted += 1
@@ -190,14 +198,16 @@ public final class RoutineRunner {
 
                 // Step 6: the plan.
                 var selectorState = run.selectorState
+                let joined = JoinedStats(base: stats, overlay: slotRuns[slotIndex].verdicts)
                 let picked = motif.selector.pick(
-                    from: run.items, state: &selectorState, stats: stats, random: &random)
+                    from: run.items, state: &selectorState, stats: joined, random: &random)
                 slotRuns[slotIndex].selectorState = selectorState
                 guard let pickedIndex = picked, pickedIndex >= 0, pickedIndex < run.items.count else {
                     return recordSkip()
                 }
                 let plan = makePlan(motif: motif, item: run.items[pickedIndex], value: value, visit: v)
                 if v.firstAttemptTime == nil { v.firstAttemptTime = clock.now }
+                v.lastAttemptExtra = plan.isExtra
                 visit = v
                 current = InProgress(plan: plan, timeBase: motif.timeBase.withBaseValue(value))
                 return .attempt(plan)
@@ -205,8 +215,9 @@ public final class RoutineRunner {
         }
     }
 
+    /// Records the end of the attempt in progress. The call has no effect unless the run is running.
     public func finishAttempt(_ performance: Performance, responseTimeMs: Double?) {
-        if status == .paused { return }
+        guard status == .running else { return }
         if current != nil { finalizeWaiting() }
         guard let running = current, var v = visit else { return }
         let motif = slotRuns[running.plan.slotIndex].motif
@@ -236,6 +247,7 @@ public final class RoutineRunner {
             selfGrade: nil, responseTimeMs: responseTimeMs)
         let result = motif.evaluator.grade(heard, target: running.plan.gradedTarget, context: context)
         motif.progression.record(result, state: &v.progression)
+        recordVerdict(result, plan: running.plan)
         v.attemptsInLap += 1
         v.rest = true
         visit = v
@@ -284,6 +296,9 @@ public final class RoutineRunner {
         status = .quit
     }
 
+    /// Adds the extra laps or the extra seconds of the "more" button to the active motif.
+    /// The host must call it before the `next()` that follows the final attempt of a motif.
+    /// That `next()` leaves the slot, so a later call adds laps to the next motif, or has no effect after the last motif.
     public func more() {
         guard status == .running, var v = visit else { return }
         if slotRuns[slotIndex].motif.endCondition.isTimeBased {
@@ -313,6 +328,7 @@ public final class RoutineRunner {
     }
 
     /// The summary of the run so far. The score is nil if the run paused or did not finish.
+    /// Call it after `next()` returns `.finished`. Before that call, a waiting self-graded attempt is not in `attempts` yet.
     public func summary() -> RunSummary {
         var slotScores: [Double?] = []
         var withoutPoints = 0
@@ -347,23 +363,26 @@ public final class RoutineRunner {
 
     // MARK: Helpers
 
-    /// Records the last lap of a visit that the end condition ended, if no lap event covers its attempts.
-    /// The lap is extra if its last attempt was extra. At this moment the end condition is always complete, so the end condition cannot tell.
+    /// Records the open lap of a visit when the end condition ends the visit, if no lap event covers its attempts.
+    /// A lap count never leaves an open lap, because it ends the visit only after a lap closes.
+    /// A time limit can leave an open lap with attempts. That lap is partial.
+    /// The lap is extra if the last attempt that started in it was extra.
     private func recordFinalLap(_ v: Visit) {
         guard v.attemptsInLap > 0 else { return }
         let covered = laps.contains {
             $0.slotIndex == slotIndex && $0.routineLap == routineLap && $0.motifLap == v.motifLap
         }
         if covered { return }
-        var plans = attempts.map { $0.plan }
-        if let w = waiting { plans.append(w.running.plan) }
-        let last = plans.last(where: {
-            $0.slotIndex == slotIndex && $0.routineLap == routineLap && $0.motifLap == v.motifLap
-        })
         laps.append(LapEvent(
             slotIndex: slotIndex, routineLap: routineLap, motifLap: v.motifLap,
             attempts: v.attemptsInLap, highestClean: v.progression.highestClean,
-            succeeded: v.progression.succeeded, isExtra: last?.isExtra ?? false))
+            succeeded: v.progression.succeeded, isExtra: v.lastAttemptExtra))
+    }
+
+    /// Adds the verdict of an attempt to the verdicts of its slot for this run. An attempt with no verdict adds nothing.
+    private func recordVerdict(_ result: AttemptResult, plan: AttemptPlan) {
+        guard let verdict = result.verdict else { return }
+        slotRuns[plan.slotIndex].verdicts[plan.itemID, default: []].append(verdict)
     }
 
     /// The drift in the gap of a metered phrase attempt, or nil in every other case.
@@ -403,6 +422,7 @@ public final class RoutineRunner {
         let result = motif.evaluator.grade(w.heard, target: plan.gradedTarget, context: context)
         attempts.append(AttemptEvent(
             plan: plan, result: result, counted: w.counted, micClosedByRule: w.micClosed, gapDriftBpm: nil))
+        recordVerdict(result, plan: plan)
         // With a verdict, in the same lap, and at the same step of the progression, the verdict now counts.
         guard w.verdict != nil, w.lapSerial == lapSerial, var v = visit else { return }
         var probe = v.progression
@@ -420,8 +440,9 @@ public final class RoutineRunner {
         return .skipped(slotIndex: index)
     }
 
-    /// On the first step of a visit: skips the slot if a clip target of the pool has no media.
+    /// On the first step of a visit: skips the slot if its pool is empty or a clip target of the pool has no media.
     private func skipForMissingMedia(_ run: SlotRun) -> Segment? {
+        if run.items.isEmpty { return recordSkip() }
         for item in run.items {
             if case .clip(let clip) = item.target, media.resolve(clip.media) == nil {
                 return recordSkip()
@@ -461,6 +482,8 @@ public final class RoutineRunner {
     /// A root from the valid roots of the interval, chosen with the random source, and its answer. Nil if no root is valid.
     private func intervalRoot(semitones: Int, ascending: Bool) -> (root: Pitch, answer: Pitch)? {
         let range = routine.instrument.range
+        let span = range.high.midi - range.low.midi
+        guard span >= 0, semitones.magnitude <= UInt(span) else { return nil }
         let offset = ascending ? semitones : -semitones
         var roots: [Int] = []
         if range.low.midi <= range.high.midi {
@@ -475,6 +498,7 @@ public final class RoutineRunner {
     }
 
     private func beginVisit(_ motif: PracticeModel.Motif) -> Visit {
+        finalizeWaiting()
         lapSerial += 1
         return Visit(
             progression: motif.progression.begin(
@@ -515,7 +539,7 @@ public final class RoutineRunner {
         if case .interval(let semitones, let ascending) = item.target,
            let found = intervalRoot(semitones: semitones, ascending: ascending) {
             referencePitch = found.root
-            gradedTarget = .note(pitchClass: found.answer.pitchClass, octave: found.answer.octave)
+            if needsMic { gradedTarget = .note(pitchClass: found.answer.pitchClass, octave: found.answer.octave) }
         }
         var acceptedLabels: [String] = []
         var buttons: [String] = []

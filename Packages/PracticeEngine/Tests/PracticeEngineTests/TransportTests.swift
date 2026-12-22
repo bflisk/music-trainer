@@ -55,6 +55,30 @@ final class TransportTests: XCTestCase {
                                                prompt: ClipPrompt(settings: .empty)), 20, accuracy: 1e-6)
     }
 
+    func testAFarPhraseCapsTheListenSeconds() {
+        let far = Phrase(notes: [PhraseNote(pitch: Pitch(midi: 60), startBeat: 1e30, lengthBeats: 1, position: nil, pinned: false)])
+        XCTAssertEqual(Transport.listenSeconds(target: .phrase(far), timeBase: m120, prompt: NotationPrompt(settings: .empty)),
+                       Double(Transport.maximumCues) * 2, accuracy: 1e-6)
+    }
+
+    func testAFarClipStartGivesNoCues() {
+        let clip = ClipTarget(media: MediaRef(id: UUID(), source: .localFile, displayName: "a", durationSeconds: 30, youTubeID: nil), start: 1e30, end: 2e30)
+        XCTAssertEqual(Transport.attemptCues(seconds: 4, timeBase: .clip(speed: 1, bpm: 120, beatOffsetSeconds: 0, countInSeconds: 2), clip: clip), [])
+    }
+
+    func testABeatsPerBarOfZeroOrLessGivesZeroSeconds() {
+        for beats in [0, -4] {
+            let bad = TimeBase.metered(tempo: 120, beatsPerBar: beats, beatUnit: 4)
+            XCTAssertEqual(Transport.barSeconds(bad), 0, accuracy: 1e-6)
+            XCTAssertEqual(Transport.countInSeconds(bad), 0, accuracy: 1e-6)
+        }
+    }
+
+    func testAHugeBeatsPerBarBoundsTheCountInCues() {
+        let huge = TimeBase.metered(tempo: 120, beatsPerBar: Int.max, beatUnit: 4, options: Settings(values: ["countInBars": .number(2)]))
+        XCTAssertEqual(Transport.countInCues(huge).count, Transport.maximumCues)
+    }
+
     func testPromptSeconds() {
         let s = RunSettings.standard
         let heard = NotationPrompt(settings: Settings(values: ["disclosure": .text("heard")]))
