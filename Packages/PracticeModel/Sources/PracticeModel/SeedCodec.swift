@@ -125,6 +125,9 @@ public struct SeedCodec: Sendable {
 
     public func decode(_ seed: String, newID: () -> UUID = { UUID() }) throws -> SeedImport {
         let document = try unpack(seed)
+        guard (1...Routine.maximumLaps).contains(document.routine.laps), !document.routine.slots.isEmpty else {
+            throw SeedError.notASeed
+        }
 
         var idMap: [UUID: UUID] = [:]
         var motifs: [Motif] = []
@@ -180,7 +183,8 @@ public struct SeedCodec: Sendable {
             } catch {
                 throw SeedError.notASeed
             }
-            let found = MotifValidator.validate(effective, instrument: routine.instrument, media: [])
+            let found = MotifValidator.validate(effective, instrument: routine.instrument,
+                                                media: Self.mediaCapabilities(of: effective))
             for issue in found where !(issues[slot.motifID] ?? []).contains(issue) {
                 issues[slot.motifID, default: []].append(issue)
             }
@@ -188,6 +192,25 @@ public struct SeedCodec: Sendable {
 
         return SeedImport(routine: routine, motifs: motifs,
                           customChordQualities: document.customChordQualities, issues: issues)
+    }
+
+    /// The capabilities that every clip target of the motif has. [] for a motif with no clip target.
+    private static func mediaCapabilities(of motif: Motif) -> Set<MediaCapability> {
+        var result: Set<MediaCapability>? = nil
+        for target in motif.pool.targets {
+            guard case .clip(let clip) = target else { continue }
+            let capabilities: Set<MediaCapability>
+            switch clip.media.source {
+            case .localFile, .recordedTake: capabilities = Set(MediaCapability.allCases)
+            case .youTube: capabilities = [.silentPass]
+            }
+            if let known = result {
+                result = known.intersection(capabilities)
+            } else {
+                result = capabilities
+            }
+        }
+        return result ?? []
     }
 
     // MARK: pack and unpack
@@ -210,6 +233,7 @@ public struct SeedCodec: Sendable {
 
     public func unpack(_ seed: String) throws -> SeedDocument {
         let trimmed = seed.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.count <= maximumCharacters else { throw SeedError.notASeed }
         guard trimmed.hasPrefix(SeedCodec.prefix) else { throw SeedError.notASeed }
         var body = String(trimmed.dropFirst(SeedCodec.prefix.count))
             .replacingOccurrences(of: "-", with: "+")

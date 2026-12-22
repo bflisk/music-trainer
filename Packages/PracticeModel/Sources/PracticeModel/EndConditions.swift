@@ -33,7 +33,7 @@ public struct LapCount: EndCondition {
     public var isTimeBased: Bool { false }
 
     public func isComplete(_ progress: MotifProgress) -> Bool {
-        let laps = Int(settings.number("laps", LapCount.descriptors))
+        let laps = settings.integer("laps", LapCount.descriptors)
         return progress.lapsCompleted >= laps + progress.extraLaps
     }
 }

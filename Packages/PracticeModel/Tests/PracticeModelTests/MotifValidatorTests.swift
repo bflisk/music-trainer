@@ -57,6 +57,25 @@ final class MotifValidatorTests: XCTestCase {
         XCTAssertEqual(MotifValidator.validate(m, instrument: .guitar6, media: [.beatSync]), [])
     }
 
+    private func clipMotif(span: Double) -> Motif {
+        let clip = ClipTarget(media: MediaRef(id: UUID(), source: .localFile, displayName: "Solo", durationSeconds: 30, youTubeID: nil), start: 2, end: 8)
+        var m = Fixtures.noteQuiz(); m.pool = Pool(targets: [.clip(clip)], transposition: [], inversions: false)
+        m.prompt = ClipPrompt(settings: .empty); m.response = NoResponse(settings: .empty); m.evaluator = NoEvaluator(settings: .empty)
+        m.timeBase = .clip(speed: 0.5, bpm: nil, beatOffsetSeconds: 0, countInSeconds: 2)
+        m.progression = ScheduledRamp(settings: Settings(values: ["span": .number(span), "step": .number(0.05)]))
+        return m
+    }
+
+    func testClipRampAboveFullSpeed() {
+        XCTAssertFalse(v(clipMotif(span: 0.25)).contains(where: { if case .rampAboveLimit = $0 { return true }; return false }))
+        XCTAssertTrue(v(clipMotif(span: 40)).contains(.rampAboveLimit(40.5)))
+    }
+
+    func testTimeBaseValuesAreChecked() {
+        var m = Fixtures.noteQuiz(); m.timeBase = .metered(tempo: 0, beatsPerBar: 4, beatUnit: 4)
+        XCTAssertEqual(v(m), [.settingOutOfRange(kind: "timeBase", key: "tempo")])
+    }
+
     func testRampLimitAndSettingRange() {
         var m = Fixtures.noteQuiz(); m.timeBase = .metered(tempo: 160, beatsPerBar: 4, beatUnit: 4)
         m.evaluator = SelfEvaluator(settings: .empty); m.progression = CheckedRamp(settings: .empty)     // 160 + 40

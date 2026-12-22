@@ -20,6 +20,10 @@ final class ProgressionsTests: XCTestCase {
         XCTAssertEqual(Ramp.values(base: 100, end: 90, step: 4), [100])
     }
 
+    func testRampValuesSurviveHugeEnd() {
+        XCTAssertEqual(Ramp.values(base: 100, end: 1e30, step: 4), [100])
+    }
+
     func testFixedTempoLapIsOneAttempt() {
         let p = FixedTempo(settings: .empty); var s = p.begin(base: 90, holdAtEnd: false)
         XCTAssertEqual(p.next(&s), .attempt(value: 90))

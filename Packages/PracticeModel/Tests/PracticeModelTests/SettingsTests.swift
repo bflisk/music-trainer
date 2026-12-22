@@ -33,6 +33,15 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(pause.editState(value: .number(2), mode: .basic), .readOnly)
     }
 
+    func testIntegerClampsAndSurvivesBadValues() {
+        let d = SettingDescriptor(key: "n", defaultValue: .number(1),
+            basic: nil, advanced: Constraint(range: 1...99, step: 1, choices: nil))
+        XCTAssertEqual(Settings.empty.setting("n", .number(1e30)).integer("n", [d]), 99)
+        XCTAssertEqual(Settings.empty.setting("n", .number(-5)).integer("n", [d]), 1)
+        XCTAssertEqual(Settings.empty.setting("n", .number(.nan)).integer("n", [d]), 1)
+        XCTAssertEqual(Settings.empty.setting("n", .number(7)).integer("n", [d]), 7)
+    }
+
     func testReadersFallBackToDefault() {
         let s = Settings.empty.setting("tempo", .text("wrong type"))
         XCTAssertEqual(s.number("tempo", [bpm]), 120)

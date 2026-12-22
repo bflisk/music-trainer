@@ -75,12 +75,35 @@ public struct Pool: Equatable, Hashable, Codable, Sendable {
 
             case .note(let pitchClass, let octave):
                 for (keyIndex, semitones) in keys.enumerated() {
-                    let shifted = (((pitchClass + semitones) % 12) + 12) % 12
-                    items.append(PoolItem(
-                        id: "\(sourceIndex)/\(keyIndex)/0",
-                        target: .note(pitchClass: shifted, octave: octave),
-                        sourceIndex: sourceIndex
-                    ))
+                    guard let octave = octave else {
+                        let shifted = (((pitchClass + semitones) % 12) + 12) % 12
+                        items.append(PoolItem(
+                            id: "\(sourceIndex)/\(keyIndex)/0",
+                            target: .note(pitchClass: shifted, octave: nil),
+                            sourceIndex: sourceIndex
+                        ))
+                        continue
+                    }
+                    let candidates = [semitones, semitones + Pool.octaveSemitones, semitones - Pool.octaveSemitones]
+                    var fittedMidi: Int? = nil
+                    for candidate in candidates {
+                        let midi = (octave + 1) * Pool.octaveSemitones + pitchClass + candidate
+                        if range.contains(Pitch(midi: midi)) {
+                            fittedMidi = midi
+                            break
+                        }
+                    }
+                    if let midi = fittedMidi {
+                        let newPitchClass = ((midi % Pool.octaveSemitones) + Pool.octaveSemitones) % Pool.octaveSemitones
+                        let newOctave = (midi - newPitchClass) / Pool.octaveSemitones - 1
+                        items.append(PoolItem(
+                            id: "\(sourceIndex)/\(keyIndex)/0",
+                            target: .note(pitchClass: newPitchClass, octave: newOctave),
+                            sourceIndex: sourceIndex
+                        ))
+                    } else {
+                        skipped.append(SkippedKey(sourceIndex: sourceIndex, semitones: semitones))
+                    }
                 }
 
             case .chord(let chord):

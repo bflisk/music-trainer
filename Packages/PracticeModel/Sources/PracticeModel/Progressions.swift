@@ -29,11 +29,17 @@ public struct ProgressionState: Equatable, Codable, Sendable {
 }
 
 public enum Ramp {
-    /// base, base + step, ... and the end value last. [base] if step <= 0 or end <= base.
+    public static let maximumValues = 10_000
+
+    /// base, base + step, ... and the end value last.
+    /// [base] if step <= 0, end <= base, a number is not finite, or the list would hold more than `maximumValues`.
     public static func values(base: Double, end: Double, step: Double) -> [Double] {
-        guard step > 0, end > base else { return [base] }
+        guard base.isFinite, end.isFinite, step.isFinite, step > 0, end > base else { return [base] }
         let epsilon = 1e-9
-        let count = Int(((end - base) / step + epsilon).rounded(.down))
+        let rawCount = ((end - base) / step + epsilon).rounded(.down)
+        // The list holds rawCount + 1 values, and one more if the end value is added.
+        guard rawCount.isFinite, rawCount + 2 <= Double(maximumValues) else { return [base] }
+        let count = Int(rawCount)
         var result: [Double] = []
         for i in 0...count { result.append(base + Double(i) * step) }
         if let last = result.last, last < end - epsilon { result.append(end) }
@@ -106,7 +112,7 @@ public struct ScheduledRamp: Progression {
 
     public func next(_ state: inout ProgressionState) -> Step {
         let values = RampSupport.values(base: state.base, settings: settings, descriptors: Self.descriptors)
-        let perStep = max(1, Int(settings.number("attemptsPerStep", Self.descriptors)))
+        let perStep = max(1, settings.integer("attemptsPerStep", Self.descriptors))
         let position = state.attemptsInLap / perStep
         if position < values.count { return .attempt(value: values[position]) }
         if state.holdAtEnd, let last = values.last { return .attempt(value: last) }
@@ -150,9 +156,9 @@ public struct CheckedRamp: Progression {
     }
 
     public func attemptLimit(base: Double) -> Int {
-        let configured = Int(settings.number("attemptLimit", Self.descriptors))
+        let configured = settings.integer("attemptLimit", Self.descriptors)
         if configured > 0 { return configured }
-        return values(base: base).count * Int(settings.number("triesPerValue", Self.descriptors))
+        return values(base: base).count * settings.integer("triesPerValue", Self.descriptors)
     }
 
     public func begin(base: Double, holdAtEnd: Bool) -> ProgressionState {
@@ -175,8 +181,8 @@ public struct CheckedRamp: Progression {
         let list = values(base: state.base)
         let lastIndex = list.count - 1
         let current = list[min(max(state.index, 0), lastIndex)]
-        let passesToAdvance = Int(settings.number("passesToAdvance", Self.descriptors))
-        let triesPerValue = Int(settings.number("triesPerValue", Self.descriptors))
+        let passesToAdvance = settings.integer("passesToAdvance", Self.descriptors)
+        let triesPerValue = settings.integer("triesPerValue", Self.descriptors)
         let inARow = settings.bool("inARow", Self.descriptors)
         let onFail = settings.text("onFail", Self.descriptors)
 

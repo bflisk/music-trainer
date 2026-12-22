@@ -9,6 +9,22 @@ public enum TimeBase: Equatable, Hashable, Codable, Sendable {
     case free(timeoutSeconds: Double, pauseSeconds: Double, strict: Bool)
 
     public static let maximumRampTempo: Double = 180
+    public static let maximumClipSpeed: Double = 1.0
+
+    /// The fields as setting values, keyed like `descriptors(for:)`. A clip without a bpm gives 0.
+    var settingValues: [String: SettingValue] {
+        switch self {
+        case .metered(let tempo, let beatsPerBar, let beatUnit):
+            return ["tempo": .number(tempo), "beatsPerBar": .number(Double(beatsPerBar)),
+                    "beatUnit": .number(Double(beatUnit))]
+        case .clip(let speed, let bpm, let beatOffsetSeconds, let countInSeconds):
+            return ["speed": .number(speed), "bpm": .number(bpm ?? 0),
+                    "beatOffsetSeconds": .number(beatOffsetSeconds), "countInSeconds": .number(countInSeconds)]
+        case .free(let timeoutSeconds, let pauseSeconds, let strict):
+            return ["timeoutSeconds": .number(timeoutSeconds), "pauseSeconds": .number(pauseSeconds),
+                    "strict": .bool(strict)]
+        }
+    }
 
     public var kind: TimeBaseKind {
         switch self {

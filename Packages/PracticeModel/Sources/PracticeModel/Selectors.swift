@@ -104,7 +104,7 @@ public struct WeightedSelector: Selector {
         let candidates = SelectorSupport.candidates(
             count: items.count, previous: state.previous,
             excludePrevious: settings.bool("excludePrevious", Self.descriptors))
-        let window = Int(settings.number("window", Self.descriptors))
+        let window = settings.integer("window", Self.descriptors)
 
         var weights: [Double] = []
         for index in candidates {

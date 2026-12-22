@@ -32,6 +32,14 @@ final class PoolTests: XCTestCase {
         XCTAssertEqual(p.notes[0].pitch.midi, 50)         // 38 is too low, so 38 + 12
     }
 
+    func testNoteWithOctaveTransposesAcrossTheOctave() {
+        let pool = Pool(targets: [.note(pitchClass: 11, octave: 3)], transposition: [0, 1], inversions: false)
+        let e = pool.expanded(for: .guitar6)
+        XCTAssertEqual(e.items.map { $0.target },
+                       [.note(pitchClass: 11, octave: 3), .note(pitchClass: 0, octave: 4)])
+        XCTAssertTrue(e.skipped.isEmpty)
+    }
+
     func testPhraseThatFitsNowhereIsSkipped() {
         let wide = Phrase(notes: [40, 88].map { PhraseNote(pitch: Pitch(midi: $0), startBeat: 0, lengthBeats: 1, position: nil, pinned: false) })
         let e = Pool(targets: [.phrase(wide)], transposition: [1], inversions: false).expanded(for: .guitar6)

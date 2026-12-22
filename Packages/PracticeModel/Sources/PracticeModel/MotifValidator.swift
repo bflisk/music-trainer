@@ -57,17 +57,23 @@ public enum MotifValidator {
             issues.append(.missing(.beatSync, neededBy: ClipPrompt.kind))
         }
 
-        if motif.timeBase.kind == .metered {
+        let rampLimit: Double?
+        switch motif.timeBase.kind {
+        case .metered: rampLimit = TimeBase.maximumRampTempo
+        case .clip: rampLimit = TimeBase.maximumClipSpeed
+        case .free: rampLimit = nil
+        }
+        if let limit = rampLimit {
             let progressionInfo = info(motif.progression)
             if isRamp(kind: progressionInfo.kind) {
                 let span = progressionInfo.settings.number("span", progressionInfo.descriptors)
                 let end = motif.timeBase.baseValue + span
-                if end > TimeBase.maximumRampTempo { issues.append(.rampAboveLimit(end)) }
+                if end > limit { issues.append(.rampAboveLimit(end)) }
             }
         }
 
-        for item in expansion.items {
-            if case .phrase(let phrase) = item.target, phrase.notes.count > Phrase.maximumNotes {
+        for target in motif.pool.targets {
+            if case .phrase(let phrase) = target, phrase.notes.count > Phrase.maximumNotes {
                 issues.append(.phraseTooLong(phrase.notes.count))
                 break
             }
@@ -80,6 +86,14 @@ public enum MotifValidator {
                 if !descriptor.advanced.allows(value) {
                     issues.append(.settingOutOfRange(kind: part.kind, key: key))
                 }
+            }
+        }
+
+        let timeBaseValues = motif.timeBase.settingValues
+        for descriptor in TimeBase.descriptors(for: motif.timeBase.kind) {
+            guard let value = timeBaseValues[descriptor.key] else { continue }
+            if !descriptor.advanced.allows(value) {
+                issues.append(.settingOutOfRange(kind: "timeBase", key: descriptor.key))
             }
         }
         return issues

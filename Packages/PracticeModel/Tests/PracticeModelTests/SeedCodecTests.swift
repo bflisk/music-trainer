@@ -48,6 +48,17 @@ final class SeedCodecTests: XCTestCase {
         }
     }
 
+    func testDecodeRefusesBadLapCounts() throws {
+        var noLaps = routine!; noLaps.laps = 0
+        var noSlots = routine!; noSlots.slots = []
+        for bad in [noLaps, noSlots] {
+            let doc = SeedDocument(formatVersion: SeedCodec.formatVersion, routine: bad,
+                                   motifs: [MotifRecord(motif)], customChordQualities: [])
+            let seed = try codec.pack(doc)
+            XCTAssertThrowsError(try codec.decode(seed)) { XCTAssertEqual($0 as? SeedError, .notASeed) }
+        }
+    }
+
     func testCutOffSeedIsNotASeed() throws {
         let seed = try codec.encode(routine: routine, library: library)
         XCTAssertThrowsError(try codec.decode(String(seed.prefix(seed.count / 2)))) { XCTAssertEqual($0 as? SeedError, .notASeed) }

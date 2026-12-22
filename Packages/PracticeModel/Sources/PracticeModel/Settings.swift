@@ -127,6 +127,26 @@ public struct Settings: Equatable, Hashable, Codable, Sendable {
         return 0
     }
 
+    /// A whole number that cannot trap. A value that is not finite becomes the descriptor default.
+    /// The result is clamped to the advanced range, or to -1_000_000...1_000_000 without a range.
+    public func integer(_ key: String, _ descriptors: [SettingDescriptor]) -> Int {
+        let descriptor = descriptors.first(where: { $0.key == key })
+        var value = number(key, descriptors)
+        if !value.isFinite {
+            if case .number(let fallbackValue)? = descriptor?.defaultValue, fallbackValue.isFinite {
+                value = fallbackValue
+            } else {
+                value = 0
+            }
+        }
+        if let range = descriptor?.advanced.range {
+            value = min(max(value, range.lowerBound), range.upperBound)
+        } else {
+            value = min(max(value, -1_000_000), 1_000_000)
+        }
+        return Int(value)
+    }
+
     public func bool(_ key: String, _ descriptors: [SettingDescriptor]) -> Bool {
         if case .bool(let b)? = values[key] { return b }
         if case .bool(let b)? = fallback(key, descriptors) { return b }
