@@ -57,6 +57,12 @@ enum StartQuestion: Identifiable, Equatable {
     }
 }
 
+struct CurrentRun: Equatable {
+    let routineName: String
+    let instrument: Instrument
+    let motifs: [PracticeModel.Motif]
+}
+
 enum Screen: Hashable {
     case detail(UUID)
     case practice
@@ -73,6 +79,7 @@ final class PracticeViewModel: ObservableObject {
     @Published private(set) var bluetoothWarning = false
     /// Set when the audio could not start. The user stays on the detail screen.
     @Published private(set) var startError: String?
+    @Published private(set) var currentRun: CurrentRun?
     let routines: [Routine]
 
     private struct Pending {
@@ -195,7 +202,10 @@ final class PracticeViewModel: ObservableObject {
         guard let runner = try? RoutineRunner(
             routine: routine, library: library, registry: registry, settings: .standard, clock: timeLine,
             route: LiveAudioRoute(), media: media, stats: SessionSetup.stats(runs: runs, motifs: motifs),
-            random: SystemRandom()) else { return }
+            random: SystemRandom()) else {
+            startError = "The audio could not start."
+            return
+        }
         pending = Pending(routine: routine, motifs: motifs, runner: runner)
         let slots = runner.slotsNeedingHeadphones()
         if !slots.isEmpty {
@@ -245,6 +255,7 @@ final class PracticeViewModel: ObservableObject {
         feed = newFeed
         driver = newDriver
         finished = nil
+        currentRun = CurrentRun(routineName: routine.name, instrument: routine.instrument, motifs: motifs)
         driverState = newDriver.state
         bluetoothWarning = route.bluetooth
         path.append(.practice)
@@ -277,6 +288,15 @@ final class PracticeViewModel: ObservableObject {
         } else {
             path.append(.summary)
         }
+    }
+
+    func dismissStartError() { startError = nil }
+
+    /// The Done button of the summary.
+    func done() {
+        path = []
+        currentRun = nil
+        finished = nil
     }
 
     // MARK: Controls
