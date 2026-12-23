@@ -31,7 +31,7 @@ public enum StoreError: Error, Equatable {
     case writeFailed
 }
 
-public final class HistoryStore {
+public final class PracticeHistoryStore {
     public private(set) var file: HistoryFile
     private let url: URL
 
@@ -57,7 +57,7 @@ public final class HistoryStore {
             throw StoreError.unreadable
         }
         let decoder = JSONDecoder()
-        decoder.nonConformingFloatDecodingStrategy = HistoryStore.floatDecodeStrategy
+        decoder.nonConformingFloatDecodingStrategy = PracticeHistoryStore.floatDecodeStrategy
         let probe: VersionProbe
         do {
             probe = try decoder.decode(VersionProbe.self, from: data)
@@ -133,7 +133,7 @@ public final class HistoryStore {
     private func commit(_ next: HistoryFile) throws {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
-        encoder.nonConformingFloatEncodingStrategy = HistoryStore.floatStrategy
+        encoder.nonConformingFloatEncodingStrategy = PracticeHistoryStore.floatStrategy
         do {
             let data = try encoder.encode(next)
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(),

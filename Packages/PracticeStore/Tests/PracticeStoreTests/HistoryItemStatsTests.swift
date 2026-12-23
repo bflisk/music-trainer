@@ -35,4 +35,13 @@ final class HistoryItemStatsTests: XCTestCase {
         let zero = HistoryItemStats(runs: [run], motifID: Make.motif, contentVersion: 1, window: 0)
         XCTAssertEqual(zero.recentVerdicts(itemID: "i0"), [])
     }
+
+    func testWindowKeepsTheLastVerdicts() {
+        let verdicts: [Verdict] = [.fail, .fail, .pass, .fail, .pass, .pass]
+        let run = Make.run(day: Make.day(22), attempts: verdicts.map { Make.attempt(verdict: $0) })
+        let three = HistoryItemStats(runs: [run], motifID: Make.motif, contentVersion: 1, window: 3)
+        XCTAssertEqual(three.recentVerdicts(itemID: "i0"), [.fail, .pass, .pass])
+        let four = HistoryItemStats(runs: [run], motifID: Make.motif, contentVersion: 1, window: 4)
+        XCTAssertEqual(four.recentVerdicts(itemID: "i0"), [.pass, .fail, .pass, .pass])
+    }
 }

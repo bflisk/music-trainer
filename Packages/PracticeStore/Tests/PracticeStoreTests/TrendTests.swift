@@ -48,6 +48,12 @@ final class TrendTests: XCTestCase {
                  Make.attempt(score: 50, measurements: [Make.timing(10)])]
         XCTAssertEqual(value(.score, a), 50)
         XCTAssertEqual(value(.meanTimingErrorMs, a), 10)
+        XCTAssertEqual(value(.practiceSeconds, [Make.attempt(seconds: .nan), Make.attempt(seconds: 3)]), 3)
+    }
+
+    func testHighestCleanSkipsAValueThatIsNotFinite() {
+        let a = [Make.attempt(verdict: .pass, value: .infinity), Make.attempt(verdict: .pass, value: 90)]
+        XCTAssertEqual(value(.highestClean, a), 90)
     }
 
     func testOnePointPerRunInTimeOrderWithTheVersionFilter() {

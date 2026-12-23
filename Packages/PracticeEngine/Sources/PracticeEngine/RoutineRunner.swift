@@ -203,7 +203,7 @@ public final class RoutineRunner {
                     from: run.items, state: &selectorState, stats: joined, random: &random)
                 slotRuns[slotIndex].selectorState = selectorState
                 guard let pickedIndex = picked, pickedIndex >= 0, pickedIndex < run.items.count else {
-                    return recordSkip(reason: .emptyPool)
+                    return recordSkip(reason: .emptyPool)   // no item of the pool can be chosen
                 }
                 let plan = makePlan(motif: motif, item: run.items[pickedIndex], value: value, visit: v)
                 if v.firstAttemptTime == nil { v.firstAttemptTime = clock.now }

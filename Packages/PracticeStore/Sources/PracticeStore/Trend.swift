@@ -44,7 +44,7 @@ public enum Trend {
         for run in ordered {
             let matching = run.attempts.filter { matches($0, motifID: motifID, contentVersion: contentVersion) }
             guard let first = matching.first else { continue }
-            guard let value = value(of: metric, attempts: matching) else { continue }
+            guard let value = metricValue(of: metric, attempts: matching) else { continue }
             result.append(TrendPoint(runID: run.id, day: run.day, contentVersion: first.contentVersion, value: value))
         }
         return result
@@ -82,7 +82,7 @@ public enum Trend {
         xs.isEmpty ? nil : xs.reduce(0, +) / Double(xs.count)
     }
 
-    private static func value(of metric: TrendMetric, attempts: [AttemptRecord]) -> Double? {
+    private static func metricValue(of metric: TrendMetric, attempts: [AttemptRecord]) -> Double? {
         let measurements = attempts.flatMap { $0.result.measurements }
         switch metric {
         case .score:
@@ -111,7 +111,7 @@ public enum Trend {
         case .attemptCount:
             return Double(attempts.count)
         case .practiceSeconds:
-            return attempts.map { $0.seconds }.reduce(0, +)
+            return attempts.compactMap { finite($0.seconds) }.reduce(0, +)
         }
     }
 }
