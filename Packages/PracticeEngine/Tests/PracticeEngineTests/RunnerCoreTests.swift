@@ -118,7 +118,7 @@ final class RunnerCoreTests: XCTestCase {
         func make(_ laps: Int, _ slots: [Slot]) throws -> RoutineRunner {
             try RoutineRunner(routine: Routine(id: UUID(), name: "r", instrument: .guitar6, laps: laps, slots: slots),
                               library: library, registry: .engine, settings: .standard, clock: ManualClock(),
-                              route: FixedRoute(headphones: false), media: FakeMedia(missing: []), stats: nil, random: ScriptRandom([0]))
+                              route: FixedRoute(headphones: false), media: FakeMedia(missing: []), stats: [:], random: ScriptRandom([0]))
         }
         let slot = Slot(id: UUID(), motifID: m.id, baseValue: nil, progression: nil, endCondition: nil)
         XCTAssertThrowsError(try make(0, [slot])) { XCTAssertEqual($0 as? RunnerError, .invalidRoutine) }

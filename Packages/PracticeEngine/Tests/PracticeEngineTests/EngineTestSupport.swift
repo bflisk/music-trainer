@@ -68,7 +68,7 @@ enum Make {
     /// One slot per motif with no override, `.guitar6`, `RunSettings.standard`, `FixedRoute`, `FakeMedia`, `ScriptRandom`.
     static func runner(_ motifs: [Motif], laps: Int = 1, headphones: Bool = false, random: [Double] = [0],
                        clock: ManualClock = ManualClock(), missing: Set<UUID> = [],
-                       stats: (any ItemStats)? = nil) -> RoutineRunner {
+                       stats: [UUID: any ItemStats] = [:]) -> RoutineRunner {
         var table: [UUID: Motif] = [:]
         var slots: [Slot] = []
         for motif in motifs {

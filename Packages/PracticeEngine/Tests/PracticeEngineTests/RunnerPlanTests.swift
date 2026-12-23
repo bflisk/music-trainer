@@ -180,4 +180,23 @@ final class RunnerPlanTests: XCTestCase {
         r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
         XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))            // the second motif lap starts at 120
     }
+
+    func testEachMotifReadsItsOwnStats() {
+        var a = Make.motif("noteQuiz", pool: Make.notes([0, 2]))
+        a.selector = WeightedSelector(settings: .empty)
+        var b = Make.motif("noteQuiz", pool: Make.notes([0, 2]))
+        b.selector = WeightedSelector(settings: .empty)
+        // The item IDs are "0/0/0" and "1/0/0" in both motifs.
+        let statsA = MapStats(["0/0/0": [.pass, .pass, .pass, .pass, .pass]])   // weights 1 and 3
+        let statsB = MapStats(["1/0/0": [.pass, .pass, .pass, .pass, .pass]])   // weights 3 and 1
+        let r = Make.runner([a, b], random: [0.3], stats: [a.id: statsA, b.id: statsB])
+        var picked: [String] = []
+        while true {
+            switch r.next() {
+            case .attempt(let p): picked.append(p.itemID); r.finishAttempt(Make.played(48, at: 0), responseTimeMs: nil)
+            case .finished: XCTAssertEqual(picked, ["1/0/0", "0/0/0"]); return
+            default: continue
+            }
+        }
+    }
 }

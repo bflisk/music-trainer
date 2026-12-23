@@ -65,7 +65,7 @@ public final class RoutineRunner {
     private let clock: any RunClock
     private let route: any AudioRoute
     private let media: any MediaLibrary
-    private let stats: (any ItemStats)?
+    private let stats: [UUID: any ItemStats]
     private var random: any RandomSource
 
     private var slotRuns: [SlotRun] = []
@@ -77,9 +77,10 @@ public final class RoutineRunner {
     private var waiting: Waiting?
     private var pausedAt: Double?
 
+    /// `stats` is keyed by motif ID: the selector of a slot reads the entry of its motif. A motif with no entry has no history.
     public init(routine: Routine, library: MotifLibrary, registry: PartRegistry, settings: RunSettings,
                 clock: any RunClock, route: any AudioRoute, media: any MediaLibrary,
-                stats: (any ItemStats)?, random: any RandomSource) throws {
+                stats: [UUID: any ItemStats], random: any RandomSource) throws {
         guard routine.laps >= 1, routine.laps <= Routine.maximumLaps, !routine.slots.isEmpty else {
             throw RunnerError.invalidRoutine
         }
@@ -194,7 +195,7 @@ public final class RoutineRunner {
 
                 // Step 6: the plan.
                 var selectorState = run.selectorState
-                let joined = JoinedStats(base: stats, overlay: slotRuns[slotIndex].verdicts)
+                let joined = JoinedStats(base: stats[motif.id], overlay: slotRuns[slotIndex].verdicts)
                 let picked = motif.selector.pick(
                     from: run.items, state: &selectorState, stats: joined, random: &random)
                 slotRuns[slotIndex].selectorState = selectorState
