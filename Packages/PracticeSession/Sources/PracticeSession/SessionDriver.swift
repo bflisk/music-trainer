@@ -41,6 +41,15 @@ public final class SessionDriver {
     var extraSeconds: Double = 0
     /// The tap of a choice answer in the open window. The control layer sets it.
     var tappedChoice: (label: String, responseTimeMs: Double)?
+    /// The attempt that is placed and not yet reported. `reportOrder` is the agenda order of its report.
+    private struct Current {
+        let plan: AttemptPlan
+        let windowStart: Double
+        var windowEnd: Double
+        var reportOrder: Int
+        var ended = false
+    }
+    private var current: Current?
 
     /// `motifs` are the effective motifs by slot index (`SessionSetup.effectiveMotifs`).
     public init(runner: RoutineRunner, motifs: [PracticeModel.Motif], instrument: Instrument, settings: RunSettings,
@@ -55,6 +64,7 @@ public final class SessionDriver {
         self.output = output
         self.notes = notes
         self.defaults = defaults
+        notes.onNote = { [weak self] in self?.noteArrived() }
     }
 
     private var lead: Double { defaults.scheduleLeadMs / 1000 }
@@ -78,9 +88,11 @@ public final class SessionDriver {
         if state != before { onChange?(state) }
     }
 
-    private func schedule(at time: Double, _ action: @escaping () -> Void) {
+    @discardableResult
+    private func schedule(at time: Double, _ action: @escaping () -> Void) -> Int {
         order += 1
         agenda.append(Entry(time: time, order: order, action: action))
+        return order
     }
 
     private func earliestIndex() -> Int? {
@@ -234,6 +246,8 @@ public final class SessionDriver {
         } else {
             visitKey = (plan.slotIndex, plan.routineLap)
             visitStart = windowStart
+            extraLaps = 0
+            extraSeconds = 0
         }
         if condition.isTimeBased {
             let seconds = condition.settings.number("seconds", Duration.descriptors)
@@ -288,14 +302,29 @@ public final class SessionDriver {
         } else {
             reportAt = max(windowStart, windowEnd - defaults.leadMs / 1000)
         }
-        schedule(at: max(reportAt, timeLine.now)) { [unowned self] in
+        let reportOrder = schedule(at: max(reportAt, timeLine.now)) { [unowned self] in
             report(plan, windowStart: windowStart, windowEnd: windowEnd)
         }
+        current = Current(plan: plan, windowStart: windowStart, windowEnd: windowEnd, reportOrder: reportOrder)
+    }
+
+    private func reportTime(_ motif: PracticeModel.Motif, windowStart: Double, windowEnd: Double) -> Double {
+        if motif.evaluator.earnsPoints { return windowEnd + defaults.gradeDelayMs / 1000 }
+        return max(windowStart, windowEnd - defaults.leadMs / 1000)
     }
 
     // MARK: Report
 
+    private func heardNotes(_ plan: AttemptPlan, windowStart: Double, to end: Double) -> [PlayedNote] {
+        var heard = notes.notes(fromTime: windowStart - settings.earlyListenMs / 1000, toTime: end, zeroTime: windowStart)
+        if plan.promptSeconds > 0, !route.headphones {
+            heard = heard.filter { $0.onsetMs >= settings.guardMs }
+        }
+        return heard
+    }
+
     private func report(_ plan: AttemptPlan, windowStart: Double, windowEnd: Double) {
+        current = nil
         let motif = motifs[plan.slotIndex]
         let now = timeLine.now
         let provides = motif.response.provides
@@ -303,12 +332,7 @@ public final class SessionDriver {
         var responseTimeMs: Double?
         if provides.contains(.notesPerformance) {
             if plan.micOpen {
-                var heard = notes.notes(fromTime: windowStart - settings.earlyListenMs / 1000,
-                                        toTime: min(windowEnd, now), zeroTime: windowStart)
-                if plan.promptSeconds > 0, !route.headphones {
-                    heard = heard.filter { $0.onsetMs >= settings.guardMs }
-                }
-                performance = .notes(heard)
+                performance = .notes(heardNotes(plan, windowStart: windowStart, to: min(windowEnd, now)))
             } else {
                 performance = .notes([])
             }
@@ -347,5 +371,130 @@ public final class SessionDriver {
         state.phase = .finished
         state.selfGradeOpen = false
         onFinish?(summary)
+    }
+
+    // MARK: Controls
+
+    /// The attempt whose window is open at `now`, if it has not been reported.
+    private func openWindow() -> (current: Current, end: Double)? {
+        guard let c = current, case .window(let start, let end) = state.phase, start == c.windowStart,
+              start <= timeLine.now, timeLine.now <= end else { return nil }
+        return (c, end)
+    }
+
+    /// Ends the window now and moves the report.
+    private func endWindowNow(_ c: Current) {
+        let now = timeLine.now
+        agenda.removeAll { $0.order == c.reportOrder }
+        let plan = c.plan, windowStart = c.windowStart
+        let motif = motifs[plan.slotIndex]
+        let reportOrder = schedule(at: max(reportTime(motif, windowStart: windowStart, windowEnd: now), now)) { [unowned self] in
+            report(plan, windowStart: windowStart, windowEnd: now)
+        }
+        current = Current(plan: plan, windowStart: windowStart, windowEnd: now, reportOrder: reportOrder, ended: true)
+        state.phase = .window(start: windowStart, end: now)
+    }
+
+    public func tap(_ label: String) {
+        guard let open = openWindow(), !open.current.ended, !open.current.plan.buttons.isEmpty,
+              tappedChoice == nil else { return }
+        perform {
+            tappedChoice = (label, (timeLine.now - open.current.windowStart) * 1000)
+            endWindowNow(open.current)
+        }
+        pump()
+    }
+
+    private func noteArrived() {
+        guard let open = openWindow(), !open.current.ended else { return }
+        let c = open.current
+        let plan = c.plan
+        let motif = motifs[plan.slotIndex]
+        guard case .free(_, _, let strict) = plan.timeBase, plan.micOpen,
+              motif.response.provides.contains(.notesPerformance) else { return }
+        let heard = heardNotes(plan, windowStart: c.windowStart, to: timeLine.now)
+        var ends = false
+        if strict {
+            ends = !heard.isEmpty
+        } else if !heard.isEmpty {
+            let context = GradeContext(timeBase: plan.timeBase, instrument: instrument, selfGrade: nil)
+            ends = motif.evaluator.grade(.notes(heard), target: plan.gradedTarget, context: context).verdict == .pass
+        }
+        guard ends else { return }
+        perform { endWindowNow(c) }
+        pump()
+    }
+
+    public func selfGrade(_ verdict: Verdict) {
+        guard state.selfGradeOpen, let feedback = state.feedback else { return }
+        runner.selfGrade(verdict)
+        perform {
+            state.feedback = AttemptFeedback(plan: feedback.plan, result: feedback.result, selfGrade: verdict)
+        }
+    }
+
+    public func more() {
+        guard runner.status == .running, let key = visitKey, let shown = state.plan,
+              key.slot == shown.slotIndex, key.lap == shown.routineLap else { return }
+        runner.more()
+        perform {
+            if motifs[shown.slotIndex].endCondition.isTimeBased {
+                extraSeconds += settings.moreSeconds
+            } else {
+                extraLaps += settings.moreLaps
+            }
+            switch state.progress {
+            case .laps(let current, let total)?:
+                state.progress = .laps(current: current, total: total + settings.moreLaps)
+            case .time(let startedAt, let limit)?:
+                state.progress = .time(startedAt: startedAt, limitSeconds: limit + settings.moreSeconds)
+            case nil:
+                break
+            }
+        }
+    }
+
+    public func pause() {
+        switch state.phase {
+        case .countIn, .prompt, .window, .rest: break
+        default: return
+        }
+        output.stopAll()
+        timeLine.cancelWake()
+        agenda.removeAll()
+        tappedChoice = nil
+        scoringMetered = false
+        current = nil
+        runner.pause()
+        perform {
+            state.selfGradeOpen = false
+            state.phase = .paused
+        }
+    }
+
+    public func resume() {
+        guard state.phase == .paused else { return }
+        perform {
+            if runner.resume() {
+                cursor = timeLine.now + lead
+                fetch()
+            } else {
+                finish()
+            }
+        }
+        pump()
+    }
+
+    public func quit() {
+        switch state.phase {
+        case .ready, .finished: return
+        default: break
+        }
+        output.stopAll()
+        timeLine.cancelWake()
+        agenda.removeAll()
+        current = nil
+        runner.quit()
+        perform { finish() }
     }
 }
