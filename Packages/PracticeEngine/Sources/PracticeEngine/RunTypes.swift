@@ -16,6 +16,7 @@ public struct AttemptPlan: Equatable, Sendable {
     public let referencePitch: Pitch?          // the root of an interval
     public let value: Double                   // the tempo, the speed, or the timeout of this attempt
     public let base: Double                    // the base value of the motif
+    public let timeBase: TimeBase              // the time base of the motif with the attempt value applied
     public let passKind: PassKind
     public let micOpen: Bool
     public let isExtra: Bool
@@ -25,7 +26,7 @@ public struct AttemptPlan: Equatable, Sendable {
     public let buttons: [String]
 
     public init(slotIndex: Int, motifID: UUID, contentVersion: Int, routineLap: Int, motifLap: Int, itemID: String,
-                target: Target, gradedTarget: Target, referencePitch: Pitch?, value: Double, base: Double,
+                target: Target, gradedTarget: Target, referencePitch: Pitch?, value: Double, base: Double, timeBase: TimeBase,
                 passKind: PassKind, micOpen: Bool, isExtra: Bool, promptSeconds: Double, listenSeconds: Double,
                 acceptedLabels: [String], buttons: [String]) {
         self.slotIndex = slotIndex
@@ -39,6 +40,7 @@ public struct AttemptPlan: Equatable, Sendable {
         self.referencePitch = referencePitch
         self.value = value
         self.base = base
+        self.timeBase = timeBase
         self.passKind = passKind
         self.micOpen = micOpen
         self.isExtra = isExtra
@@ -50,7 +52,11 @@ public struct AttemptPlan: Equatable, Sendable {
 }
 
 public enum Segment: Equatable, Sendable {
-    case countIn(seconds: Double), attempt(AttemptPlan), rest(seconds: Double), skipped(slotIndex: Int), finished
+    case countIn(seconds: Double, timeBase: TimeBase)
+    case attempt(AttemptPlan)
+    case rest(seconds: Double, timeBase: TimeBase)
+    case skipped(slotIndex: Int)
+    case finished
 }
 
 public struct AttemptEvent: Equatable, Sendable {

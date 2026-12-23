@@ -21,11 +21,11 @@ final class RunnerPlanTests: XCTestCase {
         var names: [String] = []
         while true {
             switch r.next() {
-            case .countIn(let seconds): names.append("countIn \(seconds)")
+            case .countIn(let seconds, _): names.append("countIn \(seconds)")
             case .attempt:
                 names.append("attempt")
                 r.finishAttempt(answer, responseTimeMs: nil)
-            case .rest(let seconds): names.append("rest \(seconds)")
+            case .rest(let seconds, _): names.append("rest \(seconds)")
             case .skipped(let index): names.append("skipped \(index)")
             case .finished:
                 names.append("finished")
@@ -157,5 +157,27 @@ final class RunnerPlanTests: XCTestCase {
         XCTAssertEqual(r.attempts.map { $0.plan.value }, [120, 124, 128, 120, 124, 128])
         XCTAssertEqual(r.attempts.map { $0.plan.base }, [120, 120, 120, 120, 120, 120])
         XCTAssertEqual(r.laps.map { $0.attempts }, [3, 3])
+    }
+
+    func testSegmentsCarryTheTimeBaseOfTheAttempt() {
+        let m120 = Make.metered(120); let m124 = Make.metered(124); let m128 = Make.metered(128)
+        let one = Make.onePhrase()
+        let twoPhrases = Pool(targets: one.targets + one.targets, transposition: [], inversions: false)   // 2 items, so a rest is 1 bar
+        var m = Make.motif("phrase", pool: twoPhrases, timeBase: m120, laps: 2)
+        m.progression = ScheduledRamp(settings: Settings(values: ["span": .number(8), "step": .number(4)]))
+        let r = Make.runner([m])
+        XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))
+        guard case .attempt(let first) = r.next() else { return XCTFail() }
+        XCTAssertEqual(first.timeBase, m120)
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
+        XCTAssertEqual(r.next(), .rest(seconds: 240.0 / 124.0, timeBase: m124))   // 1 bar at the tempo of the next attempt
+        guard case .attempt(let second) = r.next() else { return XCTFail() }
+        XCTAssertEqual(second.value, 124); XCTAssertEqual(second.timeBase, m124)
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
+        XCTAssertEqual(r.next(), .rest(seconds: 240.0 / 128.0, timeBase: m128))
+        guard case .attempt(let third) = r.next() else { return XCTFail() }
+        XCTAssertEqual(third.value, 128); XCTAssertEqual(third.timeBase, m128)
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
+        XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))            // the second motif lap starts at 120
     }
 }

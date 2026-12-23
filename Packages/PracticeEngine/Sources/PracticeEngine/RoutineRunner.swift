@@ -106,7 +106,7 @@ public final class RoutineRunner {
     /// The host must call `more()` and `selfGrade()` before the `next()` that follows the final attempt of a motif.
     /// That `next()` closes the last lap and leaves the slot. It can also finish the run.
     public func next() -> Segment {
-        if status == .paused { return .rest(seconds: 0) }
+        if status == .paused { return .rest(seconds: 0, timeBase: slotRuns[slotIndex].motif.timeBase) }
         if status == .finished || status == .quit {
             finalizeWaiting()
             return .finished
@@ -123,7 +123,7 @@ public final class RoutineRunner {
                 v.countIn = false
                 visit = v
                 let seconds = Transport.countInSeconds(running.timeBase)
-                if seconds > 0 { return .countIn(seconds: seconds) }
+                if seconds > 0 { return .countIn(seconds: seconds, timeBase: running.timeBase) }
             }
             return .attempt(running.plan)
         }
@@ -175,6 +175,7 @@ public final class RoutineRunner {
                 continue
 
             case .attempt(let value):
+                let timeBase = motif.timeBase.withBaseValue(value)
                 // Step 4: the count-in.
                 if v.countIn {
                     v.countIn = false
@@ -182,17 +183,17 @@ public final class RoutineRunner {
                     let seconds = Transport.countInSeconds(motif.timeBase)
                     if seconds > 0 {
                         visit = v
-                        return .countIn(seconds: seconds)
+                        return .countIn(seconds: seconds, timeBase: timeBase)
                     }
                 }
 
                 // Step 5: the rest.
                 if v.rest {
                     v.rest = false
-                    let seconds = Transport.restSeconds(motif.timeBase, poolCount: run.items.count)
+                    let seconds = Transport.restSeconds(timeBase, poolCount: run.items.count)
                     if seconds > 0 {
                         visit = v
-                        return .rest(seconds: seconds)
+                        return .rest(seconds: seconds, timeBase: timeBase)
                     }
                 }
 
@@ -209,7 +210,7 @@ public final class RoutineRunner {
                 if v.firstAttemptTime == nil { v.firstAttemptTime = clock.now }
                 v.lastAttemptExtra = plan.isExtra
                 visit = v
-                current = InProgress(plan: plan, timeBase: motif.timeBase.withBaseValue(value))
+                current = InProgress(plan: plan, timeBase: timeBase)
                 return .attempt(plan)
             }
         }
@@ -552,7 +553,7 @@ public final class RoutineRunner {
             slotIndex: slotIndex, motifID: motif.id, contentVersion: motif.contentVersion,
             routineLap: routineLap, motifLap: v.motifLap, itemID: item.id,
             target: item.target, gradedTarget: gradedTarget, referencePitch: referencePitch,
-            value: value, base: motif.timeBase.baseValue, passKind: passKind,
+            value: value, base: motif.timeBase.baseValue, timeBase: timeBase, passKind: passKind,
             micOpen: micOpen,
             isExtra: motif.endCondition.isComplete(withoutExtras(v.progress)),
             promptSeconds: Transport.promptSeconds(

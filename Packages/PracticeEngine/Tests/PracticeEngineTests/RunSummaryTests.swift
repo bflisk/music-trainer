@@ -15,11 +15,11 @@ final class RunSummaryTests: XCTestCase {
         var names: [String] = []
         while true {
             switch r.next() {
-            case .countIn(let seconds): names.append("countIn \(seconds)")
+            case .countIn(let seconds, _): names.append("countIn \(seconds)")
             case .attempt:
                 names.append("attempt")
                 r.finishAttempt(answer, responseTimeMs: nil)
-            case .rest(let seconds): names.append("rest \(seconds)")
+            case .rest(let seconds, _): names.append("rest \(seconds)")
             case .skipped(let index): names.append("skipped \(index)")
             case .finished:
                 names.append("finished")
@@ -117,7 +117,7 @@ final class RunSummaryTests: XCTestCase {
         loop: while true {
             switch r.next() {
             case .attempt: clock.advance(5); r.finishAttempt(Make.played(48, at: 0), responseTimeMs: nil)
-            case .rest(let s): clock.advance(s)
+            case .rest(let s, _): clock.advance(s)
             case .finished: break loop
             default: XCTFail(); break loop
             }

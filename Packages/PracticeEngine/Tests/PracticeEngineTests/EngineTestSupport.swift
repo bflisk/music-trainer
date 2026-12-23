@@ -50,6 +50,10 @@ struct FakeMedia: MediaLibrary {
 
 /// Fixtures that the runner tests share.
 enum Make {
+    static func metered(_ tempo: Double) -> TimeBase {
+        .metered(tempo: tempo, beatsPerBar: 4, beatUnit: 4)
+    }
+
     /// The preset motif from `PartRegistry.engine`. `timeBase` replaces the default. The end condition is `LapCount` with `laps`.
     static func motif(_ presetID: String, pool: Pool, timeBase: TimeBase? = nil, laps: Int = 1) -> Motif {
         guard let preset = Preset.all.first(where: { $0.id == presetID }),

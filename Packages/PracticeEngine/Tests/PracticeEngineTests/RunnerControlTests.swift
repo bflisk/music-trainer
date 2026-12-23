@@ -15,11 +15,11 @@ final class RunnerControlTests: XCTestCase {
         var names: [String] = []
         while true {
             switch r.next() {
-            case .countIn(let seconds): names.append("countIn \(seconds)")
+            case .countIn(let seconds, _): names.append("countIn \(seconds)")
             case .attempt:
                 names.append("attempt")
                 r.finishAttempt(answer, responseTimeMs: nil)
-            case .rest(let seconds): names.append("rest \(seconds)")
+            case .rest(let seconds, _): names.append("rest \(seconds)")
             case .skipped(let index): names.append("skipped \(index)")
             case .finished:
                 names.append("finished")
@@ -60,11 +60,11 @@ final class RunnerControlTests: XCTestCase {
         let chords = Pool(targets: [.chord(Chord(root: 0, quality: q("maj"), inversion: 0)), .chord(Chord(root: 7, quality: q("maj"), inversion: 0))],
                           transposition: [], inversions: false)
         let r = Make.runner([Make.motif("chordChanges", pool: chords, timeBase: m120, laps: 2)])
-        XCTAssertEqual(r.next(), .countIn(seconds: 2))
+        XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))
         guard case .attempt(let first) = r.next() else { return XCTFail() }
         XCTAssertEqual(first.listenSeconds, 4)
         r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
-        XCTAssertEqual(r.next(), .rest(seconds: 2))
+        XCTAssertEqual(r.next(), .rest(seconds: 2, timeBase: m120))
         r.selfGrade(.fail); r.selfGrade(.pass)                                // the second tap replaces the first
         guard case .attempt = r.next() else { return XCTFail() }
         XCTAssertEqual(r.attempts.count, 0)                                   // attempt 1 still waits
@@ -81,7 +81,7 @@ final class RunnerControlTests: XCTestCase {
         _ = r.next()                                                          // the count-in
         guard case .attempt = r.next() else { return XCTFail() }
         r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // attempt 1 waits
-        XCTAssertEqual(r.next(), .rest(seconds: 2))
+        XCTAssertEqual(r.next(), .rest(seconds: 2, timeBase: m120))
         guard case .attempt = r.next() else { return XCTFail() }              // attempt 2 has begun
         r.selfGrade(.pass)                                                    // the tap grades attempt 1
         XCTAssertEqual(r.attempts.count, 0)
@@ -107,11 +107,11 @@ final class RunnerControlTests: XCTestCase {
         guard case .attempt(let plan) = r.next() else { return XCTFail() }
         r.pause()
         XCTAssertEqual(r.status, .paused); XCTAssertTrue(r.wasPaused)
-        XCTAssertEqual(r.next(), .rest(seconds: 0))
+        XCTAssertEqual(r.next(), .rest(seconds: 0, timeBase: m120))
         r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // the attempt is void
         XCTAssertEqual(r.attempts.count, 0)
         XCTAssertTrue(r.resume())
-        XCTAssertEqual(r.next(), .countIn(seconds: 2))
+        XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))
         XCTAssertEqual(r.next(), .attempt(plan))
         r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
         XCTAssertEqual(segments(r, answer: Make.played(60, at: 0)), ["attempt", "finished"])
@@ -123,7 +123,7 @@ final class RunnerControlTests: XCTestCase {
         m.endCondition = PracticeModel.Duration(settings: Settings(values: ["seconds": .number(10)]))
         let clock = ManualClock(); let r = Make.runner([m], clock: clock)
         _ = r.next(); clock.advance(5); r.finishAttempt(Make.played(48, at: 0), responseTimeMs: nil)
-        XCTAssertEqual(r.next(), .rest(seconds: 0.5))
+        XCTAssertEqual(r.next(), .rest(seconds: 0.5, timeBase: TimeBase.standard(.free)))
         r.pause(); clock.advance(600); XCTAssertTrue(r.resume())
         guard case .attempt = r.next() else { return XCTFail() }               // 5 seconds have passed, not 605
     }
@@ -139,5 +139,15 @@ final class RunnerControlTests: XCTestCase {
         let r = Make.runner([Make.motif("noteQuiz", pool: Make.notes([0]))])
         _ = r.next(); r.quit()
         XCTAssertEqual(r.status, .quit); XCTAssertEqual(r.next(), .finished); XCTAssertFalse(r.resume())
+    }
+
+    func testAPausedRunnerReturnsARestWithTheTimeBaseOfTheSlot() {
+        let r = Make.runner([Make.motif("phrase", pool: Make.onePhrase(), timeBase: m120)])
+        _ = r.next()
+        guard case .attempt = r.next() else { return XCTFail() }
+        r.pause()
+        XCTAssertEqual(r.next(), .rest(seconds: 0, timeBase: m120))
+        XCTAssertTrue(r.resume())
+        XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))
     }
 }
