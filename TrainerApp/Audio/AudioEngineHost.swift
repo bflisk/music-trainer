@@ -6,6 +6,7 @@ import PracticeSession
 
 enum AudioEngineHostError: Error {
     case noInput
+    case notStarted
 }
 
 /// A block of mic samples from one audio callback.
@@ -182,12 +183,29 @@ final class AudioEngineHost: SoundOutput {
     }
 
     /// Stopping a player and playing it again clears everything scheduled on it.
+    /// play() raises an uncatchable exception on a stopped engine, so it is only called while running.
     func stopAll() {
-        guard engine != nil else { return }
+        guard let running = engine else { return }
+        let isRunning = running.isRunning
         for player in [clickPlayer, tonePlayer, clipPlayer] {
             player.stop()
-            player.play()
+            if isRunning { player.play() }
         }
+    }
+
+    /// Brings the session and the existing engine back after a pause. Call on the main queue.
+    func restart() throws {
+        guard let running = engine else { throw AudioEngineHostError.notStarted }
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playAndRecord, mode: .measurement,
+                                options: [.defaultToSpeaker, .allowBluetoothA2DP])
+        try session.setActive(true)
+        if !running.isRunning {
+            running.prepare()
+            try running.start()
+        }
+        guard running.isRunning else { throw AudioEngineHostError.notStarted }
+        for player in [clickPlayer, tonePlayer, clipPlayer] { player.play() }
     }
 
     private func buffer(_ samples: [Float], format: AVAudioFormat) -> AVAudioPCMBuffer? {
@@ -229,7 +247,11 @@ final class AudioEngineHost: SoundOutput {
                                        object: nil, queue: .main) { [weak self] _ in
             self?.onInterruption?()
         }
-        observerTokens = [interruption, route, reset]
+        let configuration = center.addObserver(forName: .AVAudioEngineConfigurationChange,
+                                               object: engine, queue: .main) { [weak self] _ in
+            self?.onInterruption?()
+        }
+        observerTokens = [interruption, route, reset, configuration]
     }
 
     private func removeObservers() {

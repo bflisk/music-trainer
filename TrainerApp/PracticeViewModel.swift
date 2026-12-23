@@ -305,7 +305,17 @@ final class PracticeViewModel: ObservableObject {
     func selfGrade(_ verdict: Verdict) { driver?.selfGrade(verdict) }
     func more() { driver?.more() }
     func pause() { driver?.pause() }
-    func resume() { driver?.resume() }
+    func resume() {
+        guard let driver = driver else { return }
+        do {
+            try host?.restart()
+        } catch {
+            startError = "The audio could not restart."
+            driver.quit()
+            return
+        }
+        driver.resume()
+    }
     func quit() { driver?.quit() }
 
     /// The time line, for the click indicator.
