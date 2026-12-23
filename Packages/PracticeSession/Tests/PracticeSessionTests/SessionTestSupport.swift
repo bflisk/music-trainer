@@ -220,3 +220,69 @@ func XCTAssertQuery(_ query: NoteQuery?, from: Double, to: Double, zero: Double,
     XCTAssertEqual(query.to, to, accuracy: 1e-9, file: file, line: line)
     XCTAssertEqual(query.zero, zero, accuracy: 1e-9, file: file, line: line)
 }
+
+/// Plays a perfect user: the right notes in each mic window, the right button, a pass for each self-grade.
+final class ScriptedPlayer {
+    private let fixture: Fixture
+    private var handledWindow: Double?
+    private var tappedWindow: Double?
+    private var pendingNoteTimes: [Double] = []
+
+    init(_ fixture: Fixture) {
+        self.fixture = fixture
+    }
+
+    /// Call after each step of the time line.
+    func step() {
+        let driver = fixture.driver
+        let now = fixture.timeLine.now
+        if case .window(let start, _) = driver.state.phase, let plan = driver.state.plan {
+            if handledWindow != start {
+                handledWindow = start
+                if plan.micOpen { playNotes(plan, start: start) }
+            }
+            if !plan.buttons.isEmpty, tappedWindow != start, now >= start + 0.5 {
+                tappedWindow = start
+                driver.tap(plan.target.answerLabel)
+            }
+        }
+        let due = pendingNoteTimes.filter { $0 <= now }
+        if !due.isEmpty {
+            pendingNoteTimes.removeAll { $0 <= now }
+            for _ in due { fixture.notes.onNote?() }
+        }
+        if driver.state.selfGradeOpen, let feedback = driver.state.feedback, feedback.selfGrade == nil {
+            driver.selfGrade(.pass)
+        }
+    }
+
+    private func playNotes(_ plan: AttemptPlan, start: Double) {
+        var times: [(midi: Int, time: Double)] = []
+        // gradedTarget: for an interval it is the answer note (the brief said plan.target, which plays 57 for an interval and fails)
+        switch plan.gradedTarget {
+        case .note(let pitchClass, let octave):
+            let midi = octave.map { ($0 + 1) * 12 + pitchClass } ?? 48 + pitchClass
+            times = [(midi, start + 0.3)]
+        case .phrase(let phrase):
+            let targets = RhythmGrid(timeBase: plan.timeBase).targetTimesMs(phrase)
+            for (note, ms) in zip(phrase.notes, targets) { times.append((note.pitch.midi, start + ms / 1000)) }
+        default:
+            times = [(57, start + 0.3)]
+        }
+        for entry in times {
+            fixture.notes.play(entry.midi, at: entry.time)
+            pendingNoteTimes.append(entry.time)
+        }
+    }
+
+    /// Steps the time line by 0.05 s until the run is finished or 1000 s have passed.
+    func run() {
+        fixture.driver.start()
+        var t = 0.0
+        while fixture.driver.state.phase != .finished, t < 1000 {
+            t += 0.05
+            fixture.timeLine.advance(to: t)
+            step()
+        }
+    }
+}
