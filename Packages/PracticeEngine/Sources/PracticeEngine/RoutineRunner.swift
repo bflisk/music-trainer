@@ -102,18 +102,13 @@ public final class RoutineRunner {
     // MARK: Flow
 
     /// Returns the next segment.
-    /// A self-graded attempt waits for the tap of the user until the next `finishAttempt`, `pause`, `quit`, or `.finished`, or until the next visit of a slot starts.
+    /// A self-graded attempt waits for the tap of the user until the next `finishAttempt`, `pause`, or `quit`. At the end of a run, `next()` leaves it open and `summary()` closes it.
     /// The host must call `more()` and `selfGrade()` before the `next()` that follows the final attempt of a motif.
     /// That `next()` closes the last lap and leaves the slot. It can also finish the run.
     public func next() -> Segment {
         if status == .paused { return .rest(seconds: 0, timeBase: slotRuns[slotIndex].motif.timeBase) }
-        if status == .finished || status == .quit {
-            finalizeWaiting()
-            return .finished
-        }
-        let segment = advance()
-        if case .finished = segment { finalizeWaiting() }
-        return segment
+        if status == .finished || status == .quit { return .finished }
+        return advance()
     }
 
     private func advance() -> Segment {
@@ -329,8 +324,9 @@ public final class RoutineRunner {
     }
 
     /// The summary of the run so far. The score is nil if the run paused or did not finish.
-    /// Call it after `next()` returns `.finished`. Before that call, a waiting self-graded attempt is not in `attempts` yet.
+    /// Call it after `next()` returns `.finished`. For a finished run, `summary()` closes the waiting self-graded attempt first.
     public func summary() -> RunSummary {
+        if status == .finished { finalizeWaiting() }
         var slotScores: [Double?] = []
         var withoutPoints = 0
         for (index, run) in slotRuns.enumerated() {
@@ -499,7 +495,6 @@ public final class RoutineRunner {
     }
 
     private func beginVisit(_ motif: PracticeModel.Motif) -> Visit {
-        finalizeWaiting()
         lapSerial += 1
         return Visit(
             progression: motif.progression.begin(

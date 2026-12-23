@@ -50,6 +50,8 @@ final class RunnerControlTests: XCTestCase {
         r.selfGrade(.pass)                                                    // grades attempt 3, played at 124
         XCTAssertEqual(play()?.value, 124)
         XCTAssertNil(play())
+        XCTAssertEqual(r.attempts.count, 3)                                  // attempt 4 still waits
+        _ = r.summary()                                                       // summary closes it with no verdict
         XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass, .pass, .pass, nil])
         XCTAssertEqual(r.attempts.map { $0.plan.value }, [120, 120, 124, 124])
         XCTAssertEqual(r.laps.count, 1); XCTAssertEqual(r.laps[0].attempts, 4)
@@ -71,6 +73,8 @@ final class RunnerControlTests: XCTestCase {
         r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)
         XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
         XCTAssertEqual(r.next(), .finished)
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])         // attempt 2 still waits
+        _ = r.summary()
         XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass, nil])
     }
 
@@ -89,6 +93,8 @@ final class RunnerControlTests: XCTestCase {
         XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
         r.selfGrade(.fail)                                                    // the tap grades attempt 2
         XCTAssertEqual(r.next(), .finished)
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])         // attempt 2 still waits
+        _ = r.summary()
         XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass, .fail])
     }
 
@@ -149,5 +155,66 @@ final class RunnerControlTests: XCTestCase {
         XCTAssertEqual(r.next(), .rest(seconds: 0, timeBase: m120))
         XCTAssertTrue(r.resume())
         XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))
+    }
+
+    func testTheFinalSelfGradeStaysOpenUntilSummary() {
+        let chords = Pool(targets: [.chord(Chord(root: 0, quality: q("maj"), inversion: 0))],
+                           transposition: [], inversions: false)
+        let r = Make.runner([Make.motif("chordChanges", pool: chords, timeBase: m120)])
+        XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))
+        guard case .attempt = r.next() else { return XCTFail() }
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // waits for a tap
+        XCTAssertEqual(r.next(), .finished)                                    // next() leaves it open
+        XCTAssertEqual(r.attempts.count, 0)
+        r.selfGrade(.pass)                                                    // the tap arrives after .finished
+        let first = r.summary()                                               // summary() closes it
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
+        XCTAssertNil(r.laps[0].highestClean)                                   // the late verdict is not in the lap
+        XCTAssertEqual(first.status, .finished)
+        XCTAssertEqual(r.summary(), first)                                     // a second call changes nothing
+    }
+
+    func testASelfGradeClosesAtTheNextFinishAttempt() {
+        let chords = Pool(targets: [.chord(Chord(root: 0, quality: q("maj"), inversion: 0)),
+                                      .chord(Chord(root: 7, quality: q("maj"), inversion: 0))],
+                           transposition: [], inversions: false)
+        let r = Make.runner([Make.motif("chordChanges", pool: chords, timeBase: m120, laps: 2)])
+        XCTAssertEqual(r.next(), .countIn(seconds: 2, timeBase: m120))
+        guard case .attempt = r.next() else { return XCTFail() }
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // attempt 1 waits
+        XCTAssertEqual(r.next(), .rest(seconds: 2, timeBase: m120))
+        r.selfGrade(.pass)
+        guard case .attempt = r.next() else { return XCTFail() }               // attempt 2 starts
+        XCTAssertEqual(r.attempts.count, 0)                                    // the tap does not close it by itself
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // closes attempt 1, attempt 2 waits
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
+    }
+
+    func testALateSelfGradeDoesNotChangeTheNextVisit() {
+        var m = Make.motif("technique", pool: Make.onePhrase(), timeBase: m120)
+        m.progression = CheckedRamp(settings: Settings(values: ["span": .number(4), "step": .number(4),
+                                                                  "passesToAdvance": .number(1), "attemptLimit": .number(1)]))
+        let r = Make.runner([m], laps: 2)
+        func nextAttempt() -> AttemptPlan? {
+            while true {
+                switch r.next() {
+                case .attempt(let p): return p
+                case .finished: return nil
+                default: continue
+                }
+            }
+        }
+        XCTAssertEqual(nextAttempt()?.value, 120)                             // visit 1, attempt 1
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // waits for a tap
+        XCTAssertEqual(nextAttempt()?.value, 120)                             // visit 2 starts; no verdict has arrived
+        r.selfGrade(.pass)                                                    // the tap arrives during visit 2
+        r.finishAttempt(Make.played(60, at: 0), responseTimeMs: nil)          // closes visit 1's attempt; visit 2's waits
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass])
+        XCTAssertNil(nextAttempt())
+        _ = r.summary()
+        XCTAssertEqual(r.attempts.map { $0.result.verdict }, [.pass, nil])
+        XCTAssertEqual(r.laps.count, 2)
+        XCTAssertNil(r.laps[1].highestClean)                                   // the late pass from visit 1 did not count in visit 2
+        XCTAssertFalse(r.laps[1].succeeded)
     }
 }
