@@ -262,7 +262,17 @@ public final class SessionDriver {
         let windowStart = segmentStart + plan.promptSeconds
         let windowEnd = windowStart + plan.listenSeconds
         let motif = motifs[plan.slotIndex]
-        let shown = progress(for: plan, windowStart: windowStart)
+        let placed = progress(for: plan, windowStart: windowStart)
+        let baseLaps = extraLaps, baseSeconds = extraSeconds
+        /// The progress when the entry fires, with the extras that "more" added since the placement.
+        func shownNow() -> VisitProgress? {
+            guard let key = visitKey, key.slot == plan.slotIndex, key.lap == plan.routineLap else { return placed }
+            switch placed {
+            case .laps(let current, let total)?: return .laps(current: current, total: total + extraLaps - baseLaps)
+            case .time(let startedAt, let limit)?: return .time(startedAt: startedAt, limitSeconds: limit + extraSeconds - baseSeconds)
+            case nil: return nil
+            }
+        }
 
         var clipTarget: ClipTarget?
         if case .clip(let clip) = plan.target { clipTarget = clip }
@@ -273,7 +283,7 @@ public final class SessionDriver {
             schedule(at: segmentStart) { [unowned self] in
                 state.phase = .prompt(start: segmentStart, end: windowStart)
                 state.plan = plan
-                state.progress = shown
+                state.progress = shownNow()
             }
             schedule(at: windowStart) { [unowned self] in
                 state.phase = .window(start: windowStart, end: windowEnd)
@@ -283,7 +293,7 @@ public final class SessionDriver {
             schedule(at: segmentStart) { [unowned self] in
                 state.phase = .window(start: windowStart, end: windowEnd)
                 state.plan = plan
-                state.progress = shown
+                state.progress = shownNow()
                 state.click = run
             }
         }
@@ -473,7 +483,7 @@ public final class SessionDriver {
     }
 
     public func resume() {
-        guard state.phase == .paused else { return }
+        guard state.phase == .paused, runner.status == .paused else { return }
         perform {
             if runner.resume() {
                 cursor = timeLine.now + lead

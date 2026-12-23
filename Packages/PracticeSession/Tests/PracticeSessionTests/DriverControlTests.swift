@@ -184,4 +184,29 @@ final class DriverControlTests: XCTestCase {
         XCTAssertEqual(f.output.stopCount, stops)
         XCTAssertEqual(stops, 0)
     }
+
+    func testMoreDuringAGapStaysOnTheScreenWhenTheNextLapOpens() {
+        let f = Fixture([T.motif("phrase", pool: T.onePhrase(), timeBase: T.m120, laps: 2)])
+        f.driver.start()
+        f.timeLine.advance(to: 5)
+        XCTAssertPhase(f.driver.state.phase, .rest(start: 4, end: 6))
+        f.driver.more()
+        f.timeLine.advance(to: 6.01)
+        XCTAssertPhase(f.driver.state.phase, .window(start: 6, end: 8))
+        XCTAssertEqual(f.driver.state.progress, .laps(current: 2, total: 4))
+    }
+
+    func testASecondResumeInsideTheScheduleLeadChangesNothing() {
+        let f = Fixture([T.motif("phrase", pool: T.onePhrase(), timeBase: T.m120)], defaults: .standard)
+        f.driver.start()
+        f.timeLine.advance(to: 2.5)
+        f.driver.pause()
+        f.timeLine.advance(to: 10)
+        f.driver.resume()
+        f.driver.resume()
+        XCTAssertNotEqual(f.driver.state.phase, .finished)
+        XCTAssertEqual(f.finishCount, 0)
+        f.timeLine.advance(to: 10.06)
+        if case .countIn = f.driver.state.phase {} else { XCTFail("expected a count-in, got \(f.driver.state.phase)") }
+    }
 }
