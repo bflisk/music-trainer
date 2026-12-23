@@ -116,6 +116,7 @@ final class RunnerPlanTests: XCTestCase {
         let r = Make.runner([Make.motif("mediaLoop", pool: clipPool(id: gone)), Make.motif("noteQuiz", pool: Make.notes([0]))], missing: [gone])
         XCTAssertEqual(segments(r, answer: Make.played(48, at: 0)), ["skipped 0", "attempt", "finished"])
         XCTAssertEqual(r.skips.count, 1); XCTAssertEqual(r.skips[0].slotIndex, 0)
+        XCTAssertEqual(r.skips[0].reason, .missingMedia)
         XCTAssertEqual(r.status, .finished)
     }
 
@@ -123,6 +124,7 @@ final class RunnerPlanTests: XCTestCase {
         let empty = Pool(targets: [], transposition: [], inversions: false)
         let r = Make.runner([Make.motif("noteQuiz", pool: empty), Make.motif("noteQuiz", pool: Make.notes([0]))])
         XCTAssertEqual(segments(r, answer: Make.played(48, at: 0)), ["skipped 0", "attempt", "finished"])
+        XCTAssertEqual(r.skips.first?.reason, .emptyPool)
     }
 
     func testAnEmptyPoolSkipsTheMotifBeforeItsCountIn() {

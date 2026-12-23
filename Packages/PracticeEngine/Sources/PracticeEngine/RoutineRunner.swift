@@ -203,7 +203,7 @@ public final class RoutineRunner {
                     from: run.items, state: &selectorState, stats: joined, random: &random)
                 slotRuns[slotIndex].selectorState = selectorState
                 guard let pickedIndex = picked, pickedIndex >= 0, pickedIndex < run.items.count else {
-                    return recordSkip()
+                    return recordSkip(reason: .emptyPool)
                 }
                 let plan = makePlan(motif: motif, item: run.items[pickedIndex], value: value, visit: v)
                 if v.firstAttemptTime == nil { v.firstAttemptTime = clock.now }
@@ -433,19 +433,19 @@ public final class RoutineRunner {
     }
 
     /// Appends a skip event for the current slot, leaves the slot, and returns the skipped segment.
-    private func recordSkip() -> Segment {
+    private func recordSkip(reason: SkipReason) -> Segment {
         let index = slotIndex
-        skips.append(SkipEvent(slotIndex: index, routineLap: routineLap, motifID: slotRuns[index].motif.id))
+        skips.append(SkipEvent(slotIndex: index, routineLap: routineLap, motifID: slotRuns[index].motif.id, reason: reason))
         _ = leaveSlot()
         return .skipped(slotIndex: index)
     }
 
     /// On the first step of a visit: skips the slot if its pool is empty or a clip target of the pool has no media.
     private func skipForMissingMedia(_ run: SlotRun) -> Segment? {
-        if run.items.isEmpty { return recordSkip() }
+        if run.items.isEmpty { return recordSkip(reason: .emptyPool) }
         for item in run.items {
             if case .clip(let clip) = item.target, media.resolve(clip.media) == nil {
-                return recordSkip()
+                return recordSkip(reason: .missingMedia)
             }
         }
         return nil

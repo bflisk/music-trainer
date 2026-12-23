@@ -95,15 +95,19 @@ public struct LapEvent: Equatable, Sendable {
     }
 }
 
+public enum SkipReason: String, Codable, Sendable { case missingMedia, emptyPool }
+
 public struct SkipEvent: Equatable, Sendable {
     public let slotIndex: Int
     public let routineLap: Int
     public let motifID: UUID
+    public let reason: SkipReason
 
-    public init(slotIndex: Int, routineLap: Int, motifID: UUID) {
+    public init(slotIndex: Int, routineLap: Int, motifID: UUID, reason: SkipReason) {
         self.slotIndex = slotIndex
         self.routineLap = routineLap
         self.motifID = motifID
+        self.reason = reason
     }
 }
 
