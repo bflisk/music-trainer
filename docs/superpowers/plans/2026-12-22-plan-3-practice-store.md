@@ -55,6 +55,7 @@ The design left these points open. The plan decides them. The owner can change t
 - **Timing deviation.** The trend point of a run is the population standard deviation of all timing errors of the motif in that run.
 - **Erase and shared motifs.** A motif has one history across all routines. "Erase the history of one routine" erases the runs of that routine, with the attempts of its motifs in those runs.
 - **Erase and schedules.** A schedule is not history. No erase command changes a schedule.
+- **Class name, changed after the final review.** The class of Task 7 is `PracticeHistoryStore` in the code. This plan calls it `HistoryStore`. `DetectorKit` has a public `HistoryStore`, and the app imports both packages. The file names did not change.
 - **Out of scope: recomputed scores.** The record keeps the raw measurements, the kind of the evaluator, and its settings. The recompute step needs the evaluators of `PracticeEngine`, so Plan 4 owns it.
 - **Out of scope: resume after an app kill.** The 30-minute rule needs the saved state of the runner. Plan 4 owns it.
 
