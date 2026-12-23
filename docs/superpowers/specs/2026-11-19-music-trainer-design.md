@@ -22,6 +22,21 @@ The product owner decided this on 2026-11-30.
 - Slice 1 detects dyads and chords as a probe only. Polyphonic support
   stays a Non-Goal for the MVP.
 
+## The Routine View Is a List for Now
+
+The product owner decided this on 2026-12-22. If this section conflicts
+with other text in this doc, this section wins.
+
+- The circular routine view is not built for now. The product owner
+  calls it speculative.
+- Every screen uses a basic list view with the most basic SwiftUI
+  implementation: `List`, `NavigationStack`, and standard controls.
+- No plan designs or builds the loop, the circles, or the drag to
+  reorder on the loop until the product owner asks for it.
+- This applies to the Goals entry about the circular practice UI, the
+  Decided entry "UI: circular main view", the section "Routine view",
+  and the two entries about the loop view in "Left to the Builder".
+
 ## Goals (MVP)
 
 - A user can build a practice routine out of composable "motifs," each of
