@@ -18,6 +18,9 @@ echo "engine tests exit: $?" >> build-logs/engine-test.log
 (cd Packages/PracticeStore && swift test 2>&1) > build-logs/store-test.log
 echo "store tests exit: $?" >> build-logs/store-test.log
 
+(cd Packages/DetectorAdapter && swift test 2>&1) > build-logs/adapter-test.log
+echo "adapter tests exit: $?" >> build-logs/adapter-test.log
+
 rm -rf MusicTrainerProbe.xcodeproj
 xcodegen generate > build-logs/xcodegen.log 2>&1
 XCODEGEN_EXIT=$?
@@ -40,4 +43,4 @@ xcodebuild -version > build-logs/toolchain.log 2>&1
 swift --version >> build-logs/toolchain.log 2>&1
 xcode-select -p >> build-logs/toolchain.log 2>&1
 
-tail -n 5 build-logs/kit-test.log build-logs/core-test.log build-logs/model-test.log build-logs/engine-test.log build-logs/store-test.log build-logs/xcodegen.log build-logs/app-build.log
+tail -n 5 build-logs/kit-test.log build-logs/core-test.log build-logs/model-test.log build-logs/engine-test.log build-logs/store-test.log build-logs/adapter-test.log build-logs/xcodegen.log build-logs/app-build.log
