@@ -5,3 +5,5 @@ DerivedData/
 App/Info.plist
 .DS_Store
 build-logs/app-build-full.log
+TrainerApp/Info.plist
+build-logs/trainer-build-full.log

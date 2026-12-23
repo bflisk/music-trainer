@@ -1,4 +1,4 @@
-name: MusicTrainerProbe
+name: MusicTrainer
 options:
   bundleIdPrefix: com.example
   deploymentTarget:
@@ -6,6 +6,18 @@ options:
 packages:
   DetectorKit:
     path: Packages/DetectorKit
+  MusicCore:
+    path: Packages/MusicCore
+  PracticeModel:
+    path: Packages/PracticeModel
+  PracticeEngine:
+    path: Packages/PracticeEngine
+  PracticeStore:
+    path: Packages/PracticeStore
+  PracticeSession:
+    path: Packages/PracticeSession
+  DetectorAdapter:
+    path: Packages/DetectorAdapter
 targets:
   MusicTrainerProbe:
     type: application
@@ -28,10 +40,39 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         UILaunchScreen: {}
+  MusicTrainer:
+    type: application
+    platform: iOS
+    sources: [TrainerApp]
+    dependencies:
+      - package: MusicCore
+      - package: PracticeModel
+      - package: PracticeEngine
+      - package: PracticeStore
+      - package: PracticeSession
+      - package: DetectorAdapter
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MusicTrainer
+    info:
+      path: TrainerApp/Info.plist
+      properties:
+        NSMicrophoneUsageDescription: The app listens to the guitar to grade each attempt.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UILaunchScreen: {}
 schemes:
   MusicTrainerProbe:
     build:
       targets:
         MusicTrainerProbe: all
+    run:
+      config: Release
+  MusicTrainer:
+    build:
+      targets:
+        MusicTrainer: all
     run:
       config: Release
