@@ -19,7 +19,10 @@ final class AudioEngineHost: SoundOutput {
     let micQueue = DispatchQueue(label: "AudioEngineHost.mic", qos: .userInteractive)
     var onMicBlock: ((MicBlock) -> Void)?            // called on micQueue
     var onInterruption: (() -> Void)?                // called on the main queue
-    private(set) var inputSampleRate: Double = 48000
+    private(set) var inputSampleRate: Double = AudioEngineHost.preferredSampleRate
+
+    static let preferredSampleRate: Double = 48000
+    static let preferredBufferFrames: Double = 256
 
     private let clipURL: (MediaRef) -> URL?
     private var engine: AVAudioEngine?
@@ -48,68 +51,78 @@ final class AudioEngineHost: SoundOutput {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .measurement,
                                 options: [.defaultToSpeaker, .allowBluetoothA2DP])
-        try session.setPreferredSampleRate(48000)
-        try session.setPreferredIOBufferDuration(256.0 / 48000.0)
+        try session.setPreferredSampleRate(Self.preferredSampleRate)
+        try session.setPreferredIOBufferDuration(Self.preferredBufferFrames / Self.preferredSampleRate)
         try session.setActive(true)
 
         let newEngine = AVAudioEngine()
-        let input = newEngine.inputNode
-        let inputFormat = input.outputFormat(forBus: 0)
-        // A zero format means no mic or no permission. Connecting with it raises an
-        // Objective-C exception that Swift cannot catch, so throw before the connect call.
-        guard inputFormat.sampleRate > 0, inputFormat.channelCount > 0 else {
+        do {
+            let input = newEngine.inputNode
+            let inputFormat = input.outputFormat(forBus: 0)
+            // A zero format means no mic or no permission. Connecting with it raises an
+            // Objective-C exception that Swift cannot catch, so throw before the connect call.
+            guard inputFormat.sampleRate > 0, inputFormat.channelCount > 0 else {
+                try? session.setActive(false, options: .notifyOthersOnDeactivation)
             throw AudioEngineHostError.noInput
+            }
+            inputSampleRate = inputFormat.sampleRate
+
+            let inputLatency = session.inputLatency
+                    let sink = AVAudioSinkNode(receiverBlock: { [weak self] (timestamp, frameCount, inputData) -> OSStatus in
+                guard let self = self else { return noErr }
+                let buffers = UnsafeMutableAudioBufferListPointer(UnsafeMutablePointer(mutating: inputData))
+                guard buffers.count > 0 else { return noErr }
+                let channel0 = buffers[0]
+                guard let data = channel0.mData else { return noErr }
+                let bytesFrames = Int(channel0.mDataByteSize) / MemoryLayout<Float>.size
+                let frames = min(Int(frameCount), bytesFrames)
+                guard frames > 0 else { return noErr }
+
+                // This copy allocates on the audio thread, as in the AudioInput probe.
+                let floats = data.assumingMemoryBound(to: Float.self)
+                let samples = Array(UnsafeBufferPointer(start: floats, count: frames))
+                let captureTime: Double
+                if timestamp.pointee.mFlags.contains(.hostTimeValid) {
+                    captureTime = HostTime.seconds(forTicks: timestamp.pointee.mHostTime)
+                } else {
+                    captureTime = HostTime.now()
+                }
+                let block = MicBlock(samples: samples, firstSampleTime: captureTime - inputLatency)
+                self.micQueue.async { [weak self] in
+                    self?.onMicBlock?(block)
+                }
+                return noErr
+            })
+            newEngine.attach(sink)
+            newEngine.connect(input, to: sink, format: inputFormat)
+
+            let mixer = newEngine.mainMixerNode
+            let rate = mixer.outputFormat(forBus: 0).sampleRate
+            let monoFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate > 0 ? rate : Self.preferredSampleRate,
+                                           channels: 1, interleaved: false)!
+            outputFormat = monoFormat
+            clipFormat = monoFormat
+            timePitch.pitch = 0
+            newEngine.attach(clickPlayer)
+            newEngine.attach(tonePlayer)
+            newEngine.attach(clipPlayer)
+            newEngine.attach(timePitch)
+            newEngine.connect(clickPlayer, to: mixer, format: monoFormat)
+            newEngine.connect(tonePlayer, to: mixer, format: monoFormat)
+            newEngine.connect(clipPlayer, to: timePitch, format: monoFormat)
+            newEngine.connect(timePitch, to: mixer, format: monoFormat)
+
+            newEngine.prepare()
+            try newEngine.start()
+        } catch {
+            // Nodes attached to a failed engine cannot attach to the next one.
+            newEngine.stop()
+            for node in [clickPlayer, tonePlayer, clipPlayer, timePitch] where node.engine != nil {
+                newEngine.detach(node)
+            }
+            try? session.setActive(false, options: .notifyOthersOnDeactivation)
+            throw error
         }
-        inputSampleRate = inputFormat.sampleRate
-
-        let inputLatency = session.inputLatency
-        let ticksToSeconds = 1.0 / Double(max(1, HostTime.ticks(forSeconds: 1)))
-        let sink = AVAudioSinkNode(receiverBlock: { [weak self] (timestamp, frameCount, inputData) -> OSStatus in
-            guard let self = self else { return noErr }
-            let buffers = UnsafeMutableAudioBufferListPointer(UnsafeMutablePointer(mutating: inputData))
-            guard buffers.count > 0 else { return noErr }
-            let channel0 = buffers[0]
-            guard let data = channel0.mData else { return noErr }
-            let bytesFrames = Int(channel0.mDataByteSize) / MemoryLayout<Float>.size
-            let frames = min(Int(frameCount), bytesFrames)
-            guard frames > 0 else { return noErr }
-
-            // This copy allocates on the audio thread, as in the AudioInput probe.
-            let floats = data.assumingMemoryBound(to: Float.self)
-            let samples = Array(UnsafeBufferPointer(start: floats, count: frames))
-            let captureTime: Double
-            if timestamp.pointee.mFlags.contains(.hostTimeValid) {
-                captureTime = Double(timestamp.pointee.mHostTime) * ticksToSeconds
-            } else {
-                captureTime = HostTime.now()
-            }
-            let block = MicBlock(samples: samples, firstSampleTime: captureTime - inputLatency)
-            self.micQueue.async { [weak self] in
-                self?.onMicBlock?(block)
-            }
-            return noErr
-        })
-        newEngine.attach(sink)
-        newEngine.connect(input, to: sink, format: inputFormat)
-
-        let mixer = newEngine.mainMixerNode
-        let rate = mixer.outputFormat(forBus: 0).sampleRate
-        let monoFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate > 0 ? rate : 48000,
-                                       channels: 1, interleaved: false)!
-        outputFormat = monoFormat
-        clipFormat = monoFormat
-        timePitch.pitch = 0
-        newEngine.attach(clickPlayer)
-        newEngine.attach(tonePlayer)
-        newEngine.attach(clipPlayer)
-        newEngine.attach(timePitch)
-        newEngine.connect(clickPlayer, to: mixer, format: monoFormat)
-        newEngine.connect(tonePlayer, to: mixer, format: monoFormat)
-        newEngine.connect(clipPlayer, to: timePitch, format: monoFormat)
-        newEngine.connect(timePitch, to: mixer, format: monoFormat)
-
-        newEngine.prepare()
-        try newEngine.start()
         engine = newEngine
         for player in [clickPlayer, tonePlayer, clipPlayer] { player.play() }
         addObservers()
@@ -150,7 +163,11 @@ final class AudioEngineHost: SoundOutput {
         case .clip(let target, let startTime, let speed):
             guard let file = openClip(target.media), let running = engine else { return }
             if clipFormat != file.processingFormat {
+                // Both links use the file format; the mixer converts to the output rate.
+                // Connecting on a running engine is supported; the player is stopped first and restarted.
+                clipPlayer.stop()
                 running.connect(clipPlayer, to: timePitch, format: file.processingFormat)
+                running.connect(timePitch, to: running.mainMixerNode, format: file.processingFormat)
                 clipFormat = file.processingFormat
                 clipPlayer.play()
             }

@@ -10,7 +10,12 @@ enum HostTime {
 
     /// `mach_absolute_time` in seconds.
     static func now() -> Double {
-        Double(mach_absolute_time()) * Double(timebase.numer) / Double(timebase.denom) / 1_000_000_000.0
+        seconds(forTicks: mach_absolute_time())
+    }
+
+    /// A tick count in seconds.
+    static func seconds(forTicks ticks: UInt64) -> Double {
+        Double(ticks) * Double(timebase.numer) / Double(timebase.denom) / 1_000_000_000.0
     }
 
     /// The mach ticks for a time in seconds. A negative time gives 0.
