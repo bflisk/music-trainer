@@ -1,0 +1,68 @@
+Building for debugging...
+[1 / 5]
+Build complete! (0.25 sec)
+Test Suite 'All tests' started at 2026-12-23 23:06:04.071.
+Test Suite 'MusicCoreTests.xctest' started at 2026-12-23 23:06:04.072.
+Test Suite 'CatalogTests' started at 2026-12-23 23:06:04.072.
+Test Case '-[MusicCoreTests.CatalogTests testAddCustom]' started.
+Test Case '-[MusicCoreTests.CatalogTests testAddCustom]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.CatalogTests testAddCustomRejectsBadRows]' started.
+Test Case '-[MusicCoreTests.CatalogTests testAddCustomRejectsBadRows]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.CatalogTests testBuiltInCounts]' started.
+Test Case '-[MusicCoreTests.CatalogTests testBuiltInCounts]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.CatalogTests testEveryBuiltInChordStartsAtZeroAndAscends]' started.
+Test Case '-[MusicCoreTests.CatalogTests testEveryBuiltInChordStartsAtZeroAndAscends]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.CatalogTests testSixNineFoldsToPitchClasses]' started.
+Test Case '-[MusicCoreTests.CatalogTests testSixNineFoldsToPitchClasses]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.CatalogTests testTriadFamily]' started.
+Test Case '-[MusicCoreTests.CatalogTests testTriadFamily]' passed (0.000 seconds).
+Test Suite 'CatalogTests' passed at 2026-12-23 23:06:04.074.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'ChordTests' started at 2026-12-23 23:06:04.074.
+Test Case '-[MusicCoreTests.ChordTests testInversionGivesSameNotesAsSixthChord]' started.
+Test Case '-[MusicCoreTests.ChordTests testInversionGivesSameNotesAsSixthChord]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.ChordTests testInversionWraps]' started.
+Test Case '-[MusicCoreTests.ChordTests testInversionWraps]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.ChordTests testMatcherAcceptsBothNames]' started.
+Test Case '-[MusicCoreTests.ChordTests testMatcherAcceptsBothNames]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.ChordTests testMatcherNoMatch]' started.
+Test Case '-[MusicCoreTests.ChordTests testMatcherNoMatch]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.ChordTests testMatcherSymmetricChordMatchesOnce]' started.
+Test Case '-[MusicCoreTests.ChordTests testMatcherSymmetricChordMatchesOnce]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.ChordTests testTransposeWraps]' started.
+Test Case '-[MusicCoreTests.ChordTests testTransposeWraps]' passed (0.000 seconds).
+Test Suite 'ChordTests' passed at 2026-12-23 23:06:04.075.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'InstrumentTests' started at 2026-12-23 23:06:04.075.
+Test Case '-[MusicCoreTests.InstrumentTests testGuitarRangeIsE2ToE6]' started.
+Test Case '-[MusicCoreTests.InstrumentTests testGuitarRangeIsE2ToE6]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.InstrumentTests testInstrumentWithNoStringsHasEmptyPositions]' started.
+Test Case '-[MusicCoreTests.InstrumentTests testInstrumentWithNoStringsHasEmptyPositions]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.InstrumentTests testInstrumentWithNoStringsHasZeroRange]' started.
+Test Case '-[MusicCoreTests.InstrumentTests testInstrumentWithNoStringsHasZeroRange]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.InstrumentTests testPitchOutsideRangeHasNoPosition]' started.
+Test Case '-[MusicCoreTests.InstrumentTests testPitchOutsideRangeHasNoPosition]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.InstrumentTests testPositionsOfE4]' started.
+Test Case '-[MusicCoreTests.InstrumentTests testPositionsOfE4]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.InstrumentTests testTransposedTuningMovesRange]' started.
+Test Case '-[MusicCoreTests.InstrumentTests testTransposedTuningMovesRange]' passed (0.000 seconds).
+Test Suite 'InstrumentTests' passed at 2026-12-23 23:06:04.076.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PitchTests' started at 2026-12-23 23:06:04.076.
+Test Case '-[MusicCoreTests.PitchTests testNameAndOctave]' started.
+Test Case '-[MusicCoreTests.PitchTests testNameAndOctave]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.PitchTests testNameParsing]' started.
+Test Case '-[MusicCoreTests.PitchTests testNameParsing]' passed (0.000 seconds).
+Test Case '-[MusicCoreTests.PitchTests testRangeIsInclusive]' started.
+Test Case '-[MusicCoreTests.PitchTests testRangeIsInclusive]' passed (0.000 seconds).
+Test Suite 'PitchTests' passed at 2026-12-23 23:06:04.076.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'MusicCoreTests.xctest' passed at 2026-12-23 23:06:04.076.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'All tests' passed at 2026-12-23 23:06:04.076.
+	 Executed 21 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+core tests exit: 0

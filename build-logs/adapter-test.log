@@ -1,0 +1,43 @@
+Building for debugging...
+Build complete! (0.31 sec)
+Test Suite 'All tests' started at 2026-12-23 23:06:08.851.
+Test Suite 'DetectorAdapterTests.xctest' started at 2026-12-23 23:06:08.852.
+Test Suite 'DetectionMappingTests' started at 2026-12-23 23:06:08.852.
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testAnOnsetBeforeTimeZeroIsNegative]' started.
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testAnOnsetBeforeTimeZeroIsNegative]' passed (0.001 seconds).
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testMappingDropsAChordAndAnEventWithNoDetection]' started.
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testMappingDropsAChordAndAnEventWithNoDetection]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testMappingTakesTheSingleNoteAndTheFastCents]' started.
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testMappingTakesTheSingleNoteAndTheFastCents]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testMappingUsesZeroCentsWithoutAFastPath]' started.
+Test Case '-[DetectorAdapterTests.DetectionMappingTests testMappingUsesZeroCentsWithoutAFastPath]' passed (0.000 seconds).
+Test Suite 'DetectionMappingTests' passed at 2026-12-23 23:06:08.853.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'DetectorAdapterTests' started at 2026-12-23 23:06:08.853.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testALaterCorrectionDoesNotChangeAnEarlierResult]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testALaterCorrectionDoesNotChangeAnEarlierResult]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testAnOpenEventHasNoEnd]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testAnOpenEventHasNoEnd]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testARealEngineFindsOnePluckedNote]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testARealEngineFindsOnePluckedNote]' passed (6.910 seconds).
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testEachBlockAnchorsItsOwnSamples]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testEachBlockAnchorsItsOwnSamples]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testOldEventsAreDropped]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testOldEventsAreDropped]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testOnsetAndEndFollowTheSampleClock]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testOnsetAndEndFollowTheSampleClock]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testProcessReportsOnlyANewNote]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testProcessReportsOnlyANewNote]' passed (0.000 seconds).
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testTheWindowQueryKeepsTheClosedRangeOnly]' started.
+Test Case '-[DetectorAdapterTests.DetectorAdapterTests testTheWindowQueryKeepsTheClosedRangeOnly]' passed (0.000 seconds).
+Test Suite 'DetectorAdapterTests' passed at 2026-12-23 23:06:15.764.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 6.911 (6.911) seconds
+Test Suite 'DetectorAdapterTests.xctest' passed at 2026-12-23 23:06:15.764.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 6.912 (6.913) seconds
+Test Suite 'All tests' passed at 2026-12-23 23:06:15.764.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 6.912 (6.914) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+adapter tests exit: 0

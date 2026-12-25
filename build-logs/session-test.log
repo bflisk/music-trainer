@@ -1,0 +1,162 @@
+Building for debugging...
+[Using on-disk description]
+Build complete! (0.33 sec)
+Test Suite 'All tests' started at 2026-12-23 23:06:16.991.
+Test Suite 'PracticeSessionTests.xctest' started at 2026-12-23 23:06:16.992.
+Test Suite 'DriverControlTests' started at 2026-12-23 23:06:16.992.
+Test Case '-[PracticeSessionTests.DriverControlTests testAFreeMicWindowEndsAtTheFirstPassingNote]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testAFreeMicWindowEndsAtTheFirstPassingNote]' passed (0.002 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testAResumeAfterTheLimitEndsTheRun]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testAResumeAfterTheLimitEndsTheRun]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testARunWithNoOpenSelfGradeFinishesAtOnce]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testARunWithNoOpenSelfGradeFinishesAtOnce]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testASecondResumeInsideTheScheduleLeadChangesNothing]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testASecondResumeInsideTheScheduleLeadChangesNothing]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testASelfGradeOutsideTheOpenZoneIsIgnored]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testASelfGradeOutsideTheOpenZoneIsIgnored]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testASelfGradeTapGradesTheLastAttemptAndTheFinalOneWaits]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testASelfGradeTapGradesTheLastAttemptAndTheFinalOneWaits]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testATapInTheWindowEndsItAndGradesTheChoice]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testATapInTheWindowEndsItAndGradesTheChoice]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testMoreAddsLapsToTheShownMotif]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testMoreAddsLapsToTheShownMotif]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testMoreDuringAGapStaysOnTheScreenWhenTheNextLapOpens]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testMoreDuringAGapStaysOnTheScreenWhenTheNextLapOpens]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testMoreIsIgnoredAfterTheRunnerLeftTheShownMotif]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testMoreIsIgnoredAfterTheRunnerLeftTheShownMotif]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testNoTapGivesNoAnswer]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testNoTapGivesNoAnswer]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testPauseIsIgnoredWhenNotRunning]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testPauseIsIgnoredWhenNotRunning]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testPauseStopsSoundAndResumeRepeatsThePlanAfterACountIn]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testPauseStopsSoundAndResumeRepeatsThePlanAfterACountIn]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testQuitDuringTheFinalGradeFinishesAtOnce]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testQuitDuringTheFinalGradeFinishesAtOnce]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testQuitEndsTheRunAsAQuit]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testQuitEndsTheRunAsAQuit]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverControlTests testStrictEndsAtTheFirstNote]' started.
+Test Case '-[PracticeSessionTests.DriverControlTests testStrictEndsAtTheFirstNote]' passed (0.000 seconds).
+Test Suite 'DriverControlTests' passed at 2026-12-23 23:06:16.998.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'DriverTimingTests' started at 2026-12-23 23:06:16.998.
+Test Case '-[PracticeSessionTests.DriverTimingTests testAClipPlaysOnlyInAnAudiblePass]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testAClipPlaysOnlyInAnAudiblePass]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testACountInPlaysOnEveryRouteAndTheWindowFollows]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testACountInPlaysOnEveryRouteAndTheWindowFollows]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testAFreeScoringMotifRestsThePauseAfterTheReport]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testAFreeScoringMotifRestsThePauseAfterTheReport]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testALateWakeNeverSchedulesASoundInThePast]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testALateWakeNeverSchedulesASoundInThePast]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testAnAudibleClickNeedsHeadphonesAndTheOption]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testAnAudibleClickNeedsHeadphonesAndTheOption]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testANonScoringMotifReportsBeforeTheWindowEndsAndLoopsWithNoGap]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testANonScoringMotifReportsBeforeTheWindowEndsAndLoopsWithNoGap]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testAPromptSoundPlaysBeforeTheWindowAndTheGuardDropsEarlyNotesOnTheSpeaker]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testAPromptSoundPlaysBeforeTheWindowAndTheGuardDropsEarlyNotesOnTheSpeaker]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testARestOfOneBarCostsNoExtraTimeAtTheNextTempo]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testARestOfOneBarCostsNoExtraTimeAtTheNextTempo]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testAScoringMeteredMotifWaitsForTheGradeDelayAndGapsOneBar]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testAScoringMeteredMotifWaitsForTheGradeDelayAndGapsOneBar]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testAWindowShorterThanTheLeadReportsAtTheWindowStart]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testAWindowShorterThanTheLeadReportsAtTheWindowStart]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testTheMicClosedByRuleSendsNoNotes]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testTheMicClosedByRuleSendsNoNotes]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.DriverTimingTests testTheNextAttemptNeverStartsBeforeTheReport]' started.
+Test Case '-[PracticeSessionTests.DriverTimingTests testTheNextAttemptNeverStartsBeforeTheReport]' passed (0.000 seconds).
+Test Suite 'DriverTimingTests' passed at 2026-12-23 23:06:17.001.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'PresentationTests' started at 2026-12-23 23:06:17.001.
+Test Case '-[PracticeSessionTests.PresentationTests testFeedbackText]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testFeedbackText]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PresentationTests testProgressText]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testProgressText]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PresentationTests testPromptTextForEachTarget]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testPromptTextForEachTarget]' passed (0.001 seconds).
+Test Case '-[PracticeSessionTests.PresentationTests testStreakNote]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testStreakNote]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PresentationTests testTabPadsToTheWidestFret]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testTabPadsToTheWidestFret]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PresentationTests testTabPutsEachNoteOnItsString]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testTabPutsEachNoteOnItsString]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PresentationTests testTabUsesTheFirstPositionForANoteWithout]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testTabUsesTheFirstPositionForANoteWithout]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PresentationTests testValueAndEndText]' started.
+Test Case '-[PracticeSessionTests.PresentationTests testValueAndEndText]' passed (0.000 seconds).
+Test Suite 'PresentationTests' passed at 2026-12-23 23:06:17.003.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PromptSoundsTests' started at 2026-12-23 23:06:17.003.
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAFreeAudibleChordPlaysAsABlock]' started.
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAFreeAudibleChordPlaysAsABlock]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAHeardPhrasePlaysEachCopy]' started.
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAHeardPhrasePlaysEachCopy]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAMeteredChordPlaysNothing]' started.
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAMeteredChordPlaysNothing]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAnArpeggioStartsOneNoteEveryStep]' started.
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAnArpeggioStartsOneNoteEveryStep]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAReferenceTonePlaysForOneSecond]' started.
+Test Case '-[PracticeSessionTests.PromptSoundsTests testAReferenceTonePlaysForOneSecond]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.PromptSoundsTests testTheVoicingStacksUpFromTheRoot]' started.
+Test Case '-[PracticeSessionTests.PromptSoundsTests testTheVoicingStacksUpFromTheRoot]' passed (0.000 seconds).
+Test Suite 'PromptSoundsTests' passed at 2026-12-23 23:06:17.005.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'RecordBuilderTests' started at 2026-12-23 23:06:17.005.
+Test Case '-[PracticeSessionTests.RecordBuilderTests testAQuitRunHasTheOutcomeQuit]' started.
+Test Case '-[PracticeSessionTests.RecordBuilderTests testAQuitRunHasTheOutcomeQuit]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.RecordBuilderTests testAttemptRecordsTakeTheirFieldsFromThePlanAndTheMotif]' started.
+Test Case '-[PracticeSessionTests.RecordBuilderTests testAttemptRecordsTakeTheirFieldsFromThePlanAndTheMotif]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.RecordBuilderTests testLapsAndSkipsGetTheirMotifIDs]' started.
+Test Case '-[PracticeSessionTests.RecordBuilderTests testLapsAndSkipsGetTheirMotifIDs]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.RecordBuilderTests testTheRunFieldsComeFromTheSummary]' started.
+Test Case '-[PracticeSessionTests.RecordBuilderTests testTheRunFieldsComeFromTheSummary]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.RecordBuilderTests testUnits]' started.
+Test Case '-[PracticeSessionTests.RecordBuilderTests testUnits]' passed (0.000 seconds).
+Test Suite 'RecordBuilderTests' passed at 2026-12-23 23:06:17.006.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'SampleRoutinesTests' started at 2026-12-23 23:06:17.006.
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testEachOfTheNinePresetsIsUsedOnce]' started.
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testEachOfTheNinePresetsIsUsedOnce]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testEachSampleRoutineRunsToTheEndWithThePlainRunner]' started.
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testEachSampleRoutineRunsToTheEndWithThePlainRunner]' passed (0.002 seconds).
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testEverySampleMotifPassesTheValidator]' started.
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testEverySampleMotifPassesTheValidator]' passed (0.001 seconds).
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testThereAreThreeRoutinesWithFixedIDs]' started.
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testThereAreThreeRoutinesWithFixedIDs]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testTheRoutinesCoverEveryKind]' started.
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testTheRoutinesCoverEveryKind]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testTheTableValues]' started.
+Test Case '-[PracticeSessionTests.SampleRoutinesTests testTheTableValues]' passed (0.001 seconds).
+Test Suite 'SampleRoutinesTests' passed at 2026-12-23 23:06:17.011.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'ScriptedRunTests' started at 2026-12-23 23:06:17.011.
+Test Case '-[PracticeSessionTests.ScriptedRunTests testEachRunSavesAndCountsForTheStreak]' started.
+Test Case '-[PracticeSessionTests.ScriptedRunTests testEachRunSavesAndCountsForTheStreak]' passed (0.014 seconds).
+Test Case '-[PracticeSessionTests.ScriptedRunTests testFretboardAndEarRunsToTheEnd]' started.
+Test Case '-[PracticeSessionTests.ScriptedRunTests testFretboardAndEarRunsToTheEnd]' passed (0.003 seconds).
+Test Case '-[PracticeSessionTests.ScriptedRunTests testSongWorkRunsToTheEnd]' started.
+Test Case '-[PracticeSessionTests.ScriptedRunTests testSongWorkRunsToTheEnd]' passed (0.004 seconds).
+Test Case '-[PracticeSessionTests.ScriptedRunTests testTimeAndTechniqueRunsToTheEnd]' started.
+Test Case '-[PracticeSessionTests.ScriptedRunTests testTimeAndTechniqueRunsToTheEnd]' passed (0.003 seconds).
+Test Suite 'ScriptedRunTests' passed at 2026-12-23 23:06:17.035.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.024 (0.024) seconds
+Test Suite 'SessionSetupTests' started at 2026-12-23 23:06:17.035.
+Test Case '-[PracticeSessionTests.SessionSetupTests testEffectiveMotifsApplyTheSlotOverrides]' started.
+Test Case '-[PracticeSessionTests.SessionSetupTests testEffectiveMotifsApplyTheSlotOverrides]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.SessionSetupTests testIssuesListOnlyTheSlotsWithProblems]' started.
+Test Case '-[PracticeSessionTests.SessionSetupTests testIssuesListOnlyTheSlotsWithProblems]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.SessionSetupTests testStatsAreKeyedByMotif]' started.
+Test Case '-[PracticeSessionTests.SessionSetupTests testStatsAreKeyedByMotif]' passed (0.000 seconds).
+Test Case '-[PracticeSessionTests.SessionSetupTests testTheSampleRoutinesHaveNoIssues]' started.
+Test Case '-[PracticeSessionTests.SessionSetupTests testTheSampleRoutinesHaveNoIssues]' passed (0.001 seconds).
+Test Case '-[PracticeSessionTests.SessionSetupTests testUsesMic]' started.
+Test Case '-[PracticeSessionTests.SessionSetupTests testUsesMic]' passed (0.000 seconds).
+Test Suite 'SessionSetupTests' passed at 2026-12-23 23:06:17.037.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PracticeSessionTests.xctest' passed at 2026-12-23 23:06:17.037.
+	 Executed 62 tests, with 0 failures (0 unexpected) in 0.042 (0.045) seconds
+Test Suite 'All tests' passed at 2026-12-23 23:06:17.037.
+	 Executed 62 tests, with 0 failures (0 unexpected) in 0.042 (0.046) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+session tests exit: 0

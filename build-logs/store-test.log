@@ -1,0 +1,99 @@
+Building for debugging...
+Build complete! (0.29 sec)
+Test Suite 'All tests' started at 2026-12-23 23:06:07.638.
+Test Suite 'PracticeStoreTests.xctest' started at 2026-12-23 23:06:07.639.
+Test Suite 'HistoryItemStatsTests' started at 2026-12-23 23:06:07.639.
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testFilters]' started.
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testFilters]' passed (0.001 seconds).
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testVerdictsAcrossRunsOldestFirst]' started.
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testVerdictsAcrossRunsOldestFirst]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testWindow]' started.
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testWindow]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testWindowKeepsTheLastVerdicts]' started.
+Test Case '-[PracticeStoreTests.HistoryItemStatsTests testWindowKeepsTheLastVerdicts]' passed (0.000 seconds).
+Test Suite 'HistoryItemStatsTests' passed at 2026-12-23 23:06:07.640.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'HistoryStoreTests' started at 2026-12-23 23:06:07.641.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testABrokenFileThrowsAndStaysAsItIs]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testABrokenFileThrowsAndStaysAsItIs]' passed (0.001 seconds).
+Test Case '-[PracticeStoreTests.HistoryStoreTests testAddedRunsAreReadByANewStore]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testAddedRunsAreReadByANewStore]' passed (0.002 seconds).
+Test Case '-[PracticeStoreTests.HistoryStoreTests testAFileOfANewerFormatIsRefused]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testAFileOfANewerFormatIsRefused]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.HistoryStoreTests testARunSavedTwiceIsStoredOnce]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testARunSavedTwiceIsStoredOnce]' passed (0.001 seconds).
+Test Case '-[PracticeStoreTests.HistoryStoreTests testAScoreThatIsNotFiniteIsSavedAndRead]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testAScoreThatIsNotFiniteIsSavedAndRead]' passed (0.001 seconds).
+Test Case '-[PracticeStoreTests.HistoryStoreTests testErase]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testErase]' passed (0.002 seconds).
+Test Case '-[PracticeStoreTests.HistoryStoreTests testNoFileGivesAnEmptyStoreAndWritesNothing]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testNoFileGivesAnEmptyStoreAndWritesNothing]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.HistoryStoreTests testScheduleAndStreak]' started.
+Test Case '-[PracticeStoreTests.HistoryStoreTests testScheduleAndStreak]' passed (0.003 seconds).
+Test Suite 'HistoryStoreTests' passed at 2026-12-23 23:06:07.651.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'LocalDayTests' started at 2026-12-23 23:06:07.651.
+Test Case '-[PracticeStoreTests.LocalDayTests testAddingCrossesMonthAndYear]' started.
+Test Case '-[PracticeStoreTests.LocalDayTests testAddingCrossesMonthAndYear]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.LocalDayTests testDayNumberAndWeekday]' started.
+Test Case '-[PracticeStoreTests.LocalDayTests testDayNumberAndWeekday]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.LocalDayTests testOrder]' started.
+Test Case '-[PracticeStoreTests.LocalDayTests testOrder]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.LocalDayTests testSchedule]' started.
+Test Case '-[PracticeStoreTests.LocalDayTests testSchedule]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.LocalDayTests testTheDayOfADateDependsOnTheTimeZone]' started.
+Test Case '-[PracticeStoreTests.LocalDayTests testTheDayOfADateDependsOnTheTimeZone]' passed (0.000 seconds).
+Test Suite 'LocalDayTests' passed at 2026-12-23 23:06:07.652.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'RecordsTests' started at 2026-12-23 23:06:07.652.
+Test Case '-[PracticeStoreTests.RecordsTests testARunSurvivesJSON]' started.
+Test Case '-[PracticeStoreTests.RecordsTests testARunSurvivesJSON]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.RecordsTests testRawValuesMatchTheEngine]' started.
+Test Case '-[PracticeStoreTests.RecordsTests testRawValuesMatchTheEngine]' passed (0.000 seconds).
+Test Suite 'RecordsTests' passed at 2026-12-23 23:06:07.653.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'StreakTests' started at 2026-12-23 23:06:07.653.
+Test Case '-[PracticeStoreTests.StreakTests testADayThatIsNotDueDoesNotBreakAndDoesNotExtend]' started.
+Test Case '-[PracticeStoreTests.StreakTests testADayThatIsNotDueDoesNotBreakAndDoesNotExtend]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.StreakTests testADecodedScheduleWithNoWeekdayGivesZero]' started.
+Test Case '-[PracticeStoreTests.StreakTests testADecodedScheduleWithNoWeekdayGivesZero]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.StreakTests testAMissedDueDayBreaks]' started.
+Test Case '-[PracticeStoreTests.StreakTests testAMissedDueDayBreaks]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.StreakTests testARunAfterTodayIsIgnored]' started.
+Test Case '-[PracticeStoreTests.StreakTests testARunAfterTodayIsIgnored]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.StreakTests testDaysInARow]' started.
+Test Case '-[PracticeStoreTests.StreakTests testDaysInARow]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.StreakTests testNoRuns]' started.
+Test Case '-[PracticeStoreTests.StreakTests testNoRuns]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.StreakTests testTodayWithNoRunDoesNotBreak]' started.
+Test Case '-[PracticeStoreTests.StreakTests testTodayWithNoRunDoesNotBreak]' passed (0.000 seconds).
+Test Suite 'StreakTests' passed at 2026-12-23 23:06:07.654.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TrendTests' started at 2026-12-23 23:06:07.654.
+Test Case '-[PracticeStoreTests.TrendTests testAccuracyResponseTimeAndGapDrift]' started.
+Test Case '-[PracticeStoreTests.TrendTests testAccuracyResponseTimeAndGapDrift]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.TrendTests testAValueThatIsNotFiniteIsSkipped]' started.
+Test Case '-[PracticeStoreTests.TrendTests testAValueThatIsNotFiniteIsSkipped]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.TrendTests testHighestCleanSkipsAValueThatIsNotFinite]' started.
+Test Case '-[PracticeStoreTests.TrendTests testHighestCleanSkipsAValueThatIsNotFinite]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.TrendTests testHighestCleanUsesPassedAttemptsOnly]' started.
+Test Case '-[PracticeStoreTests.TrendTests testHighestCleanUsesPassedAttemptsOnly]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.TrendTests testLabelAccuracy]' started.
+Test Case '-[PracticeStoreTests.TrendTests testLabelAccuracy]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.TrendTests testOnePointPerRunInTimeOrderWithTheVersionFilter]' started.
+Test Case '-[PracticeStoreTests.TrendTests testOnePointPerRunInTimeOrderWithTheVersionFilter]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.TrendTests testScoreAndPassRate]' started.
+Test Case '-[PracticeStoreTests.TrendTests testScoreAndPassRate]' passed (0.000 seconds).
+Test Case '-[PracticeStoreTests.TrendTests testTimingMetrics]' started.
+Test Case '-[PracticeStoreTests.TrendTests testTimingMetrics]' passed (0.000 seconds).
+Test Suite 'TrendTests' passed at 2026-12-23 23:06:07.655.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PracticeStoreTests.xctest' passed at 2026-12-23 23:06:07.655.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 0.014 (0.016) seconds
+Test Suite 'All tests' passed at 2026-12-23 23:06:07.655.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 0.014 (0.017) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+store tests exit: 0

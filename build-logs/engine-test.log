@@ -1,0 +1,204 @@
+Building for debugging...
+Build complete! (0.30 sec)
+Test Suite 'All tests' started at 2026-12-23 23:06:06.420.
+Test Suite 'PracticeEngineTests.xctest' started at 2026-12-23 23:06:06.420.
+Test Suite 'ChoiceEvaluatorTests' started at 2026-12-23 23:06:06.420.
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testAcceptedLabels]' started.
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testAcceptedLabels]' passed (0.001 seconds).
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testButtons]' started.
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testButtons]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testCorrectAnswerEarnsPitchAndSpeed]' started.
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testCorrectAnswerEarnsPitchAndSpeed]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testDescriptorsObeyTheRules]' started.
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testDescriptorsObeyTheRules]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testImprovMarksChordTones]' started.
+Test Case '-[PracticeEngineTests.ChoiceEvaluatorTests testImprovMarksChordTones]' passed (0.000 seconds).
+Test Suite 'ChoiceEvaluatorTests' passed at 2026-12-23 23:06:06.422.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'DetectorEvaluatorTests' started at 2026-12-23 23:06:06.422.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testAnEarlyOnsetMatchesTheFirstNote]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testAnEarlyOnsetMatchesTheFirstNote]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testCleanPhrasePasses]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testCleanPhrasePasses]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testDescriptorsObeyTheRules]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testDescriptorsObeyTheRules]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testFirstCorrectNoteDecides]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testFirstCorrectNoteDecides]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testNoteRules]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testNoteRules]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testPhraseScoreAndPassRule]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testPhraseScoreAndPassRule]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testPitchPartOffGradesRhythmOnly]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testPitchPartOffGradesRhythmOnly]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testStrictMakesTheFirstNoteDecide]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testStrictMakesTheFirstNoteDecide]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testSwingMovesTheTargets]' started.
+Test Case '-[PracticeEngineTests.DetectorEvaluatorTests testSwingMovesTheTargets]' passed (0.000 seconds).
+Test Suite 'DetectorEvaluatorTests' passed at 2026-12-23 23:06:06.424.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'GridTests' started at 2026-12-23 23:06:06.424.
+Test Case '-[PracticeEngineTests.GridTests testEighthSwing]' started.
+Test Case '-[PracticeEngineTests.GridTests testEighthSwing]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.GridTests testGridFromATimeBase]' started.
+Test Case '-[PracticeEngineTests.GridTests testGridFromATimeBase]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.GridTests testPhraseTimes]' started.
+Test Case '-[PracticeEngineTests.GridTests testPhraseTimes]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.GridTests testSixteenthSwing]' started.
+Test Case '-[PracticeEngineTests.GridTests testSixteenthSwing]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.GridTests testStraightGrid]' started.
+Test Case '-[PracticeEngineTests.GridTests testStraightGrid]' passed (0.000 seconds).
+Test Suite 'GridTests' passed at 2026-12-23 23:06:06.425.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'InterfacesTests' started at 2026-12-23 23:06:06.425.
+Test Case '-[PracticeEngineTests.InterfacesTests testFakeMedia]' started.
+Test Case '-[PracticeEngineTests.InterfacesTests testFakeMedia]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.InterfacesTests testManualClock]' started.
+Test Case '-[PracticeEngineTests.InterfacesTests testManualClock]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.InterfacesTests testStandardRunSettings]' started.
+Test Case '-[PracticeEngineTests.InterfacesTests testStandardRunSettings]' passed (0.000 seconds).
+Test Suite 'InterfacesTests' passed at 2026-12-23 23:06:06.425.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'MatchingTests' started at 2026-12-23 23:06:06.425.
+Test Case '-[PracticeEngineTests.MatchingTests testNearestOnsetWinsAndTheOtherIsExtra]' started.
+Test Case '-[PracticeEngineTests.MatchingTests testNearestOnsetWinsAndTheOtherIsExtra]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.MatchingTests testScoreCurve]' started.
+Test Case '-[PracticeEngineTests.MatchingTests testScoreCurve]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.MatchingTests testTiesAndEdges]' started.
+Test Case '-[PracticeEngineTests.MatchingTests testTiesAndEdges]' passed (0.000 seconds).
+Test Suite 'MatchingTests' passed at 2026-12-23 23:06:06.426.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'PresetsTests' started at 2026-12-23 23:06:06.426.
+Test Case '-[PracticeEngineTests.PresetsTests testEngineRegistry]' started.
+Test Case '-[PracticeEngineTests.PresetsTests testEngineRegistry]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.PresetsTests testEveryPresetBuildsAValidMotif]' started.
+Test Case '-[PracticeEngineTests.PresetsTests testEveryPresetBuildsAValidMotif]' passed (0.001 seconds).
+Test Case '-[PracticeEngineTests.PresetsTests testRhythmPresetTurnsThePitchPartOff]' started.
+Test Case '-[PracticeEngineTests.PresetsTests testRhythmPresetTurnsThePitchPartOff]' passed (0.000 seconds).
+Test Suite 'PresetsTests' passed at 2026-12-23 23:06:06.427.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'RunSummaryTests' started at 2026-12-23 23:06:06.427.
+Test Case '-[PracticeEngineTests.RunSummaryTests testADurationVisitScoresItsLastLap]' started.
+Test Case '-[PracticeEngineTests.RunSummaryTests testADurationVisitScoresItsLastLap]' passed (0.001 seconds).
+Test Case '-[PracticeEngineTests.RunSummaryTests testExtrasAndMotifsWithoutPoints]' started.
+Test Case '-[PracticeEngineTests.RunSummaryTests testExtrasAndMotifsWithoutPoints]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunSummaryTests testGapDrift]' started.
+Test Case '-[PracticeEngineTests.RunSummaryTests testGapDrift]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunSummaryTests testGoalRampScore]' started.
+Test Case '-[PracticeEngineTests.RunSummaryTests testGoalRampScore]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunSummaryTests testPausedQuitAndUncountedRuns]' started.
+Test Case '-[PracticeEngineTests.RunSummaryTests testPausedQuitAndUncountedRuns]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunSummaryTests testScheduleScoreUsesTheTempoRatio]' started.
+Test Case '-[PracticeEngineTests.RunSummaryTests testScheduleScoreUsesTheTempoRatio]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunSummaryTests testTheRunnerReportsTheGapDrift]' started.
+Test Case '-[PracticeEngineTests.RunSummaryTests testTheRunnerReportsTheGapDrift]' passed (0.000 seconds).
+Test Suite 'RunSummaryTests' passed at 2026-12-23 23:06:06.430.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'RunnerControlTests' started at 2026-12-23 23:06:06.430.
+Test Case '-[PracticeEngineTests.RunnerControlTests testALateSelfGradeDoesNotChangeTheNextVisit]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testALateSelfGradeDoesNotChangeTheNextVisit]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testAPauseDoesNotCountForADuration]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testAPauseDoesNotCountForADuration]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testAPausedRunnerReturnsARestWithTheTimeBaseOfTheSlot]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testAPausedRunnerReturnsARestWithTheTimeBaseOfTheSlot]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testASelfGradeClosesAtTheNextFinishAttempt]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testASelfGradeClosesAtTheNextFinishAttempt]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testATapDuringTheNextAttemptGradesTheAttemptBefore]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testATapDuringTheNextAttemptGradesTheAttemptBefore]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testATapDuringTheRestGradesTheLastAttempt]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testATapDuringTheRestGradesTheLastAttempt]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testATapWithNothingWaitingIsIgnored]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testATapWithNothingWaitingIsIgnored]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testPauseVoidsTheAttemptAndResumesWithACountIn]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testPauseVoidsTheAttemptAndResumesWithACountIn]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testQuit]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testQuit]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testResumeAfterTheLimitEndsAsAQuit]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testResumeAfterTheLimitEndsAsAQuit]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testSelfGradeArrivesOneAttemptLate]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testSelfGradeArrivesOneAttemptLate]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerControlTests testTheFinalSelfGradeStaysOpenUntilSummary]' started.
+Test Case '-[PracticeEngineTests.RunnerControlTests testTheFinalSelfGradeStaysOpenUntilSummary]' passed (0.000 seconds).
+Test Suite 'RunnerControlTests' passed at 2026-12-23 23:06:06.432.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'RunnerCoreTests' started at 2026-12-23 23:06:06.432.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testCountInBetweenMotifs]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testCountInBetweenMotifs]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testDurationEndsAfterTheAttemptInProgress]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testDurationEndsAfterTheAttemptInProgress]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testFinishAttemptWithNoAttemptIsIgnored]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testFinishAttemptWithNoAttemptIsIgnored]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testFreeNoteQuizThreeLaps]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testFreeNoteQuizThreeLaps]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testInvalidRoutines]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testInvalidRoutines]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testMeteredCountInAndRoutineLaps]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testMeteredCountInAndRoutineLaps]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testMoreAddsLapsAndMarksThemExtra]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testMoreAddsLapsAndMarksThemExtra]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testOrderedSelectorContinuesAcrossRoutineLaps]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testOrderedSelectorContinuesAcrossRoutineLaps]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerCoreTests testTheSelectorSeesTheVerdictsOfTheRun]' started.
+Test Case '-[PracticeEngineTests.RunnerCoreTests testTheSelectorSeesTheVerdictsOfTheRun]' passed (0.000 seconds).
+Test Suite 'RunnerCoreTests' passed at 2026-12-23 23:06:06.435.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'RunnerPlanTests' started at 2026-12-23 23:06:06.435.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnEmptyPoolSkipsTheMotif]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnEmptyPoolSkipsTheMotif]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnEmptyPoolSkipsTheMotifBeforeItsCountIn]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnEmptyPoolSkipsTheMotifBeforeItsCountIn]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnIntervalBeyondTheRangeHasNoReferencePitch]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnIntervalBeyondTheRangeHasNoReferencePitch]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnOpenMicWithNoOnsetDoesNotCount]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAnOpenMicWithNoOnsetDoesNotCount]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testARampLapGetsACountIn]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testARampLapGetsACountIn]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testATapQuizOfIntervalsGradesTheAnswerLabel]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testATapQuizOfIntervalsGradesTheAnswerLabel]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAudibleClickClosesTheMicOnTheSpeaker]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testAudibleClickClosesTheMicOnTheSpeaker]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testClipPassesAlternateAndTheMicFollowsTheRoute]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testClipPassesAlternateAndTheMicFollowsTheRoute]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testEachMotifReadsItsOwnStats]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testEachMotifReadsItsOwnStats]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testEarQuizAcceptsEveryMatchingQuality]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testEarQuizAcceptsEveryMatchingQuality]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testIntervalBecomesANoteWithAReferencePitch]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testIntervalBecomesANoteWithAReferencePitch]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testMissingMediaSkipsTheMotif]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testMissingMediaSkipsTheMotif]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.RunnerPlanTests testSegmentsCarryTheTimeBaseOfTheAttempt]' started.
+Test Case '-[PracticeEngineTests.RunnerPlanTests testSegmentsCarryTheTimeBaseOfTheAttempt]' passed (0.000 seconds).
+Test Suite 'RunnerPlanTests' passed at 2026-12-23 23:06:06.438.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'TransportTests' started at 2026-12-23 23:06:06.438.
+Test Case '-[PracticeEngineTests.TransportTests testABeatsPerBarOfZeroOrLessGivesZeroSeconds]' started.
+Test Case '-[PracticeEngineTests.TransportTests testABeatsPerBarOfZeroOrLessGivesZeroSeconds]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testAFarClipStartGivesNoCues]' started.
+Test Case '-[PracticeEngineTests.TransportTests testAFarClipStartGivesNoCues]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testAFarPhraseCapsTheListenSeconds]' started.
+Test Case '-[PracticeEngineTests.TransportTests testAFarPhraseCapsTheListenSeconds]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testAHugeBeatsPerBarBoundsTheCountInCues]' started.
+Test Case '-[PracticeEngineTests.TransportTests testAHugeBeatsPerBarBoundsTheCountInCues]' passed (0.012 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testBarsCountInAndRest]' started.
+Test Case '-[PracticeEngineTests.TransportTests testBarsCountInAndRest]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testClipCues]' started.
+Test Case '-[PracticeEngineTests.TransportTests testClipCues]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testCues]' started.
+Test Case '-[PracticeEngineTests.TransportTests testCues]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testListenSeconds]' started.
+Test Case '-[PracticeEngineTests.TransportTests testListenSeconds]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testPromptSeconds]' started.
+Test Case '-[PracticeEngineTests.TransportTests testPromptSeconds]' passed (0.000 seconds).
+Test Case '-[PracticeEngineTests.TransportTests testZeroTempoGivesZeroSeconds]' started.
+Test Case '-[PracticeEngineTests.TransportTests testZeroTempoGivesZeroSeconds]' passed (0.000 seconds).
+Test Suite 'TransportTests' passed at 2026-12-23 23:06:06.451.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+Test Suite 'PracticeEngineTests.xctest' passed at 2026-12-23 23:06:06.451.
+	 Executed 79 tests, with 0 failures (0 unexpected) in 0.027 (0.031) seconds
+Test Suite 'All tests' passed at 2026-12-23 23:06:06.451.
+	 Executed 79 tests, with 0 failures (0 unexpected) in 0.027 (0.032) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+engine tests exit: 0

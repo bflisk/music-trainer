@@ -1,0 +1,195 @@
+Building for debugging...
+[1 / 5]
+Build complete! (0.27 sec)
+Test Suite 'All tests' started at 2026-12-23 23:06:05.226.
+Test Suite 'PracticeModelTests.xctest' started at 2026-12-23 23:06:05.227.
+Test Suite 'EndConditionsTests' started at 2026-12-23 23:06:05.227.
+Test Case '-[PracticeModelTests.EndConditionsTests testDurationWithExtension]' started.
+Test Case '-[PracticeModelTests.EndConditionsTests testDurationWithExtension]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.EndConditionsTests testLapCountWithExtension]' started.
+Test Case '-[PracticeModelTests.EndConditionsTests testLapCountWithExtension]' passed (0.000 seconds).
+Test Suite 'EndConditionsTests' passed at 2026-12-23 23:06:05.228.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'MotifTests' started at 2026-12-23 23:06:05.228.
+Test Case '-[PracticeModelTests.MotifTests testDuplicateStartsClean]' started.
+Test Case '-[PracticeModelTests.MotifTests testDuplicateStartsClean]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifTests testLibraryCanChangeTheTimeBaseKind]' started.
+Test Case '-[PracticeModelTests.MotifTests testLibraryCanChangeTheTimeBaseKind]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifTests testVersionRule]' started.
+Test Case '-[PracticeModelTests.MotifTests testVersionRule]' passed (0.000 seconds).
+Test Suite 'MotifTests' passed at 2026-12-23 23:06:05.229.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'MotifValidatorTests' started at 2026-12-23 23:06:05.229.
+Test Case '-[PracticeModelTests.MotifValidatorTests testCheckedRampNeedsAVerdict]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testCheckedRampNeedsAVerdict]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testClipRampAboveFullSpeed]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testClipRampAboveFullSpeed]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testClipRules]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testClipRules]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testDetectorRefusesChordsAndTaps]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testDetectorRefusesChordsAndTaps]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testEmptyPoolAfterSkips]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testEmptyPoolAfterSkips]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testMeteredOptionsAreChecked]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testMeteredOptionsAreChecked]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testRampLimitAndSettingRange]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testRampLimitAndSettingRange]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testRampOnAFreeTimeBase]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testRampOnAFreeTimeBase]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testTapQuizNeedsTwoLabels]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testTapQuizNeedsTwoLabels]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testTimeBaseValuesAreChecked]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testTimeBaseValuesAreChecked]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.MotifValidatorTests testValidNoteQuiz]' started.
+Test Case '-[PracticeModelTests.MotifValidatorTests testValidNoteQuiz]' passed (0.000 seconds).
+Test Suite 'MotifValidatorTests' passed at 2026-12-23 23:06:05.231.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'PartsTests' started at 2026-12-23 23:06:05.231.
+Test Case '-[PracticeModelTests.PartsTests testBoxKeepsSettings]' started.
+Test Case '-[PracticeModelTests.PartsTests testBoxKeepsSettings]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.PartsTests testRegistryErrors]' started.
+Test Case '-[PracticeModelTests.PartsTests testRegistryErrors]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.PartsTests testRegistryMakesAPart]' started.
+Test Case '-[PracticeModelTests.PartsTests testRegistryMakesAPart]' passed (0.000 seconds).
+Test Suite 'PartsTests' passed at 2026-12-23 23:06:05.232.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'PoolTests' started at 2026-12-23 23:06:05.232.
+Test Case '-[PracticeModelTests.PoolTests testChordPoolSize]' started.
+Test Case '-[PracticeModelTests.PoolTests testChordPoolSize]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.PoolTests testNoteWithOctaveTransposesAcrossTheOctave]' started.
+Test Case '-[PracticeModelTests.PoolTests testNoteWithOctaveTransposesAcrossTheOctave]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.PoolTests testNoTranspositionMeansOneKey]' started.
+Test Case '-[PracticeModelTests.PoolTests testNoTranspositionMeansOneKey]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.PoolTests testPhraseMovesByAnOctaveToStayInRange]' started.
+Test Case '-[PracticeModelTests.PoolTests testPhraseMovesByAnOctaveToStayInRange]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.PoolTests testPhraseThatFitsNowhereIsSkipped]' started.
+Test Case '-[PracticeModelTests.PoolTests testPhraseThatFitsNowhereIsSkipped]' passed (0.000 seconds).
+Test Suite 'PoolTests' passed at 2026-12-23 23:06:05.233.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ProgressionsTests' started at 2026-12-23 23:06:05.233.
+Test Case '-[PracticeModelTests.ProgressionsTests testCheckedRampDesignExample]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testCheckedRampDesignExample]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testFixedTempoLapIsOneAttempt]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testFixedTempoLapIsOneAttempt]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testHoldAtEndKeepsTheEndValue]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testHoldAtEndKeepsTheEndValue]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testLimitEndsALapThatNeverSucceeds]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testLimitEndsALapThatNeverSucceeds]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testNoVerdictIsNotATryButCountsForTheLimit]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testNoVerdictIsNotATryButCountsForTheLimit]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testPassesNeedNotBeInARowWhenTheSettingIsOff]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testPassesNeedNotBeInARowWhenTheSettingIsOff]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testRampValues]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testRampValues]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testRampValuesSurviveHugeEnd]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testRampValuesSurviveHugeEnd]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testScheduledRampStepsByAttemptCount]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testScheduledRampStepsByAttemptCount]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.ProgressionsTests testStopPolicyEndsTheLap]' started.
+Test Case '-[PracticeModelTests.ProgressionsTests testStopPolicyEndsTheLap]' passed (0.000 seconds).
+Test Suite 'ProgressionsTests' passed at 2026-12-23 23:06:05.235.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'RoutineTests' started at 2026-12-23 23:06:05.235.
+Test Case '-[PracticeModelTests.RoutineTests testEffectiveMotifAppliesOverrides]' started.
+Test Case '-[PracticeModelTests.RoutineTests testEffectiveMotifAppliesOverrides]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.RoutineTests testErasedMotifThrows]' started.
+Test Case '-[PracticeModelTests.RoutineTests testErasedMotifThrows]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.RoutineTests testRoutinesUsingAMotif]' started.
+Test Case '-[PracticeModelTests.RoutineTests testRoutinesUsingAMotif]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.RoutineTests testSlotWithNoOverrideUsesTheDefaults]' started.
+Test Case '-[PracticeModelTests.RoutineTests testSlotWithNoOverrideUsesTheDefaults]' passed (0.000 seconds).
+Test Suite 'RoutineTests' passed at 2026-12-23 23:06:05.236.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SeedCodecTests' started at 2026-12-23 23:06:05.236.
+Test Case '-[PracticeModelTests.SeedCodecTests testBadInput]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testBadInput]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testCustomQualityAndLocalClipTravel]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testCustomQualityAndLocalClipTravel]' passed (0.002 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testCutOffSeedIsNotASeed]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testCutOffSeedIsNotASeed]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testDecodeRefusesBadLapCounts]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testDecodeRefusesBadLapCounts]' passed (0.001 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testMissingMotif]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testMissingMotif]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testNewerFormatIsRefused]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testNewerFormatIsRefused]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testRoundTrip]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testRoundTrip]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testTooLargeNamesTheLargestMotif]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testTooLargeNamesTheLargestMotif]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testUnknownPart]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testUnknownPart]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SeedCodecTests testWhiteSpaceAroundTheSeed]' started.
+Test Case '-[PracticeModelTests.SeedCodecTests testWhiteSpaceAroundTheSeed]' passed (0.000 seconds).
+Test Suite 'SeedCodecTests' passed at 2026-12-23 23:06:05.241.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'SelectorsTests' started at 2026-12-23 23:06:05.241.
+Test Case '-[PracticeModelTests.SelectorsTests testEmptyPoolReturnsNil]' started.
+Test Case '-[PracticeModelTests.SelectorsTests testEmptyPoolReturnsNil]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SelectorsTests testOneItemPoolStillPicks]' started.
+Test Case '-[PracticeModelTests.SelectorsTests testOneItemPoolStillPicks]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SelectorsTests testOrderedContinuesAndWraps]' started.
+Test Case '-[PracticeModelTests.SelectorsTests testOrderedContinuesAndWraps]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SelectorsTests testRandomExcludesPrevious]' started.
+Test Case '-[PracticeModelTests.SelectorsTests testRandomExcludesPrevious]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SelectorsTests testWeightedWalk]' started.
+Test Case '-[PracticeModelTests.SelectorsTests testWeightedWalk]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SelectorsTests testWeightFormula]' started.
+Test Case '-[PracticeModelTests.SelectorsTests testWeightFormula]' passed (0.000 seconds).
+Test Suite 'SelectorsTests' passed at 2026-12-23 23:06:05.242.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SettingsTests' started at 2026-12-23 23:06:05.242.
+Test Case '-[PracticeModelTests.SettingsTests testDescriptorRules]' started.
+Test Case '-[PracticeModelTests.SettingsTests testDescriptorRules]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SettingsTests testEditState]' started.
+Test Case '-[PracticeModelTests.SettingsTests testEditState]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SettingsTests testIntegerClampsAndSurvivesBadValues]' started.
+Test Case '-[PracticeModelTests.SettingsTests testIntegerClampsAndSurvivesBadValues]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SettingsTests testReadersFallBackToDefault]' started.
+Test Case '-[PracticeModelTests.SettingsTests testReadersFallBackToDefault]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.SettingsTests testStepAndRange]' started.
+Test Case '-[PracticeModelTests.SettingsTests testStepAndRange]' passed (0.000 seconds).
+Test Suite 'SettingsTests' passed at 2026-12-23 23:06:05.243.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'StandardPartsTests' started at 2026-12-23 23:06:05.243.
+Test Case '-[PracticeModelTests.StandardPartsTests testConditionalCapabilities]' started.
+Test Case '-[PracticeModelTests.StandardPartsTests testConditionalCapabilities]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.StandardPartsTests testEveryStandardDescriptorObeysTheRules]' started.
+Test Case '-[PracticeModelTests.StandardPartsTests testEveryStandardDescriptorObeysTheRules]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.StandardPartsTests testOnlyTheSelfEvaluatorUsesTheSelfGrade]' started.
+Test Case '-[PracticeModelTests.StandardPartsTests testOnlyTheSelfEvaluatorUsesTheSelfGrade]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.StandardPartsTests testSelfEvaluatorPassesTheTapThrough]' started.
+Test Case '-[PracticeModelTests.StandardPartsTests testSelfEvaluatorPassesTheTapThrough]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.StandardPartsTests testStandardRegistryContents]' started.
+Test Case '-[PracticeModelTests.StandardPartsTests testStandardRegistryContents]' passed (0.000 seconds).
+Test Suite 'StandardPartsTests' passed at 2026-12-23 23:06:05.243.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TargetTests' started at 2026-12-23 23:06:05.244.
+Test Case '-[PracticeModelTests.TargetTests testAnswerLabels]' started.
+Test Case '-[PracticeModelTests.TargetTests testAnswerLabels]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.TargetTests testPhraseTransposeErasesAutoPositionsAndKeepsPinned]' started.
+Test Case '-[PracticeModelTests.TargetTests testPhraseTransposeErasesAutoPositionsAndKeepsPinned]' passed (0.000 seconds).
+Test Suite 'TargetTests' passed at 2026-12-23 23:06:05.244.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'TimeBaseTests' started at 2026-12-23 23:06:05.244.
+Test Case '-[PracticeModelTests.TimeBaseTests testBaseValueRoundTrip]' started.
+Test Case '-[PracticeModelTests.TimeBaseTests testBaseValueRoundTrip]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.TimeBaseTests testEveryDescriptorObeysTheRules]' started.
+Test Case '-[PracticeModelTests.TimeBaseTests testEveryDescriptorObeysTheRules]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.TimeBaseTests testMeteredOptions]' started.
+Test Case '-[PracticeModelTests.TimeBaseTests testMeteredOptions]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.TimeBaseTests testPauseAndStrictAreAdvancedOnly]' started.
+Test Case '-[PracticeModelTests.TimeBaseTests testPauseAndStrictAreAdvancedOnly]' passed (0.000 seconds).
+Test Case '-[PracticeModelTests.TimeBaseTests testStandardValues]' started.
+Test Case '-[PracticeModelTests.TimeBaseTests testStandardValues]' passed (0.000 seconds).
+Test Suite 'TimeBaseTests' passed at 2026-12-23 23:06:05.245.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PracticeModelTests.xctest' passed at 2026-12-23 23:06:05.245.
+	 Executed 71 tests, with 0 failures (0 unexpected) in 0.014 (0.018) seconds
+Test Suite 'All tests' passed at 2026-12-23 23:06:05.245.
+	 Executed 71 tests, with 0 failures (0 unexpected) in 0.014 (0.018) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+model tests exit: 0

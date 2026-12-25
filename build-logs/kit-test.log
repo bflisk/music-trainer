@@ -1,0 +1,281 @@
+Building for debugging...
+[1 / 5]
+Build complete! (0.27 sec)
+Test Suite 'All tests' started at 2026-12-23 23:04:45.781.
+Test Suite 'DetectorKitTests.xctest' started at 2026-12-23 23:04:45.784.
+Test Suite 'CSVExporterTests' started at 2026-12-23 23:04:45.784.
+Test Case '-[DetectorKitTests.CSVExporterTests testFirstLineIsSampleRateHeader]' started.
+Test Case '-[DetectorKitTests.CSVExporterTests testFirstLineIsSampleRateHeader]' passed (0.001 seconds).
+Test Case '-[DetectorKitTests.CSVExporterTests testFirstLineWithoutHashIsColumnLine]' started.
+Test Case '-[DetectorKitTests.CSVExporterTests testFirstLineWithoutHashIsColumnLine]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.CSVExporterTests testFreeA3EntryHasTwentyFourFieldsAndNameA]' started.
+Test Case '-[DetectorKitTests.CSVExporterTests testFreeA3EntryHasTwentyFourFieldsAndNameA]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.CSVExporterTests testInputNameWithCommaIsQuoted]' started.
+Test Case '-[DetectorKitTests.CSVExporterTests testInputNameWithCommaIsQuoted]' passed (0.000 seconds).
+Test Suite 'CSVExporterTests' passed at 2026-12-23 23:04:45.786.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'CalibrationSessionTests' started at 2026-12-23 23:04:45.786.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testChunkSizeDoesNotChangeTheResult]' started.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testChunkSizeDoesNotChangeTheResult]' passed (1.615 seconds).
+Test Case '-[DetectorKitTests.CalibrationSessionTests testCurrentStringIndex]' started.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testCurrentStringIndex]' passed (1.013 seconds).
+Test Case '-[DetectorKitTests.CalibrationSessionTests testNoisyBurstWithoutPitchDoesNotBlockTheFirstString]' started.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testNoisyBurstWithoutPitchDoesNotBlockTheFirstString]' passed (14.298 seconds).
+Test Case '-[DetectorKitTests.CalibrationSessionTests testNoValueInRangeGivesZeroOffset]' started.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testNoValueInRangeGivesZeroOffset]' passed (0.943 seconds).
+Test Case '-[DetectorKitTests.CalibrationSessionTests testOneDetunedStringDoesNotMoveTheMedian]' started.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testOneDetunedStringDoesNotMoveTheMedian]' passed (1.010 seconds).
+Test Case '-[DetectorKitTests.CalibrationSessionTests testOpenStringsAreStandardTuning]' started.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testOpenStringsAreStandardTuning]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.CalibrationSessionTests testSixStringsWithTenCentsOffset]' started.
+Test Case '-[DetectorKitTests.CalibrationSessionTests testSixStringsWithTenCentsOffset]' passed (0.942 seconds).
+Test Suite 'CalibrationSessionTests' passed at 2026-12-23 23:05:05.606.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 19.820 (19.821) seconds
+Test Suite 'DSPTests' started at 2026-12-23 23:05:05.606.
+Test Case '-[DetectorKitTests.DSPTests testFftOfConstantInput]' started.
+Test Case '-[DetectorKitTests.DSPTests testFftOfConstantInput]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.DSPTests testFftPadsShortInputAndTruncatesLongInput]' started.
+Test Case '-[DetectorKitTests.DSPTests testFftPadsShortInputAndTruncatesLongInput]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.DSPTests testFftPeakBin]' started.
+Test Case '-[DetectorKitTests.DSPTests testFftPeakBin]' passed (0.025 seconds).
+Test Case '-[DetectorKitTests.DSPTests testHannShape]' started.
+Test Case '-[DetectorKitTests.DSPTests testHannShape]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.DSPTests testRmsDbClampsAtZero]' started.
+Test Case '-[DetectorKitTests.DSPTests testRmsDbClampsAtZero]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfEmptyIsFloor]' started.
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfEmptyIsFloor]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfFullScaleSineIsMinus3dB]' started.
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfFullScaleSineIsMinus3dB]' passed (0.001 seconds).
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfInfinityIsFloor]' started.
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfInfinityIsFloor]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfNaNIsFloor]' started.
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfNaNIsFloor]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfZerosIsFloor]' started.
+Test Case '-[DetectorKitTests.DSPTests testRmsDbOfZerosIsFloor]' passed (0.000 seconds).
+Test Suite 'DSPTests' passed at 2026-12-23 23:05:05.634.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.027 (0.027) seconds
+Test Suite 'DetectionEngineTests' started at 2026-12-23 23:05:05.634.
+Test Case '-[DetectorKitTests.DetectionEngineTests testChunkSizeDoesNotChangeSamplesProcessed]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testChunkSizeDoesNotChangeSamplesProcessed]' passed (0.013 seconds).
+Test Case '-[DetectorKitTests.DetectionEngineTests testChunkSizeDoesNotChangeTheUpdates]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testChunkSizeDoesNotChangeTheUpdates]' passed (20.621 seconds).
+Test Case '-[DetectorKitTests.DetectionEngineTests testEnd]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testEnd]' passed (2.165 seconds).
+Test Case '-[DetectorKitTests.DetectionEngineTests testNaNGivesNoUpdates]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testNaNGivesNoUpdates]' passed (0.017 seconds).
+Test Case '-[DetectorKitTests.DetectionEngineTests testOneNote]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testOneNote]' passed (6.904 seconds).
+Test Case '-[DetectorKitTests.DetectionEngineTests testStrumIsOneChordEvent]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testStrumIsOneChordEvent]' passed (20.546 seconds).
+Test Case '-[DetectorKitTests.DetectionEngineTests testTwoEvents]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testTwoEvents]' passed (5.162 seconds).
+Test Case '-[DetectorKitTests.DetectionEngineTests testZerosGiveNoUpdates]' started.
+Test Case '-[DetectorKitTests.DetectionEngineTests testZerosGiveNoUpdates]' passed (0.017 seconds).
+Test Suite 'DetectionEngineTests' passed at 2026-12-23 23:06:01.080.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 55.445 (55.446) seconds
+Test Suite 'FastPitchDetectorTests' started at 2026-12-23 23:06:01.080.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testA2At44100]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testA2At44100]' passed (0.108 seconds).
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testCentsOffsetOfTwenty]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testCentsOffsetOfTwenty]' passed (0.047 seconds).
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testDegenerateWindowsGiveNil]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testDegenerateWindowsGiveNil]' passed (0.022 seconds).
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testLowNoiseSilenceGivesNil]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testLowNoiseSilenceGivesNil]' passed (0.095 seconds).
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testOpenStringsAndHighNotesAt48k]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testOpenStringsAndHighNotesAt48k]' passed (0.446 seconds).
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testSixtyHertzHumGivesNil]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testSixtyHertzHumGivesNil]' passed (0.096 seconds).
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testStoresParameters]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testStoresParameters]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testZerosGiveNil]' started.
+Test Case '-[DetectorKitTests.FastPitchDetectorTests testZerosGiveNil]' passed (0.000 seconds).
+Test Suite 'FastPitchDetectorTests' passed at 2026-12-23 23:06:01.895.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.815 (0.816) seconds
+Test Suite 'HistoryTests' started at 2026-12-23 23:06:01.895.
+Test Case '-[DetectorKitTests.HistoryTests testStoreKeepsNewestEntriesWithinLimit]' started.
+Test Case '-[DetectorKitTests.HistoryTests testStoreKeepsNewestEntriesWithinLimit]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.HistoryTests testUpdateChangesOnlyTheMatchingEntry]' started.
+Test Case '-[DetectorKitTests.HistoryTests testUpdateChangesOnlyTheMatchingEntry]' passed (0.000 seconds).
+Test Suite 'HistoryTests' passed at 2026-12-23 23:06:01.896.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'NamingTests' started at 2026-12-23 23:06:01.896.
+Test Case '-[DetectorKitTests.NamingTests testCentsOffsetPassesThrough]' started.
+Test Case '-[DetectorKitTests.NamingTests testCentsOffsetPassesThrough]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NamingTests testEmptyDoesNotCrash]' started.
+Test Case '-[DetectorKitTests.NamingTests testEmptyDoesNotCrash]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NamingTests testSortsNotes]' started.
+Test Case '-[DetectorKitTests.NamingTests testSortsNotes]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NamingTests testTable]' started.
+Test Case '-[DetectorKitTests.NamingTests testTable]' passed (0.000 seconds).
+Test Suite 'NamingTests' passed at 2026-12-23 23:06:01.897.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'NoteTests' started at 2026-12-23 23:06:01.897.
+Test Case '-[DetectorKitTests.NoteTests testComparable]' started.
+Test Case '-[DetectorKitTests.NoteTests testComparable]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testDisplayedNoneAndCorrected]' started.
+Test Case '-[DetectorKitTests.NoteTests testDisplayedNoneAndCorrected]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testDisplayedPathBothNotesUsesFast]' started.
+Test Case '-[DetectorKitTests.NoteTests testDisplayedPathBothNotesUsesFast]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testDisplayedPathSlowChord]' started.
+Test Case '-[DetectorKitTests.NoteTests testDisplayedPathSlowChord]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testDisplayedPathSlowOnly]' started.
+Test Case '-[DetectorKitTests.NoteTests testDisplayedPathSlowOnly]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testFrequency]' started.
+Test Case '-[DetectorKitTests.NoteTests testFrequency]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testMidiToName]' started.
+Test Case '-[DetectorKitTests.NoteTests testMidiToName]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testNameToMidi]' started.
+Test Case '-[DetectorKitTests.NoteTests testNameToMidi]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testNearest]' started.
+Test Case '-[DetectorKitTests.NoteTests testNearest]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.NoteTests testRawLineAndCalibration]' started.
+Test Case '-[DetectorKitTests.NoteTests testRawLineAndCalibration]' passed (0.000 seconds).
+Test Suite 'NoteTests' passed at 2026-12-23 23:06:01.898.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'OnsetDetectorTests' started at 2026-12-23 23:06:01.898.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testDigitalSilenceGivesNoOnsetAndMinimumLevel]' started.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testDigitalSilenceGivesNoOnsetAndMinimumLevel]' passed (0.003 seconds).
+Test Case '-[DetectorKitTests.OnsetDetectorTests testNoiseAtTheNoiseFloorGivesNoOnset]' started.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testNoiseAtTheNoiseFloorGivesNoOnset]' passed (0.008 seconds).
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSinglePluckGivesOneOnsetNearItsStart]' started.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSinglePluckGivesOneOnsetNearItsStart]' passed (0.050 seconds).
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSixOpenStringsGiveSixOnsetsNearTheirStarts]' started.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSixOpenStringsGiveSixOnsetsNearTheirStarts]' passed (0.287 seconds).
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSustainedA2GivesOneOnset]' started.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSustainedA2GivesOneOnset]' passed (0.050 seconds).
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSustainedE2GivesOneOnset]' started.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testSustainedE2GivesOneOnset]' passed (0.050 seconds).
+Test Case '-[DetectorKitTests.OnsetDetectorTests testTwoNotesGiveTwoOnsets]' started.
+Test Case '-[DetectorKitTests.OnsetDetectorTests testTwoNotesGiveTwoOnsets]' passed (0.031 seconds).
+Test Suite 'OnsetDetectorTests' passed at 2026-12-23 23:06:02.379.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.480 (0.481) seconds
+Test Suite 'SequenceMatcherTests' started at 2026-12-23 23:06:02.379.
+Test Case '-[DetectorKitTests.SequenceMatcherTests testExtraNote]' started.
+Test Case '-[DetectorKitTests.SequenceMatcherTests testExtraNote]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.SequenceMatcherTests testIdenticalSequences]' started.
+Test Case '-[DetectorKitTests.SequenceMatcherTests testIdenticalSequences]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.SequenceMatcherTests testMissingNote]' started.
+Test Case '-[DetectorKitTests.SequenceMatcherTests testMissingNote]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.SequenceMatcherTests testNothingDetected]' started.
+Test Case '-[DetectorKitTests.SequenceMatcherTests testNothingDetected]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.SequenceMatcherTests testWrongOrderCountsOnlyOneMatch]' started.
+Test Case '-[DetectorKitTests.SequenceMatcherTests testWrongOrderCountsOnlyOneMatch]' passed (0.000 seconds).
+Test Suite 'SequenceMatcherTests' passed at 2026-12-23 23:06:02.380.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SlowPitchDetectorTests' started at 2026-12-23 23:06:02.380.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testDyadA2CSharp3]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testDyadA2CSharp3]' passed (0.073 seconds).
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testDyadA2E3]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testDyadA2E3]' passed (0.073 seconds).
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testEMajorChord]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testEMajorChord]' passed (0.171 seconds).
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testOctaveA2A3]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testOctaveA2A3]' passed (0.073 seconds).
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testPluckE2]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testPluckE2]' passed (0.046 seconds).
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testPluckE2WithWeakFundamental]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testPluckE2WithWeakFundamental]' passed (0.046 seconds).
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testPluckE3]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testPluckE3]' passed (0.046 seconds).
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testZerosGiveNoNotes]' started.
+Test Case '-[DetectorKitTests.SlowPitchDetectorTests testZerosGiveNoNotes]' passed (0.024 seconds).
+Test Suite 'SlowPitchDetectorTests' passed at 2026-12-23 23:06:02.931.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.551 (0.551) seconds
+Test Suite 'SynthTests' started at 2026-12-23 23:06:02.931.
+Test Case '-[DetectorKitTests.SynthTests testMixConcatDelayed]' started.
+Test Case '-[DetectorKitTests.SynthTests testMixConcatDelayed]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.SynthTests testPluckStartsAtZeroAndHasLength]' started.
+Test Case '-[DetectorKitTests.SynthTests testPluckStartsAtZeroAndHasLength]' passed (0.005 seconds).
+Test Case '-[DetectorKitTests.SynthTests testSilenceLevelAndDeterminism]' started.
+Test Case '-[DetectorKitTests.SynthTests testSilenceLevelAndDeterminism]' passed (0.006 seconds).
+Test Suite 'SynthTests' passed at 2026-12-23 23:06:02.942.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.011 (0.011) seconds
+Test Suite 'TestListTests' started at 2026-12-23 23:06:02.942.
+Test Case '-[DetectorKitTests.TestListTests testEveryTest4ItemNamesItsChord]' started.
+Test Case '-[DetectorKitTests.TestListTests testEveryTest4ItemNamesItsChord]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestListTests testFirstAndLastTest1Items]' started.
+Test Case '-[DetectorKitTests.TestListTests testFirstAndLastTest1Items]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestListTests testItemCounts]' started.
+Test Case '-[DetectorKitTests.TestListTests testItemCounts]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestListTests testTest1PitchTable]' started.
+Test Case '-[DetectorKitTests.TestListTests testTest1PitchTable]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestListTests testTest1PromptExample]' started.
+Test Case '-[DetectorKitTests.TestListTests testTest1PromptExample]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestListTests testTest2LowRunAndHighRun]' started.
+Test Case '-[DetectorKitTests.TestListTests testTest2LowRunAndHighRun]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestListTests testTest3DyadsInSpecOrder]' started.
+Test Case '-[DetectorKitTests.TestListTests testTest3DyadsInSpecOrder]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestListTests testTest4ChordsInSpecOrder]' started.
+Test Case '-[DetectorKitTests.TestListTests testTest4ChordsInSpecOrder]' passed (0.000 seconds).
+Test Suite 'TestListTests' passed at 2026-12-23 23:06:02.944.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'TestRunnerTests' started at 2026-12-23 23:06:02.944.
+Test Case '-[DetectorKitTests.TestRunnerTests testEventThatNeverEndsIsScoredAfterEvaluationDelay]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testEventThatNeverEndsIsScoredAfterEvaluationDelay]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testPolyItemWithMatchingSlowNotes]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testPolyItemWithMatchingSlowNotes]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testPolyItemWithoutSlowResultIsWrong]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testPolyItemWithoutSlowResultIsWrong]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testPolyItemWithWrongOctaveKeepsNameButNotNotes]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testPolyItemWithWrongOctaveKeepsNameButNotNotes]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testRedoAfterFinishedAllowsFinishedAgain]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testRedoAfterFinishedAllowsFinishedAgain]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testRedoMovesBackAndCountsRedo]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testRedoMovesBackAndCountsRedo]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testRedoRestartsArmedSpeedRun]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testRedoRestartsArmedSpeedRun]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testSingleItemCorrectAfterEnd]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testSingleItemCorrectAfterEnd]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testSingleItemWrongNote]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testSingleItemWrongNote]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestRunnerTests testSpeedRunMatchesNotesAfterEndGap]' started.
+Test Case '-[DetectorKitTests.TestRunnerTests testSpeedRunMatchesNotesAfterEndGap]' passed (0.000 seconds).
+Test Suite 'TestRunnerTests' passed at 2026-12-23 23:06:02.946.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'TestSummaryTests' started at 2026-12-23 23:06:02.946.
+Test Case '-[DetectorKitTests.TestSummaryTests testCorrectionRateCountsEntriesWithCorrections]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testCorrectionRateCountsEntriesWithCorrections]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testEmptyInputGivesZerosAndNoPass]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testEmptyInputGivesZerosAndNoPass]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testOneSlowTimeStillPasses]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testOneSlowTimeStillPasses]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testPerStringGroupsByItemStringIndex]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testPerStringGroupsByItemStringIndex]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testPolyStats]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testPolyStats]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testSupersededEntriesAreIgnored]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testSupersededEntriesAreIgnored]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testTest1PassesWithNinetyFivePercentAndFastTimes]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testTest1PassesWithNinetyFivePercentAndFastTimes]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testTest2UsesSpeedRunMatchedFraction]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testTest2UsesSpeedRunMatchedFraction]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TestSummaryTests testTwoSlowTimesFail]' started.
+Test Case '-[DetectorKitTests.TestSummaryTests testTwoSlowTimesFail]' passed (0.000 seconds).
+Test Suite 'TestSummaryTests' passed at 2026-12-23 23:06:02.948.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'TimingTests' started at 2026-12-23 23:06:02.948.
+Test Case '-[DetectorKitTests.TimingTests testOnsetAtAnchorShowsDisplayDelayPlusInputDelay]' started.
+Test Case '-[DetectorKitTests.TimingTests testOnsetAtAnchorShowsDisplayDelayPlusInputDelay]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.TimingTests testOnsetBeforeAnchorAddsTenMilliseconds]' started.
+Test Case '-[DetectorKitTests.TimingTests testOnsetBeforeAnchorAddsTenMilliseconds]' passed (0.000 seconds).
+Test Suite 'TimingTests' passed at 2026-12-23 23:06:02.948.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'WAVFileTests' started at 2026-12-23 23:06:02.948.
+Test Case '-[DetectorKitTests.WAVFileTests testDecodeReturnsNilForShortData]' started.
+Test Case '-[DetectorKitTests.WAVFileTests testDecodeReturnsNilForShortData]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.WAVFileTests testDecodeReturnsSamplesAndRateFromEncode]' started.
+Test Case '-[DetectorKitTests.WAVFileTests testDecodeReturnsSamplesAndRateFromEncode]' passed (0.000 seconds).
+Test Case '-[DetectorKitTests.WAVFileTests testEncodeWritesFortyFourByteHeaderPlusSamples]' started.
+Test Case '-[DetectorKitTests.WAVFileTests testEncodeWritesFortyFourByteHeaderPlusSamples]' passed (0.000 seconds).
+Test Suite 'WAVFileTests' passed at 2026-12-23 23:06:02.949.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'DetectorKitTests.xctest' passed at 2026-12-23 23:06:02.949.
+	 Executed 108 tests, with 0 failures (0 unexpected) in 77.158 (77.165) seconds
+Test Suite 'All tests' passed at 2026-12-23 23:06:02.949.
+	 Executed 108 tests, with 0 failures (0 unexpected) in 77.158 (77.167) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+kit tests exit: 0

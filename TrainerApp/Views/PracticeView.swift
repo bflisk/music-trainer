@@ -9,6 +9,7 @@ struct PracticeView: View {
 
     var body: some View {
         let state = model.driverState
+        
         List {
             if let plan = state.plan, let run = model.currentRun, plan.slotIndex < run.motifs.count {
                 let motif = run.motifs[plan.slotIndex]
@@ -67,6 +68,7 @@ struct PracticeView: View {
         }
         .navigationTitle("Practice")
         .navigationBarBackButtonHidden(true)
+        
         .sheet(isPresented: $paused) {
             List {
                 Button("Resume") {
