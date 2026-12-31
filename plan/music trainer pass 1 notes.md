@@ -16,6 +16,7 @@ The first pass UI should use the default apple user interface style. Additional 
 **Routines List View**
 - a "+" icon must appear on the bottom left, which takes a user to the **New Routine View**.
 - Different routines should have their own bounding boxes and not show in the same bounding box.
+- If a user already has one or more saved routines, they should appear listed here as pills, with their titled. Clicking on a saved routine takes the user to the **Routine Detail View**
 
 **New Routine View**
 - Says "Create New Routine" on the top in title text
@@ -50,6 +51,8 @@ The first pass UI should use the default apple user interface style. Additional 
 		- User chooses start BPM and target BPM, along with ramp size S in BPM and duration D of ramp in bars. The motif begins at the start BPM and increments by S every D bars. If the user fails via the evaluator, the ramp decrements by S BPM on the next bar and again waits D bars to increment again, barring another failure, which would decrement the user again by S BPM. The floor for decrement is the start BPM, and the ceiling is the target BPM.
 	- Random
 		- User chooses a floor F and ceiling C range for the BPM, step size S, duration D in bars, and count C. The app chooses at random within the range, starting at the floor and incrementing by S * x to choose the target BPM for the current iteration, where x is a random integer selected by the random selector, constrained by x = int((C - F) / S).
+- If time base is Free or Fixed, the user should be able to edit the duration of the motif in minutes/seconds
+- If time base is ramp or random, the user should specify the time duration in bars, with the app outputting the time it will take to complete the bars entered by taking (1/bpm) * bar_count * 4
 - **Pick a Content**:
 	- Note
 		- User chooses time duration of note (Only applicable for Fixed, Ramp, and Random time bases). Options are:
@@ -90,11 +93,27 @@ The first pass UI should use the default apple user interface style. Additional 
 		- No evaluation is run on the motif and only completion is tracked and logged
 	- Self
 		- User provides input that determines correctness. The input depends on the content.
-			- "Correct" and "Incorrect" buttons for the following content types:
-				- 
+			- "Pass" and "Fail" buttons for the following content types:
+				- Audio Clip
+			- If Note content:
+				- Buttons shown are the ones in the preconfigured pool from the user
+			- If Chord content:
+				- Buttons shows are the ones in the preconfigured pool from the user
 	- Detector
+		- The detector uses the audio detection algorithm already existing in the repo to detect whether the user played the correct note or chord, for the note and chord contents.
+		- The detector is not available for the audio clip content type
+		- If the detector comes to a verdict, pass or fail, it will wait 3 seconds before going to the next prompt, and it will tell the user what it detected during these 3 seconds, so that the user can see the difference between what the prompt was and what they played.
 
 **Routine Detail View**
-
+- The routine title at the top of the screen in title text
+- The list of motif associated with the routine.
+- A button that says "practice" below the list of motifs which takes the user to the **Routine Practice View**
+- A button below practice called "edit" that takes the user to the **Edit Routine View**
 
 **Routine Practice View**
+- The routine practice view should just show the routine name at the top in title text
+- Current motif name underneath the routine name in subtitle text
+- Next motif name in smaller text underneath the current motif. If there is no next motif, nothing should be displayed
+- A bpm should be displayed at the bottom middle of the screen
+- The user should be able to exit the practice screen via a button with an "x" on it on the bottom left of the screen
+- The user can also advance to the next motif via button on the bottom left with an ascii arrow icon on it.
