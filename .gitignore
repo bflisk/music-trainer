@@ -7,3 +7,4 @@ App/Info.plist
 build-logs/app-build-full.log
 TrainerApp/Info.plist
 build-logs/trainer-build-full.log
+claude-skills/
